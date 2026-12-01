@@ -106,6 +106,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 .angs .an{font-size:13px;font-weight:700;color:var(--soft);text-align:center}
 .angs .ab{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .angs .ab .ico{width:44px;height:44px;font-size:16px}
+/* vistas desde un video: el video se procesa en el teléfono y se descarta; solo se suben las fotos elegidas */
+.vsel{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:8px 0;display:grid;gap:10px;background:var(--wash)}
+.vsel .vg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.vsel .vg button{position:relative;display:block;width:100%;padding:0;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sheet);cursor:pointer;aspect-ratio:1}
+.vsel .vg button img{width:100%;height:100%;object-fit:cover;display:block}
+.vsel .vg button span{position:absolute;left:4px;top:4px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.vsel .vg button[aria-pressed="false"]{border-color:var(--line);opacity:.45}
+.vsel .vg button[aria-pressed="false"] span{background:var(--soft)}
+.vsel .vb{display:flex;flex-wrap:wrap;gap:8px}
 .angs .ab .ico:disabled{opacity:.35;cursor:default}
 .angs .ab label.ico{position:relative;font-size:13px;font-weight:700}.upl:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;line-height:1.45}.chk input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--ink);cursor:pointer}
@@ -3993,8 +4002,10 @@ function angHtml(p,i){
       <button class="ico del" type="button" data-ang-rm="${i}:${j}" aria-label="Quitar el ángulo ${j+1}">✕</button></div></li>`).join("")}</ol>`:""}
     ${n===1?`<p class="small muted" style="margin:0">Con una sola foto se ve la foto normal. Agrega al menos una más para activar las vistas.</p>`:""}
     ${n<MAX_ANG?`<label class="btn sec sm upl">${n?"Agregar más vistas":"Agregar fotos de vistas"}<input type="file" accept="image/*" multiple data-ang-add="${i}" class="sr"></label>`:`<p class="small muted" style="margin:0">Ya tienes las ${MAX_ANG} fotos posibles.</p>`}
+    ${n<MAX_ANG?`<label class="btn sec sm upl">Sacar vistas de un video<input type="file" accept="video/*" data-vid="${i}" class="sr"></label>`:""}
+    ${p._vid?vidSelHtml(p,i):""}
     <p class="small muted" data-ast="${i}" role="status" style="margin:0"></p>
-    <details class="comofoto"><summary>Cómo sacar las fotos de las vistas</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 a 12 fotos das la vuelta completa. Súbelas en el mismo orden.</li></ol></details></div>`;}
+    <details class="comofoto"><summary>Cómo sacar las fotos de las vistas</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 a 12 fotos das la vuelta completa. Súbelas en el mismo orden.</li><li>O graba un video corto (5 a 10 segundos) girando el producto lento, sobre un fondo liso, y toca «Sacar vistas de un video». El video no se sube: solo las fotos que elijas.</li></ol></details></div>`;}
 $("prods").addEventListener("input",e=>{const k=e.target.dataset.k,c=e.target.closest("[data-i]");if(!k||!c)return;const p=S.prods[+c.dataset.i];
   p[k]=e.target.type==="checkbox"?(e.target.checked?"Sí":"No"):e.target.value;
   if(k==="precio")e.target.value=p.precio=e.target.value.replace(/[^\d]/g,"");
@@ -4027,7 +4038,8 @@ async function subirFoto(file,nombre){
 const FOTOS=new Map(),PREV=new Map();
 function prev(u){const k=FOTOS.has(u)?u:[...FOTOS.keys()].find(x=>x.split("#")[0]===u);if(!k)return thumb(u);if(!PREV.has(k))PREV.set(k,URL.createObjectURL(FOTOS.get(k)));return PREV.get(k);}
 async function subirBlob(blob,nombre){const folder=await carpetaFotos();
-  const meta={name:(nombre||"producto").slice(0,60)+(blob.type==="image/webp"?".webp":".png"),parents:[folder],mimeType:blob.type};
+  if(!/^image\//.test(blob.type||""))throw new Error("Solo se pueden subir fotos.");
+  const meta={name:(nombre||"producto").slice(0,60)+({"image/webp":".webp","image/jpeg":".jpg"}[blob.type]||".png"),parents:[folder],mimeType:blob.type};
   const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));fd.append("file",blob);
   let r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
   if(r.status===401){await getToken("");r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
@@ -4089,6 +4101,64 @@ $("prods").addEventListener("click",e=>{const mv=e.target.closest("[data-ang-mv]
   p.angulos=L.join(" ");renderProds();angAbrir(i);setDirty(true);
   const foco=mv?document.querySelector(`[data-ang-mv="${i}:${j+d}:${d}"]`)||document.querySelector(`[data-ang-mv="${i}:${j+d}:${-d}"]`):document.querySelector(`[data-ang-add="${i}"]`);if(foco)(foco.tagName==="INPUT"?foco.closest("label"):foco).focus?.();
   angSay(i,mv?`Ángulo movido al lugar ${j+d+1}.`:`Ángulo quitado. Quedan ${L.length}.`);});
+
+/* ---------- vistas desde un video (Fase 1) ----------
+   El video se abre SOLO en este teléfono: se toman hasta 12 cuadros repartidos en todo el video, se dibujan en un lienzo
+   y se convierten en fotos JPG. El video se descarta enseguida (no se sube a Drive). La persona elige qué cuadros usar
+   y solo esos se suben, por el mismo camino de las fotos de siempre (subirBlob). */
+const VID_MAX_SEG=120,VID_LADO=1000;
+function vidSelHtml(p,i){const v=p._vid,n=v.cuadros.length,on=v.cuadros.filter(c=>c.on).length;
+  return `<div class="vsel" data-vsel="${i}"><p class="small" style="margin:0"><b>Saqué ${n} cuadros del video.</b> Toca una foto para quitarla o volver a elegirla. El video no se sube: solo las fotos que elijas.</p>
+    <ol class="vg" aria-label="Cuadros sacados del video">${v.cuadros.map((c,j)=>`<li><button type="button" data-vt="${i}:${j}" aria-pressed="${c.on}" aria-label="Cuadro ${j+1}${c.on?", elegido":", no elegido"}"><img src="${c.url}" alt=""><span>${j+1}</span></button></li>`).join("")}</ol>
+    <div class="vb"><button class="btn sm" type="button" data-vup="${i}" ${on?"":"disabled"}>Usar ${on} ${on===1?"foto":"fotos"}</button>
+    <label class="btn sec sm upl">Probar con otro video<input type="file" accept="video/*" data-vid="${i}" class="sr"></label>
+    <button class="btn quiet sm" type="button" data-vno="${i}">Descartar</button></div></div>`;}
+function vidLimpiar(p){if(p&&p._vid){p._vid.cuadros.forEach(c=>{try{URL.revokeObjectURL(c.url)}catch(e){}});delete p._vid;}}
+function vidEsperar(el,ev,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>{el.removeEventListener(ev,f);rej(new Error("tiempo"));},ms);
+  const f=()=>{clearTimeout(t);el.removeEventListener(ev,f);res();};el.addEventListener(ev,f);});}
+async function vidCuadros(file,n,avance){
+  if(!/^video\//.test(file.type||"")&&!/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name||""))throw new Error("Ese archivo no es un video. Elige un video.");
+  const url=URL.createObjectURL(file),v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.crossOrigin="anonymous";
+  try{v.src=url;
+    try{await vidEsperar(v,"loadeddata",20000);}catch(e){throw new Error("Este teléfono no pudo abrir el video. Prueba grabándolo de nuevo con la cámara del teléfono.");}
+    let d=v.duration;if(!isFinite(d)||d<=0)throw new Error("No pude leer cuánto dura el video. Prueba con otro.");
+    if(d<1)throw new Error("El video es muy corto. Graba al menos 3 segundos girando el producto.");
+    if(d>VID_MAX_SEG)throw new Error("El video es muy largo. Usa uno de menos de 2 minutos (con 5 a 10 segundos basta).");
+    const w=v.videoWidth,h=v.videoHeight;if(!w||!h)throw new Error("Este teléfono no pudo leer las imágenes del video. Prueba con otro.");
+    const k=Math.min(1,VID_LADO/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const cx=c.getContext("2d");
+    const out=[];
+    for(let j=0;j<n;j++){const t=d*(j+.5)/n;
+      if(Math.abs(v.currentTime-t)>1e-3){const sk=vidEsperar(v,"seeked",8000);v.currentTime=t;try{await sk;}catch(e){throw new Error("El video se trabó al leerlo. Prueba con uno más corto.");}}
+      if(v.requestVideoFrameCallback)await Promise.race([new Promise(r=>v.requestVideoFrameCallback(()=>r())),new Promise(r=>setTimeout(r,250))]);
+      cx.drawImage(v,0,0,c.width,c.height);
+      const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(!b||!/^image\//.test(b.type))throw new Error("No pude convertir el video en fotos en este teléfono.");
+      out.push({blob:b,url:URL.createObjectURL(b),on:true,t});if(avance)avance(j+1,n);}
+    return out;}
+  finally{try{v.removeAttribute("src");v.load();}catch(e){}URL.revokeObjectURL(url);}}   // el video se descarta aquí
+$("prods").addEventListener("change",async e=>{const inp=e.target.closest("[data-vid]");if(!inp||!inp.files.length)return;
+  const i=+inp.dataset.vid,p=S.prods[i];const file=inp.files[0];inp.value="";if(!p)return;
+  if(angOcupado){angSay(i,"Espera a que termine lo anterior.");return;}
+  const cabe=MAX_ANG-angLista(p).length;if(cabe<1){angSay(i,`Ya tienes las ${MAX_ANG} vistas posibles.`);return;}
+  angOcupado=true;vidLimpiar(p);angSay(i,'<span class="spin" aria-hidden="true"></span> Leyendo el video en tu teléfono…',1);
+  try{const cuadros=await vidCuadros(file,Math.min(cabe,MAX_ANG),(a,b)=>angSay(i,`<span class="spin" aria-hidden="true"></span> Sacando cuadros: ${a} de ${b}…`,1));
+    p._vid={cuadros};renderProds();angAbrir(i);angSay(i,`Listo: ${cuadros.length} cuadros. Quita los que salieron movidos y toca «Usar».`);}
+  catch(err){renderProds();angAbrir(i);angSay(i,err.message||"No pude leer ese video.");}
+  finally{angOcupado=false;}});
+$("prods").addEventListener("click",async e=>{const t=e.target.closest("[data-vt]"),up=e.target.closest("[data-vup]"),no=e.target.closest("[data-vno]");if(!t&&!up&&!no)return;
+  if(t){const [i,j]=t.dataset.vt.split(":").map(Number),p=S.prods[i];if(!p||!p._vid)return;const c=p._vid.cuadros[j];c.on=!c.on;
+    renderProds();angAbrir(i);const b=document.querySelector(`[data-vt="${i}:${j}"]`);if(b)b.focus();return;}
+  if(no){const i=+no.dataset.vno,p=S.prods[i];vidLimpiar(p);renderProds();angAbrir(i);angSay(i,"Descarté los cuadros del video.");return;}
+  const i=+up.dataset.vup,p=S.prods[i];if(!p||!p._vid||angOcupado)return;
+  const elegidas=p._vid.cuadros.filter(c=>c.on).slice(0,MAX_ANG-angLista(p).length);if(!elegidas.length)return;
+  angOcupado=true;let hechas=0;
+  try{for(const c of elegidas){angSay(i,`<span class="spin" aria-hidden="true"></span> Subiendo ${hechas+1} de ${elegidas.length}…`,1);
+      const url=await subirBlob(c.blob,(p.nombre||"producto")+" vista");const L=angLista(p);L.push(url);p.angulos=L.join(" ");FOTOS.set(url,c.blob);hechas++;setDirty(true);}
+    vidLimpiar(p);renderProds();angAbrir(i);const n=angLista(p).length;
+    angSay(i,n<2?"Foto lista. Agrega al menos una más para activar las vistas.":`Listo: ${n} fotos. Toca «Guardar» para que las vistas aparezcan en tu página.`);}
+  catch(err){p._vid.cuadros=p._vid.cuadros.filter(c=>!elegidas.slice(0,hechas).includes(c));renderProds();angAbrir(i);
+    angSay(i,(hechas?`Subí ${hechas} de ${elegidas.length}. `:"")+(err.message||"No se pudo subir. Revisa tu internet y prueba otra vez."));}
+  finally{angOcupado=false;}});
 $("prods").addEventListener("click",e=>{const b=e.target.closest("[data-rm-foto]");if(!b)return;const i=+b.dataset.rmFoto;S.prods[i].foto="";delete S.prods[i]._orig;renderProds();setDirty(true);document.querySelector(`[data-i="${i}"] details`).open=true;});
 /* ---------- estilo ---------- */
 function themeVals(){const t=TEMAS[S.biz.tema]||TEMAS.marino;return{paper:t.paper,sheet:t.sheet||"#FFFFFF",ink:t.ink,accent:t.accent,sea:t.sea,font:t.font,fx:t.fx||"Instrument Sans"};}
