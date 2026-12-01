@@ -3699,17 +3699,21 @@ const MARCA_P="prueba",MARCA_F="fotos-prueba";
 const Q_P="appProperties has { key='creatupagina' and value='"+MARCA_P+"' } and trashed=false";
 const Q_F="appProperties has { key='creatupagina' and value='"+MARCA_F+"' } and trashed=false";
 window.__PRUEBA_BLOQUEOS=PRUEBA.bloqueos;
-function pruebaBloquear(motivo,metodo,url){
-  PRUEBA.bloqueado=true;PRUEBA.bloqueos.push({motivo,metodo,url:String(url).split("?")[0],hora:new Date().toISOString()});
+function pruebaBloquear(motivo,metodo,url,grave){
+  const escritura=grave||String(metodo||"GET").toUpperCase()!=="GET";
+  PRUEBA.bloqueos.push({motivo,metodo,url:String(url).split("?")[0],hora:new Date().toISOString()});
   try{console.error("[PRUEBA] bloqueado:",motivo,metodo,String(url).split("?")[0]);}catch(e){}
+  /* una lectura bloqueada no envía nada y termina ahí; un intento de ESCRITURA bloquea además Guardar/Publicar por esta sesión */
+  if(!escritura)throw new Error("No pude abrir ese archivo: no es de esta página.");
+  PRUEBA.bloqueado=true;
   try{const b=document.querySelector(".pruebabar");if(b){b.classList.add("mal");b.textContent="La copia de prueba bloqueó una acción sobre un archivo que no es de prueba. No se guardó nada. Recarga la página.";}
     ["save","pub"].forEach(i=>{const e=document.getElementById(i);if(e)e.disabled=true;});}catch(e){}
   throw new Error("Esta copia de prueba bloqueó una acción sobre un archivo que no es de prueba. No se guardó nada.");}
 async function pruebaCuerpoJSON(opt){try{return JSON.parse(opt.body||"{}");}catch(e){return null;}}
 async function pruebaRevisar(url,opt={}){
   const m=String(opt.method||"GET").toUpperCase(),lee=m==="GET";let u;
-  try{u=new URL(url);}catch(e){return pruebaBloquear("dirección inválida",m,url);}
-  if(u.protocol!=="https:"||!["www.googleapis.com","sheets.googleapis.com"].includes(u.host))return pruebaBloquear("servidor no permitido",m,url);
+  try{u=new URL(url);}catch(e){return pruebaBloquear("dirección inválida",m,url,true);}
+  if(u.protocol!=="https:"||!["www.googleapis.com","sheets.googleapis.com"].includes(u.host))return pruebaBloquear("servidor no permitido",m,url,true);
   if(PRUEBA.bloqueado&&!lee)return pruebaBloquear("la sesión ya estaba bloqueada",m,url);
   const p=u.pathname,P=PRUEBA;let x;
   // Drive: buscar archivos (solo las dos búsquedas de prueba)
@@ -3761,7 +3765,7 @@ async function gfetch(url,opt={}){await pruebaRevisar(url,opt);return fetch(url,
 async function pruebaVerificar(id,marca,tipo){PRUEBA.revisando=id;
   try{const j=await api(`${API.drive}/files/${id}?fields=id,mimeType,trashed,appProperties`);
     const ok=j&&j.id===id&&!j.trashed&&j.mimeType===tipo&&j.appProperties&&j.appProperties.creatupagina===marca;
-    if(!ok)pruebaBloquear("el archivo no tiene la marca de prueba","GET",`${API.drive}/files/${id}`);
+    if(!ok)pruebaBloquear("el archivo no tiene la marca de prueba","GET",`${API.drive}/files/${id}`,true);
     return id;}finally{PRUEBA.revisando=null;}}
 const T_SHEET="application/vnd.google-apps.spreadsheet",T_FOLDER="application/vnd.google-apps.folder";
 
