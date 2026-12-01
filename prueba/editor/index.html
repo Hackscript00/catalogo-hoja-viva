@@ -51,6 +51,18 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tab i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:12px}
+/* menú ☰: fila fija con el botón y las mismas pestañas de siempre */
+.navrow{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.navrow .tabs{position:static;flex:1;min-width:0;border-bottom:0}
+.mbtn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.mbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mlist{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 170px);overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.18);display:grid;gap:2px}
+.mlist button,.mlist a{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;font-weight:600;font-size:16px;text-decoration:none;display:flex;align-items:center;cursor:pointer}
+.mlist button:hover,.mlist a[href]:hover{background:var(--wash)}
+.mlist [aria-current="true"]{background:var(--ink);color:var(--paper)}
+.mlist a[aria-disabled="true"]{opacity:.55;cursor:default}
+.mlist hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.mlist small{display:block;padding:0 14px 8px;color:var(--soft);font-size:13px}
 .panel{padding:18px 0}
 .panel>h2{margin-bottom:6px}.panel>p.muted{margin:0 0 16px}
 /* campos */
@@ -542,12 +554,26 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <main id="vEditor" class="wrap" hidden>
   <p class="muted small" id="loading" role="status"><span class="spin" aria-hidden="true"></span> Cargando tu planilla…</p>
   <div id="ed" hidden>
+    <div class="navrow">
+    <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Menú: ir a otra sección"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="mlist" id="menuLista" aria-label="Secciones del editor" hidden>
+      <button type="button" data-ir="panel">Hoy (resumen)</button>
+      <button type="button" data-ir="negocio">Mi negocio</button>
+      <button type="button" data-ir="productos">Productos</button>
+      <button type="button" data-ir="estilo">Colores y letras</button>
+      <button type="button" data-ir="publicar">Publicar</button>
+      <hr>
+      <button type="button" id="mAyuda">Ayuda</button>
+      <a id="mCatalogo" target="_blank" rel="noopener">Ver mi catálogo ↗<span class="sr"> (se abre en otra pestaña)</span></a>
+      <small id="mCatNota">Aparece cuando publiques tu página.</small>
+    </nav>
     <div class="tabs" role="tablist" aria-label="Partes de tu página">
       <button class="tab" role="tab" id="t-panel" aria-controls="p-panel" aria-selected="false" tabindex="-1"><i aria-hidden="true">★</i>Hoy</button>
       <button class="tab" role="tab" id="t-negocio" aria-controls="p-negocio" aria-selected="true"><i>1</i>Mi negocio</button>
       <button class="tab" role="tab" id="t-productos" aria-controls="p-productos" aria-selected="false" tabindex="-1"><i>2</i>Productos</button>
       <button class="tab" role="tab" id="t-estilo" aria-controls="p-estilo" aria-selected="false" tabindex="-1"><i>3</i>Colores y letras</button>
       <button class="tab" role="tab" id="t-publicar" aria-controls="p-publicar" aria-selected="false" tabindex="-1"><i>4</i>Publicar</button>
+    </div>
     </div>
 
     <section class="panel" id="p-panel" role="tabpanel" aria-labelledby="t-panel" hidden>
@@ -3812,6 +3838,20 @@ const TABS=["panel","negocio","productos","estilo","publicar"];
 function selectTab(n){TABS.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;p.hidden=!on;if(on)b.scrollIntoView({inline:"nearest",block:"nearest"});});cur=n;if(n==="publicar")renderCheck();renderAdvice();if(n==="estilo"){renderRecos();preview();}if(n==="panel"&&window.HVPanel)HVPanel.mostrar();window.scrollTo({top:0});}
 let cur="negocio";
 TABS.forEach((t,i)=>{const b=$("t-"+t);b.onclick=()=>selectTab(t);b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();selectTab(TABS[j]);$("t-"+TABS[j]).focus();}};});
+
+/* ---------- menú ☰: usa las mismas funciones de las pestañas (selectTab), la ayuda (openHelp) y el link de la tienda (storeUrl) ---------- */
+const MLISTA=$("menuLista"),MBTN=$("menuBtn");
+function menuAbrir(){MLISTA.querySelectorAll("[data-ir]").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===cur?"true":"false"));
+  const a=$("mCatalogo");if(pubId){a.href=storeUrl();a.removeAttribute("aria-disabled");$("mCatNota").hidden=true;}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");$("mCatNota").hidden=false;}
+  MLISTA.hidden=false;MBTN.setAttribute("aria-expanded","true");(MLISTA.querySelector('[aria-current="true"]')||MLISTA.querySelector("button")).focus();}
+function menuCerrar(foco){MLISTA.hidden=true;MBTN.setAttribute("aria-expanded","false");if(foco)MBTN.focus();}
+MBTN.onclick=()=>MLISTA.hidden?menuAbrir():menuCerrar(true);
+MLISTA.onclick=e=>{const b=e.target.closest("button,a");if(!b)return;
+  if(b.dataset.ir){menuCerrar(false);selectTab(b.dataset.ir);$("t-"+b.dataset.ir).focus();return;}
+  if(b.id==="mAyuda"){menuCerrar(true);openHelp();return;}
+  if(b.id==="mCatalogo"){if(!b.getAttribute("href")){e.preventDefault();return;}menuCerrar(true);}};
+document.addEventListener("pointerdown",e=>{if(!MLISTA.hidden&&!e.target.closest("#menuLista,#menuBtn"))menuCerrar(false);});
+document.addEventListener("keydown",e=>{if(!MLISTA.hidden&&e.key==="Escape"){e.preventDefault();menuCerrar(true);}});
 
 /* ---------- negocio ---------- */
 document.querySelectorAll("[data-b]").forEach(el=>el.addEventListener("input",()=>{S.biz[el.dataset.b]=el.value;setDirty(true);if(el.dataset.b==="nombre")preview();}));
