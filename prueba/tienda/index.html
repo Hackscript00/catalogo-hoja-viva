@@ -227,5 +227,83 @@ Para cualquier cambio o devoluci\xF3n, escr\xEDbenos por WhatsApp.`,NAT={verde:"
 </script>
 <script>function iniciarCine(){!window.gsap||!window.ScrollTrigger||(gsap.registerPlugin(ScrollTrigger),gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{const e="power3.out";gsap.timeline({defaults:{ease:e}}).fromTo(".still",{clipPath:"inset(16% 12% 16% 12% round 32px)"},{clipPath:"inset(0% 0% 0% 0% round 24px)",duration:1.3,clearProps:"clipPath"}).from(".still svg",{scale:1.22,duration:1.5},0).from(".hero h1",{y:44,autoAlpha:0,duration:1},.15).from(".hero .wrap > div:first-child > :not(h1)",{y:22,autoAlpha:0,stagger:.08,duration:.8},.4),gsap.fromTo(".still svg",{yPercent:0},{yPercent:-14,ease:"none",immediateRender:!1,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}}),gsap.fromTo(".hero h1",{yPercent:0},{yPercent:-18,ease:"none",immediateRender:!1,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}});const o=new Set;return window.__cine=()=>{const r=[...document.querySelectorAll("#grid .card")].filter(t=>!o.has(t.dataset.id));r.forEach(t=>o.add(t.dataset.id)),r.length&&(gsap.set(r,{autoAlpha:0,y:50}),ScrollTrigger.batch(r,{start:"top 94%",once:!0,onEnter:t=>{gsap.to(t,{autoAlpha:1,y:0,stagger:.09,duration:.85,ease:e,clearProps:"transform,opacity,visibility"}),t.forEach((a,s)=>{const n=a.querySelector(".art"),l=n&&n.querySelector("svg,img");n&&(gsap.fromTo(n,{clipPath:"inset(12% 12% 12% 12% round 22px)"},{clipPath:"inset(0% 0% 0% 0% round 0px)",duration:1.1,delay:s*.09,ease:e,clearProps:"clipPath"}),l&&gsap.fromTo(l,{scale:1.25},{scale:1,duration:1.3,delay:s*.09,ease:e,clearProps:"transform"}))})}}),ScrollTrigger.refresh())},window.__cine(),document.querySelectorAll(".steps li, .about .wrap").forEach(r=>gsap.from(r,{y:40,autoAlpha:0,duration:.9,ease:e,scrollTrigger:{trigger:r,start:"top 90%",once:!0}})),()=>{window.__cine=null}}))}(function(){const e=window.HV_TIENDA_ESTILO;if(e&&!e.animaOK())return;const i=o=>new Promise((r,t)=>{const a=document.createElement("script");a.src=o,a.async=!1,a.onload=r,a.onerror=t,document.head.appendChild(a)});i("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js").then(()=>i("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js")).then(()=>{const o=()=>{e&&!e.animaOK()||iniciarCine()};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()}).catch(()=>{})})();function apagarCine(){window.gsap&&(window.__cine=null,window.ScrollTrigger&&ScrollTrigger.getAll().forEach(e=>e.kill()),gsap.killTweensOf("*"),gsap.set("#grid .card, .hero h1, .hero .wrap > div:first-child > *, .steps li, .about .wrap, .still, .still svg",{clearProps:"all"}))}new MutationObserver(()=>{window.HV_TIENDA_ESTILO&&!HV_TIENDA_ESTILO.animaOK()&&apagarCine()}).observe(document.documentElement,{attributes:!0,attributeFilter:["data-plantilla","class"]});
 </script>
+<style>
+/* ---------- barra de quien vende (solo la ve en su propio teléfono) ---------- */
+.adm{background:#121417;color:#F3F1EC;font:500 14px/1.3 var(--body,system-ui,sans-serif);position:relative;z-index:60}
+.adm .adm-in{max-width:1180px;margin:0 auto;padding:10px 16px 12px;display:grid;gap:10px}
+.adm .adm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adm .adm-t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.adm .adm-t i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.adm .adm-t small{font-weight:500;color:#A8ADB4;font-size:13px}
+.adm .adm-x{min-height:36px;min-width:36px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:inherit;font:600 13px/1 inherit;padding:0 12px;cursor:pointer}
+.adm .adm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adm .adm-k{background:rgba(255,255,255,.06);border-radius:14px;padding:9px 11px;display:grid;gap:2px;min-width:0}
+.adm .adm-k small{color:#A8ADB4;font-size:12px;font-weight:600}
+.adm .adm-k b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.adm .adm-k em{font-style:normal;font-size:12px;color:#A8ADB4}
+.adm .adm-k.g b{color:#7EE2A8}
+.adm .adm-acc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.adm .adm-acc::-webkit-scrollbar{display:none}
+.adm .adm-acc a,.adm .adm-acc button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:inherit;text-decoration:none;font:600 14px/1 inherit;border:0;cursor:pointer;white-space:nowrap}
+.adm .adm-acc .p{background:#F3F1EC;color:#121417}
+.adm .adm-acc svg{width:17px;height:17px}
+.adm .adm-msg{margin:0;font-size:13px;color:#7EE2A8;min-height:0}
+.adm.min .adm-kpis,.adm.min .adm-acc,.adm.min .adm-msg{display:none}
+@media (min-width:760px){.adm .adm-in{grid-template-columns:auto 1fr;align-items:center}.adm .adm-top{grid-column:1/-1}.adm .adm-kpis{grid-template-columns:repeat(3,minmax(120px,170px))}.adm .adm-acc{margin:0;padding:0;justify-content:flex-end;flex-wrap:wrap}}
+body.adm-on #ownerEdit{display:none!important}
+</style>
+<div class="adm" id="adminBar" role="region" aria-label="Tu panel de vendedor" hidden><div class="adm-in">
+  <div class="adm-top"><span class="adm-t"><i aria-hidden="true"></i>Tu tienda <small>· solo tú ves esta barra</small></span><button type="button" class="adm-x" id="admMin" aria-expanded="true">Ocultar</button></div>
+  <div class="adm-kpis" id="admKpis"></div>
+  <nav class="adm-acc" aria-label="Editar tu tienda" id="admAcc"></nav>
+  <p class="adm-msg" id="admMsg" role="status" aria-live="polite"></p>
+</div></div>
+<script>/* barra de quien vende: aparece solo si este teléfono es el que publicó esta tienda */
+(function(){
+  var ADM_PFX="prueba:";   // la copia de prueba guarda con este prefijo
+  var ED="../editor/";
+  function leer(k){try{var v=localStorage.getItem(ADM_PFX+k);return v==null?null:JSON.parse(v)}catch(e){return null}}
+  var sid=new URLSearchParams(location.search).get("s"); if(!sid||new URLSearchParams(location.search).has("editar"))return;
+  var fid=null;
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(ADM_PFX+"mp:pub:")===0&&localStorage.getItem(k)===sid){fid=k.slice((ADM_PFX+"mp:pub:").length);break}}}catch(e){}
+  if(!fid)return;
+  var clp=function(n){return "$"+Number(n||0).toLocaleString("es-CL")};
+  var norm=function(n){return String(n||"").trim().toLowerCase()};
+  var libro=leer("hv:metricas:"+fid)||{pedidos:[]},costos=leer("hv:costos:"+fid)||{};
+  var desde=Date.now()-7*864e5,ventas=0,costo=0,con=0,pend=0;
+  (libro.pedidos||[]).forEach(function(x){
+    if(x.estado==="pendiente")pend++;
+    if(x.estado!=="concretada"||new Date(x.fecha).getTime()<desde)return;
+    ventas+=x.total||0;(x.items||[]).forEach(function(it){var c=costos[norm(it.n)];if(c>0){costo+=c*(it.q||1);con++}});
+  });
+  var g=ventas-costo,m=ventas?Math.round(g/ventas*100):0;
+  var k=function(c,t,v,s){return '<div class="adm-k '+c+'"><small>'+t+'</small><b>'+v+'</b><em>'+s+'</em></div>'};
+  document.getElementById("admKpis").innerHTML=
+    k("","Ventas · 7 días",clp(ventas),ventas?"concretadas":"anótalas en tu panel")+
+    k("g","Ganancia",con?clp(g):"—",con?m+"% de margen":"escribe tus costos")+
+    k("","Por confirmar",String(pend),pend===1?"pedido":"pedidos");
+  var sv=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+  var A=[["panel","","Inicio",sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')],
+    ["productos","&nuevo=1","Añadir producto",sv('<path d="M12 5v14M5 12h14"/>'),"p"],
+    ["productos","","Productos",sv('<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/>')],
+    ["negocio","","Mi negocio",sv('<path d="M3 10h18M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/>')],
+    ["estilo","","Colores y letras",sv('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>')],
+    ["compartir","","Compartir",sv('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>')],
+    ["ajustes","","Ajustes",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>')]];
+  document.getElementById("admAcc").innerHTML=A.map(function(a){
+    if(a[0]==="compartir")return '<button type="button" id="admShare">'+a[3]+a[2]+'</button>';
+    return '<a'+(a[4]?' class="p"':'')+' href="'+ED+'#ir='+a[0]+a[1]+'">'+a[3]+a[2]+'</a>';}).join("");
+  var bar=document.getElementById("adminBar");document.body.insertBefore(bar,document.body.firstChild);
+  bar.hidden=false;document.body.classList.add("adm-on");
+  var min=document.getElementById("admMin"),setMin=function(on){bar.classList.toggle("min",on);min.textContent=on?"Mostrar":"Ocultar";min.setAttribute("aria-expanded",String(!on));try{sessionStorage.setItem("adm:min",on?"1":"")}catch(e){}};
+  try{if(sessionStorage.getItem("adm:min"))setMin(true)}catch(e){}
+  min.onclick=function(){setMin(!bar.classList.contains("min"))};
+  document.getElementById("admShare").onclick=function(){
+    var u=location.href.split("#")[0],msg=document.getElementById("admMsg");
+    if(navigator.share)return navigator.share({title:document.title,url:u}).catch(function(){});
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){msg.textContent="Link copiado. Pégalo en WhatsApp o en tus redes."},function(){msg.textContent=u});
+  };
+})();
+</script>
 </body>
 </html>
