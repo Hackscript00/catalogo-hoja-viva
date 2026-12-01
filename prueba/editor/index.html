@@ -3,6 +3,9 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
+<script>/* COPIA DE PRUEBA: todo lo que esta página guarda en el navegador lleva el prefijo «prueba:», así no se mezcla con el editor real del mismo sitio. */
+(function(){try{var P="prueba:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
+S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>[Prueba] Mi página · Editor</title>
 <meta name="theme-color" content="#13313B">
@@ -23,6 +26,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height:1.15}h3{font-size:19px;line-height:1.25}
 .muted{color:var(--soft)}.small{font-size:14px}
+.pruebabar{background:#5A3B00;color:#FFF1D6;font-size:14px;line-height:1.35;padding:8px 16px;text-align:center}
+.pruebabar.mal{background:var(--danger);color:#fff;font-weight:700}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
 .top b{font:400 19px/1 var(--display)}
 .who{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
@@ -509,6 +514,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 </script>
 </head>
 <body>
+<div class="pruebabar" role="note"><b>Copia de prueba.</b> Usa solo tu cuenta de prueba. Aquí se crea una planilla aparte: tu página real no cambia.</div>
 <div class="wrap">
   <header class="top"><b>Mi página</b><button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>¿Te perdiste?</button></header>
 </div>
@@ -3674,20 +3680,97 @@ function getToken(prompt){return new Promise((res,rej)=>{
   tc.callback=r=>{if(r&&r.access_token){tok=r.access_token;res(tok);}else rej(new Error("No se pudo entrar con Google."));};
   tc.error_callback=e=>rej(new Error(e&&e.type==="popup_closed"?"Cerraste la ventana de Google antes de terminar. Vuelve a tocar «Entrar con Google».":"No se pudo entrar con Google."));
   tc.requestAccessToken({prompt:prompt??""});});}
+/* ---------- AISLAMIENTO DE LA COPIA DE PRUEBA ----------
+   Esta copia usa la misma app de Google que el editor real. Para no tocar NUNCA la planilla ni las fotos reales:
+   - busca y crea solo archivos con marca propia: creatupagina='prueba' (planilla) y 'fotos-prueba' (carpeta);
+   - TODA llamada a Google pasa por gfetch() → pruebaRevisar(), que solo deja pasar operaciones sobre esos archivos;
+   - antes de escribir, lee la marca del archivo en Google y la compara; si algo no calza, bloquea y no envía nada. */
+const PRUEBA={planilla:null,carpeta:null,buscada:false,pendiente:null,revisando:null,fotos:new Set(),bloqueado:false,bloqueos:[]};
+const MARCA_P="prueba",MARCA_F="fotos-prueba";
+const Q_P="appProperties has { key='creatupagina' and value='"+MARCA_P+"' } and trashed=false";
+const Q_F="appProperties has { key='creatupagina' and value='"+MARCA_F+"' } and trashed=false";
+window.__PRUEBA_BLOQUEOS=PRUEBA.bloqueos;
+function pruebaBloquear(motivo,metodo,url){
+  PRUEBA.bloqueado=true;PRUEBA.bloqueos.push({motivo,metodo,url:String(url).split("?")[0],hora:new Date().toISOString()});
+  try{console.error("[PRUEBA] bloqueado:",motivo,metodo,String(url).split("?")[0]);}catch(e){}
+  try{const b=document.querySelector(".pruebabar");if(b){b.classList.add("mal");b.textContent="La copia de prueba bloqueó una acción sobre un archivo que no es de prueba. No se guardó nada. Recarga la página.";}
+    ["save","pub"].forEach(i=>{const e=document.getElementById(i);if(e)e.disabled=true;});}catch(e){}
+  throw new Error("Esta copia de prueba bloqueó una acción sobre un archivo que no es de prueba. No se guardó nada.");}
+async function pruebaCuerpoJSON(opt){try{return JSON.parse(opt.body||"{}");}catch(e){return null;}}
+async function pruebaRevisar(url,opt={}){
+  const m=String(opt.method||"GET").toUpperCase(),lee=m==="GET";let u;
+  try{u=new URL(url);}catch(e){return pruebaBloquear("dirección inválida",m,url);}
+  if(u.protocol!=="https:"||!["www.googleapis.com","sheets.googleapis.com"].includes(u.host))return pruebaBloquear("servidor no permitido",m,url);
+  if(PRUEBA.bloqueado&&!lee)return pruebaBloquear("la sesión ya estaba bloqueada",m,url);
+  const p=u.pathname,P=PRUEBA;let x;
+  // Drive: buscar archivos (solo las dos búsquedas de prueba)
+  if(p==="/drive/v3/files"&&lee){const q=u.searchParams.get("q");if(q===Q_P||q===Q_F)return;return pruebaBloquear("búsqueda no permitida",m,url);}
+  // Drive: crear la carpeta de fotos de prueba
+  if(p==="/drive/v3/files"&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(b&&b.mimeType==="application/vnd.google-apps.folder"&&b.appProperties&&b.appProperties.creatupagina===MARCA_F&&Object.keys(b.appProperties).length===1&&!P.carpeta)return;
+    return pruebaBloquear("solo se puede crear la carpeta de prueba",m,url);}
+  // Drive: subir una foto (solo a la carpeta de prueba ya verificada)
+  if(p==="/upload/drive/v3/files"&&m==="POST"){let meta=null;
+    try{const blob=opt.body&&opt.body.get&&opt.body.get("metadata");meta=blob?JSON.parse(await blob.text()):null;}catch(e){}
+    if(meta&&P.carpeta&&Array.isArray(meta.parents)&&meta.parents.length===1&&meta.parents[0]===P.carpeta&&!meta.appProperties)return;
+    return pruebaBloquear("la foto no iba a la carpeta de prueba",m,url);}
+  // Drive: permiso público solo para fotos recién subidas en esta sesión
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)\/permissions$/))&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(P.fotos.has(x[1])&&b&&b.role==="reader"&&b.type==="anyone"&&Object.keys(b).length===2)return;
+    return pruebaBloquear("permiso sobre un archivo que no es una foto nueva de prueba",m,url);}
+  // Drive: revisiones (ver y publicar) solo de la planilla de prueba
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)\/revisions(\/[\w-]+)?$/))){
+    if(x[1]===P.planilla&&(lee||(m==="PATCH"&&x[2])))return;return pruebaBloquear("revisiones de un archivo que no es la planilla de prueba",m,url);}
+  // Drive: un archivo
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)$/))){const id=x[1];
+    if(lee){if(id===P.revisando||id===P.planilla||id===P.carpeta||P.fotos.has(id))return;
+      // foto antigua: solo si está dentro de la carpeta de prueba (se lista esa carpeta una vez; no se consulta el archivo desconocido)
+      if(u.searchParams.get("alt")==="media"&&(await pruebaFotosDeCarpeta()).has(id))return;
+      return pruebaBloquear("lectura de un archivo que no es de prueba",m,url);}
+    if(m==="PATCH"&&id===P.pendiente){const b=await pruebaCuerpoJSON(opt);
+      if(b&&b.appProperties&&b.appProperties.creatupagina===MARCA_P&&Object.keys(b.appProperties).length===1)return;}
+    return pruebaBloquear("cambio en un archivo que no es la planilla de prueba recién creada",m,url);}
+  // Sheets: crear la planilla de prueba (solo si no se encontró una)
+  if(p==="/v4/spreadsheets"&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(P.buscada&&!P.planilla&&!P.pendiente&&b&&b.properties&&String(b.properties.title||"").startsWith("[Prueba]"))return;
+    return pruebaBloquear("solo se puede crear la planilla de prueba",m,url);}
+  // Sheets: leer o escribir solo la planilla de prueba verificada
+  if((x=p.match(/^\/v4\/spreadsheets\/([\w-]+)([\/:].*)?$/))){if(x[1]===P.planilla)return;
+    return pruebaBloquear("la planilla no es la de prueba",m,url);}
+  return pruebaBloquear("operación no permitida",m,url);}
+/* lista (una vez por sesión) las fotos que ya están en la carpeta de prueba verificada */
+async function pruebaFotosDeCarpeta(){if(PRUEBA.viejas)return PRUEBA.viejas;const set=new Set();
+  try{if(!PRUEBA.carpeta){const l=await api(`${API.drive}/files?q=${encodeURIComponent(Q_F)}&fields=files(id)&spaces=drive`);
+      if(!(l.files&&l.files.length))return PRUEBA.viejas=set;fotosFolder=PRUEBA.carpeta=await pruebaVerificar(l.files[0].id,MARCA_F,T_FOLDER);}
+    const q=encodeURIComponent(`'${PRUEBA.carpeta}' in parents and trashed=false`);
+    const r=await fetch(`${API.drive}/files?q=${q}&fields=files(id)&pageSize=1000&spaces=drive`,{headers:{Authorization:"Bearer "+tok}});
+    if(r.ok)((await r.json()).files||[]).forEach(f=>set.add(f.id));}catch(e){}
+  return PRUEBA.viejas=set;}
+/* toda llamada a Google con el token pasa por aquí */
+async function gfetch(url,opt={}){await pruebaRevisar(url,opt);return fetch(url,opt);}
+/* lee la marca del archivo en Google; si no es la de prueba, bloquea */
+async function pruebaVerificar(id,marca,tipo){PRUEBA.revisando=id;
+  try{const j=await api(`${API.drive}/files/${id}?fields=id,mimeType,trashed,appProperties`);
+    const ok=j&&j.id===id&&!j.trashed&&j.mimeType===tipo&&j.appProperties&&j.appProperties.creatupagina===marca;
+    if(!ok)pruebaBloquear("el archivo no tiene la marca de prueba","GET",`${API.drive}/files/${id}`);
+    return id;}finally{PRUEBA.revisando=null;}}
+const T_SHEET="application/vnd.google-apps.spreadsheet",T_FOLDER="application/vnd.google-apps.folder";
+
 async function api(url,opt={},retry=true){
-  const r=await fetch(url,{...opt,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json",...(opt.headers||{})}});
+  const r=await gfetch(url,{...opt,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json",...(opt.headers||{})}});
   if(r.status===401&&retry){await getToken("");return api(url,opt,false);}
   if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(e){}throw new Error("Google respondió con un error ("+r.status+"). "+m);}
   return r.status===204?{}:r.json();}
 
 async function findFile(){
-  const q=encodeURIComponent("appProperties has { key='creatupagina' and value='1' } and trashed=false");
-  const l=await api(`${API.drive}/files?q=${q}&fields=files(id,name)&orderBy=createdTime&spaces=drive`);
-  if(l.files&&l.files.length){fileId=l.files[0].id;return true;}return false;}
+  const q=encodeURIComponent(Q_P);
+  const l=await api(`${API.drive}/files?q=${q}&fields=files(id,name)&orderBy=createdTime&spaces=drive`);PRUEBA.buscada=true;
+  if(l.files&&l.files.length){fileId=l.files[0].id;PRUEBA.planilla=await pruebaVerificar(fileId,MARCA_P,T_SHEET);return true;}return false;}
 async function createFile(){
-  const c=await api(API.sheets,{method:"POST",body:JSON.stringify({properties:{title:"Mi página web (no borrar)"},sheets:[{properties:{sheetId:0,title:"Productos",gridProperties:{frozenRowCount:1}}},{properties:{sheetId:1,title:"Tienda"}},{properties:{sheetId:2,title:"Registro",gridProperties:{frozenRowCount:1}}}]})});
-  fileId=c.spreadsheetId;
-  await api(`${API.drive}/files/${fileId}`,{method:"PATCH",body:JSON.stringify({appProperties:{creatupagina:"1"},description:"Planilla de tu página web. La edita la página «Mi página». No cambies los títulos de la fila 1."})});
+  const c=await api(API.sheets,{method:"POST",body:JSON.stringify({properties:{title:"[Prueba] Mi página web (no borrar)"},sheets:[{properties:{sheetId:0,title:"Productos",gridProperties:{frozenRowCount:1}}},{properties:{sheetId:1,title:"Tienda"}},{properties:{sheetId:2,title:"Registro",gridProperties:{frozenRowCount:1}}}]})});
+  fileId=c.spreadsheetId;PRUEBA.pendiente=fileId;
+  await api(`${API.drive}/files/${fileId}`,{method:"PATCH",body:JSON.stringify({appProperties:{creatupagina:MARCA_P},description:"PLANILLA DE PRUEBA de la copia /prueba/ del editor. No es tu página real."})});
+  PRUEBA.revisando=null;PRUEBA.planilla=await pruebaVerificar(fileId,MARCA_P,T_SHEET);PRUEBA.pendiente=null;
   S.biz={nombre:"",tema:"marino",numero_visible:"parcial",retiro:"Retiro en feria"};S.est={};
   S.prods=[{nombre:"Producto de ejemplo",precio:"3500",categoria:"General",descripcion:"Cámbialo por uno tuyo.",disponible:"Sí",etiqueta:"",color:"verde",foto:""}];
   await writeAll();}
@@ -3814,7 +3897,7 @@ $("consNo").onclick=()=>{tok=null;show("inicio");$("loginErr").textContent="No c
 async function openEditor(nuevo){
     if(!nuevo)await readAll();
     renderAll();show("editor");$("loading").hidden=true;$("ed").hidden=false;setDirty(false);
-    $("sheetLink").innerHTML=`Tu planilla está en tu Google Drive: <a href="https://docs.google.com/spreadsheets/d/${fileId}/edit" target="_blank" rel="noopener">Mi página web (no borrar)</a>. Ahí también queda el registro de lo que aceptaste (pestaña «Registro»).`;
+    $("sheetLink").innerHTML=`Tu planilla está en tu Google Drive: <a href="https://docs.google.com/spreadsheets/d/${fileId}/edit" target="_blank" rel="noopener">[Prueba] Mi página web (no borrar)</a>. Ahí también queda el registro de lo que aceptaste (pestaña «Registro»).`;
     let saved=(()=>{try{return localStorage.getItem("mp:pub:"+fileId)}catch(e){return ""}})();
     if(!saved){try{const l=await api(`${API.drive}/files/${fileId}/revisions?fields=revisions(published,publishedLink)&pageSize=1000`);const r=(l.revisions||[]).filter(x=>x.published&&x.publishedLink).pop();const m=r&&String(r.publishedLink).match(/\/d\/e\/(2PACX-[\w-]+)/);if(m)saved=m[1];}catch(e){}}
     if(saved){pubId=saved;showResult();}
@@ -3928,11 +4011,12 @@ $("addProd").onclick=()=>{S.prods.push({nombre:"",precio:"",categoria:(S.prods[S
 const thumb=u=>{const m=String(u||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);return m?"https://lh3.googleusercontent.com/d/"+m[1]+"=w200":u;};
 let fotosFolder=null;
 async function carpetaFotos(){if(fotosFolder)return fotosFolder;
-  const q=encodeURIComponent("appProperties has { key='creatupagina' and value='fotos' } and trashed=false");
-  const l=await api(`${API.drive}/files?q=${q}&fields=files(id)&spaces=drive`);
-  if(l.files&&l.files.length)return fotosFolder=l.files[0].id;
-  const f=await api(`${API.drive}/files?fields=id`,{method:"POST",body:JSON.stringify({name:"Fotos de mi página (no borrar)",mimeType:"application/vnd.google-apps.folder",appProperties:{creatupagina:"fotos"}})});
-  return fotosFolder=f.id;}
+  const q=encodeURIComponent(Q_F);
+  const l=await api(`${API.drive}/files?q=${q}&fields=files(id)&spaces=drive`);let id;
+  if(l.files&&l.files.length)id=l.files[0].id;
+  else id=(await api(`${API.drive}/files?fields=id`,{method:"POST",body:JSON.stringify({name:"[Prueba] Fotos de mi página (no borrar)",mimeType:"application/vnd.google-apps.folder",appProperties:{creatupagina:MARCA_F}})})).id;
+  PRUEBA.carpeta=await pruebaVerificar(id,MARCA_F,T_FOLDER);
+  return fotosFolder=id;}
 async function achicar(file,max=1400){const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   let cut=false;try{const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4*7)if(d[i]<200)n++;cut=n>d.length/4/7*.04;}catch(e){}
@@ -3945,15 +4029,15 @@ function prev(u){const k=FOTOS.has(u)?u:[...FOTOS.keys()].find(x=>x.split("#")[0
 async function subirBlob(blob,nombre){const folder=await carpetaFotos();
   const meta={name:(nombre||"producto").slice(0,60)+(blob.type==="image/webp"?".webp":".png"),parents:[folder],mimeType:blob.type};
   const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));fd.append("file",blob);
-  let r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
-  if(r.status===401){await getToken("");r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
+  let r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
+  if(r.status===401){await getToken("");r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
   if(!r.ok)throw new Error("Google no aceptó la foto ("+r.status+"). Prueba otra vez.");
-  const {id}=await r.json();
+  const {id}=await r.json();PRUEBA.fotos.add(id);
   await api(`${API.drive}/files/${id}/permissions`,{method:"POST",body:JSON.stringify({role:"reader",type:"anyone"})});
   const url="https://drive.google.com/file/d/"+id+"/view"+(blob.cut?"#sinfondo":"");FOTOS.set(url,blob);return url;}
 async function fotoLienzo(url){let blob=FOTOS.get(url);
   if(!blob){const m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await fetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await getToken("");r=await fetch(u,{headers:{Authorization:"Bearer "+tok}});}}
+    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await getToken("");r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});}}
       else r=await fetch(url.split("#")[0],{mode:"cors"});
       if(!r.ok)throw 0;blob=await r.blob();}catch(e){throw new Error("abrir");}}
   let bmp;try{bmp=await createImageBitmap(blob);}catch(e){throw new Error("abrir");}
@@ -4107,7 +4191,7 @@ $("check").onclick=e=>{const b=e.target.closest("[data-go]");if(b){selectTab(b.d
 async function save(){if(busy)return;busy=true;$("save").disabled=true;$("st").className="st";$("st").innerHTML='<span class="spin" aria-hidden="true"></span> Guardando…';
   try{await writeAll();setDirty(false);$("st").className="st ok";$("st").textContent=pubId?"Guardado. Tu página se actualiza en unos minutos.":"Guardado";return true;}
   catch(e){dirty=true;$("st").className="st dirty";$("st").textContent=/demasiad|No encontré|No pude confirmar/.test(e.message||"")?e.message:"No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
-  finally{busy=false;$("save").disabled=false;}}
+  finally{busy=false;$("save").disabled=PRUEBA.bloqueado;}}
 $("save").onclick=save;
 function storeUrl(){const u=new URL("../tienda/",location.href);u.searchParams.set("s",pubId);u.searchParams.set("p","0");u.searchParams.set("t","1");return u.toString();}
 function showResult(){const url=storeUrl();$("res").hidden=false;$("link").textContent=url;$("open").href=url;
@@ -4119,7 +4203,7 @@ $("pub").onclick=async()=>{const p=problems();$("pubErr").hidden=true;if(p.lengt
   const b=$("pub");b.disabled=true;const t0=b.textContent;b.innerHTML='<span class="spin" aria-hidden="true"></span> Publicando…';
   try{if(!(await save()))throw new Error("No se pudo guardar. Revisa tu internet y prueba otra vez.");await publish();try{localStorage.setItem("mp:pub:"+fileId,pubId)}catch(e){}showResult();$("res").scrollIntoView({block:"start"});$("open").focus();}
   catch(e){$("pubErr").textContent=e.message;$("pubErr").hidden=false;b.textContent=t0;}
-  finally{b.disabled=false;}};
+  finally{b.disabled=PRUEBA.bloqueado;}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").textContent);$("copy").textContent="¡Copiado!";}catch(e){$("copy").textContent="Mantén presionado el link para copiarlo";}setTimeout(()=>$("copy").textContent="Copiar link",2500);};
 
 /* ---------- asistente guiado ---------- */
