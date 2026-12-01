@@ -135,6 +135,16 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 .crow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600}
 .crow input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:3px;cursor:pointer}
 
+/* revisión de diseño: el foco no queda tapado por la barra de arriba ni por «Guardar» */
+html{scroll-padding-top:96px;scroll-padding-bottom:104px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* botones cómodos para el dedo (44 px) */
+.dash .d-per button,.dash .d-temas button{min-height:44px}
+.dash .d-hist li button{min-height:44px;min-width:44px;padding:0 10px;border-radius:12px}
+#galeria .gal-tabs button,#chat .chips2 button,#chat .msg .acc button,#chat .msg .acc a{min-height:44px}
+#rueda .rsl input[type=range]{height:44px}#rueda .rsw button{min-height:36px}
+.saltos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}
+.saltos button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sheet);color:inherit;font-weight:700;font-size:15px;cursor:pointer}
 /* letras y rueda de colores */
 .fsel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
@@ -378,6 +388,10 @@ html.lite .dash[data-tema="vidrio"] .d-card{backdrop-filter:none;-webkit-backdro
 .d-pend .d-pa button{flex:1;min-height:46px;border-radius:14px;font:700 14px var(--body);cursor:pointer;border:0;background:var(--d-card);color:var(--d-ink);box-shadow:var(--d-sh-sm)}
 .d-pend .d-pa button.ok{background:var(--d-acc);color:var(--d-onacc);box-shadow:none}
 .d-acs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.d-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.d-res button{display:grid;gap:3px;align-content:start;text-align:left;min-height:72px;padding:12px 10px;border-radius:18px;border:0;background:var(--d-chip);color:var(--d-ink);cursor:pointer;min-width:0}
+.d-res small{font:600 12px/1.2 var(--body);color:var(--d-soft)}.d-res b{font:700 clamp(15px,4.6vw,20px)/1.1 var(--d-num);font-variant-numeric:tabular-nums;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:normal}
+.d-res em{font-style:normal;font-size:12px;color:var(--d-soft)}.d-res .g b{color:var(--d-acc)}
 .d-ac{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:18px;border:0;background:var(--d-chip);color:var(--d-ink);font:600 15px/1.2 var(--body);text-align:left;text-decoration:none;cursor:pointer}
 .d-ac svg{flex:none;color:var(--d-acc)}.d-ac.prin{background:var(--d-ink);color:var(--d-card)}.d-ac.prin svg{color:inherit}
 .d-ac[aria-disabled="true"]{opacity:.5;cursor:default}
@@ -648,6 +662,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <main id="vEditor" class="wrap" hidden>
   <p class="muted small" id="loading" role="status"><span class="spin" aria-hidden="true"></span> Cargando tu planilla…</p>
   <div id="ed" hidden>
+    <h1 class="sr">Editor de tu página</h1>
     <div class="navrow">
     <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Menú: ir a otra sección"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="mlist" id="menuLista" aria-label="Secciones del editor" hidden>
@@ -718,6 +733,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 
     <section class="panel" id="p-estilo" role="tabpanel" aria-labelledby="t-estilo" hidden>
       <h2>Colores y letras</h2><p class="muted">Primero elige un estilo. Después cambia lo que quieras.</p>
+      <nav class="saltos" aria-label="Ir a una parte de Colores y letras"><button type="button" data-salto="plantRaiz">Estilos</button><button type="button" data-salto="cols">Colores</button><button type="button" data-salto="ft">Letras</button><button type="button" data-salto="prev">Vista previa</button></nav>
       <div class="stack">
         <div class="card stack" id="plantRaiz"></div>
         <div class="card stack" id="recoBox">
@@ -840,7 +856,6 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 </dialog>
 
 <!-- ===== ASISTENTE ===== -->
-<button class="chat-fab" id="chatBtn" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Asistente</button>
 <dialog class="dlg chat" id="chat" aria-labelledby="cT">
   <div class="dh"><div><h3 id="cT">Asistente</h3><p class="muted small" style="margin:0">Respuestas automáticas de la página. No es una persona.</p></div><button class="ico" type="button" id="cCerrar" aria-label="Cerrar asistente">✕</button></div>
   <div class="db" id="cLog" role="log" aria-live="polite" aria-label="Conversación"></div>
@@ -850,7 +865,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 
 <div class="bar" id="bar" hidden><div class="wrap">
   <span class="st" id="st" role="status" aria-live="polite">Todo guardado</span>
-  <span class="right"><button class="btn sec sm" id="helpBtn2" type="button" aria-haspopup="dialog" aria-label="Ayuda">Ayuda</button><button class="btn sm" id="save" type="button">Guardar</button></span>
+  <span class="right"><button class="btn sec sm" id="helpBtn2" type="button" aria-haspopup="dialog" aria-label="Ayuda: guía paso a paso">Ayuda</button><button class="btn sm" id="save" type="button">Guardar</button></span>
 </div></div>
 
 
@@ -3534,6 +3549,7 @@ var qrcode = function() {
       '<div class="d-temas" role="radiogroup" aria-label="Aspecto del panel">' +
       TEMAS.map(function (t) { return '<button type="button" role="radio" data-tema="' + t[0] + '" aria-checked="false"><i style="background:' + t[2] + '"></i>' + t[1] + '</button>'; }).join("") +
       '</div></div>' +
+      '<section class="d-card d-full" aria-labelledby="dResT"><h3 id="dResT" class="sr">Resumen de ventas</h3><div class="d-res" id="dRes"></div></section>' +
       '<section class="d-card d-full" aria-labelledby="dAccT"><h3 id="dAccT" class="sr">Accesos rápidos</h3><div class="d-acs">' +
       ACCESOS.map(function (a) { return a[0] === "ver" ? '<a class="d-ac" id="dVer" target="_blank" rel="noopener">' + ICO2[a[0]] + '<span>' + a[1] + '</span></a>' : '<button type="button" class="d-ac' + (a[0] === "nuevo" ? " prin" : "") + '" data-ac="' + a[0] + '">' + ICO2[a[0]] + '<span>' + a[1] + '</span></button>'; }).join("") +
       '</div><p class="d-sync" id="dSyncA" role="status" aria-live="polite"></p></section>' +
@@ -3613,6 +3629,11 @@ var qrcode = function() {
         if (!g.conCosto) return kpi("gan", "Ganancia", "—", '<button type="button" class="d-go" data-ac="costos">Escribe tus costos</button> para verla');
         return kpi("gan", "Ganancia" + (g.sinCosto ? " (aprox.)" : ""), clp(g.ganancia), g.margen + "% de margen" + (g.sinCosto ? " · faltan costos de algunos productos" : "")); })();
     var pend = libro.datos.pedidos.filter(function (x) { return x.estado === "pendiente"; });
+    var gg = ganancia(periodo), per = { hoy: "hoy", "7": "7 días", "30": "30 días", todo: "todo" }[periodo] || "";
+    $("dRes").innerHTML =
+      '<button type="button" data-ac="ventas"><small>Ventas · ' + per + '</small><b>' + clp(r.ingresos) + '</b><em>' + r.concretadas + ' concretada' + (r.concretadas === 1 ? "" : "s") + '</em></button>' +
+      '<button type="button" class="g" data-ac="' + (gg.conCosto ? "ventas" : "costos") + '"><small>Ganancia</small><b>' + (gg.conCosto ? clp(gg.ganancia) : "—") + '</b><em>' + (gg.conCosto ? gg.margen + "% de margen" : "escribe tus costos") + '</em></button>' +
+      '<button type="button" data-ac="pendientes"><small>Por confirmar</small><b>' + pend.length + '</b><em>pedido' + (pend.length === 1 ? "" : "s") + '</em></button>';
     $("dPendW").innerHTML = pend.length ? '<h4 class="d-h4">Por confirmar <span class="d-num">' + pend.length + '</span></h4><ul class="d-pend">' + pend.slice(0, 8).map(function (x) {
       return '<li><div class="d-pt"><span>#' + esc(x.id) + (x.cliente ? " · " + esc(x.cliente) : "") + '</span><span>' + clp(x.total) + '</span></div>' +
         '<p class="d-pi">' + esc(resumenItems(x)) + ' · ' + hace(x.fecha) + '</p>' +
@@ -3720,7 +3741,8 @@ var qrcode = function() {
   function acceso(a) {
     if (a === "nuevo") return api.nuevoProducto();
     if (a === "pedido") return abrirPedido();
-    if (a === "costos") { var el = raiz.querySelector("[data-cost]"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
+    if (a === "costos") { var el = raiz.querySelector("[data-cost]"); if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); } return; }
+    if (a === "ventas" || a === "pendientes") { var dst = a === "pendientes" && $("dPendW").firstChild ? $("dPendW") : $("dVenT"); dst.scrollIntoView({ block: "start" }); return; }
     if (a === "compartir") {
       var u = api.urlTienda(); if (!u) return estadoSync("", 'Primero publica tu página. <button type="button" class="d-go" data-go="publicar">Ir a Publicar</button>', true, "dSyncA");
       if (navigator.share) return navigator.share({ title: api.datos().biz.nombre || "Mi tienda", url: u }).catch(function () {});
@@ -4195,7 +4217,7 @@ window.HVRecomendador&&HVRecomendador.iniciar({datos:()=>S,marcar:()=>setDirty(t
 
 /* ---------- tabs ---------- */
 const TABS=["panel","negocio","productos","estilo","publicar"],PANELES=TABS.concat(["ajustes"]);
-function selectTab(n){PANELES.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;if(b){b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;}p.hidden=!on;if(on&&b)b.scrollIntoView({inline:"nearest",block:"nearest"});});cur=n;$("ajBtn").setAttribute("aria-current",n==="ajustes"?"page":"false");if(n==="ajustes")pintarAjustes();if(n==="publicar")renderCheck();renderAdvice();if(n==="estilo"){renderRecos();preview();}if(n==="panel"&&window.HVPanel)HVPanel.mostrar();window.scrollTo({top:0});}
+function selectTab(n){PANELES.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;if(b){b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;}p.hidden=!on;if(on&&b)b.scrollIntoView({inline:"nearest",block:"nearest"});});cur=n;if(!TABS.includes(n))$("t-panel").tabIndex=0;$("ajBtn").setAttribute("aria-current",n==="ajustes"?"page":"false");if(n==="ajustes")pintarAjustes();if(n==="publicar")renderCheck();renderAdvice();if(n==="estilo"){renderRecos();preview();}if(n==="panel"&&window.HVPanel)HVPanel.mostrar();window.scrollTo({top:0,behavior:"instant"});}
 let cur="negocio";
 TABS.forEach((t,i)=>{const b=$("t-"+t);b.onclick=()=>selectTab(t);b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();selectTab(TABS[j]);$("t-"+TABS[j]).focus();}};});
 
@@ -4558,6 +4580,7 @@ $("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GAL.gru
 $("gLista").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;if(GAL.tipo==="t")S.est.fuente=b.dataset.f;else S.est.fuente_texto=b.dataset.f;setDirty(true);renderEstilo();
   const d=$("galeria");d.close?d.close():d.removeAttribute("open");document.querySelector(`[data-galeria="${GAL.tipo}"]`).focus();};
 $("gCerrar").onclick=()=>{const d=$("galeria");d.close?d.close():d.removeAttribute("open");};
+document.querySelector(".saltos").onclick=e=>{const b=e.target.closest("[data-salto]");if(!b)return;const d=$(b.dataset.salto),c=d.closest(".card")||d;c.scrollIntoView({block:"start"});};
 $("resetCols").onclick=()=>{["fondo","tarjetas","texto","destacado","acento"].forEach(k=>delete S.est[k]);renderEstilo();setDirty(true);};
 
 /* ---------- guardar / publicar ---------- */
@@ -4568,6 +4591,7 @@ function problems(){const p=[];if(!String(S.biz.nombre||"").trim())p.push(["nego
   S.prods.forEach((x,i)=>{if(!String(x.nombre).trim())p.push(["productos",`El producto ${i+1} no tiene nombre.`]);if(!String(x.precio).trim())p.push(["productos",`«${x.nombre||"Producto "+(i+1)}» no tiene precio.`]);});
   if(!$("cwarn").hidden)p.push(["estilo","Con tus colores, las letras casi no se leen."]);return p;}
 function advice(){const a=[],b=S.biz,P=S.prods.filter(x=>String(x.nombre).trim()),t=x=>String(x||"").trim();
+  P.filter(x=>t(x.nombre)==="Producto de ejemplo"||t(x.descripcion)==="Cámbialo por uno tuyo.").forEach(x=>a.push(["productos",t(x.nombre)==="Producto de ejemplo"?"Todavía tienes el «Producto de ejemplo»: cámbialo por uno tuyo o bórralo.":`«${t(x.nombre)}» todavía tiene la descripción de ejemplo («Cámbialo por uno tuyo»). Escribe una de verdad o déjala vacía.`]));
   const n=(k,sing,plur)=>k===1?sing:plur.replace("#",k);
   if(!t(b.titulo))a.push(["negocio","Escribe la frase grande de la portada: es lo primero que lee quien entra."]);
   if(!t(b.descripcion))a.push(["negocio","Cuenta en una línea qué vendes y de dónde eres."]);
@@ -4628,17 +4652,19 @@ const HELP={
    q:[["¿Cómo pongo una foto?","Abre «Más datos» y toca «Subir foto» para elegirla desde tu galería. Si no tienes, la página pone un dibujo de color."],["¿Cómo le quito el fondo a una foto?","Después de subirla, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta cómo quedó, toca «Volver a la foto original»."],["¿Cómo saco una buena foto?","Cerca de una ventana, de día y sin flash. El producto solo, entero, con una pared lisa atrás."],["¿Cómo muestro mi producto desde varios lados?","Abre «Más datos» y busca «Vistas del producto». Sube de 2 a 12 fotos girando el producto un poco entre una y otra, o toca «Sacar vistas de un video»: grabas el producto girando, eliges los cuadros que salieron bien y solo esas fotos se suben. El video no se sube."],["¿Cómo ordeno los productos?","Usa la flecha ↑ para subir un producto. El primero de la lista sale primero."],["Borré un producto sin querer","Si todavía no tocaste «Guardar», recarga la página y vuelve a entrar: se recupera lo último guardado."]]},
  estilo:{t:"Colores y letras",s:["Toca un estilo para partir.","Si quieres, cambia cada color: toca el cuadrito y elige en la rueda de colores.","Elige la letra de los títulos y del texto. Toca «Ver todas» para verlas dibujadas.","Mira «Así se ve». Si aparece el aviso rojo, cambia el color hasta que desaparezca.","Toca «Guardar»."],
    q:[["Quiero volver a como estaba","Toca «Volver a los colores del estilo»."]]},
+ ajustes:{t:"Ajustes y cuenta",s:["Aquí cambias de cuenta de Google o cierras la sesión.","También tienes el link de tu tienda y de tu planilla.","Si prestas tu teléfono, toca «Cerrar sesión» al terminar."],
+   q:[["¿Qué pasa si cierro la sesión?","Nada se borra. Tu página sigue publicada. Para volver a editar, entras de nuevo con tu Gmail."],["¿Qué borra «Borrar pedidos y costos»?","Solo los pedidos anotados y los costos guardados en este teléfono. Tu página y tu planilla no cambian."]]},
  publicar:{t:"Publicar",s:["Revisa la lista: si falta algo, toca «Ir a arreglarlo».","Toca «Publicar mi página».","Copia tu link o compártelo por WhatsApp.","Descarga tu QR e imprímelo."],
    q:[["Cambié algo y no se ve en mi página","Toca «Guardar» y espera unos 5 minutos. Google demora un poco en actualizar."],["¿Tengo que publicar cada vez?","No. Publicas una sola vez. Después basta con «Guardar»."],["Perdí mi link","Vuelve a entrar aquí con tu Gmail y ve a «Publicar»: ahí está tu link."]]}
 };
-function openHelp(){helpFrom=document.activeElement;const k=!$("vConsent").hidden?"consent":($("vEditor").hidden?"inicio":cur),h=HELP[k];
-  $("hBody").innerHTML=`<p class="muted" style="margin:0">Estás en: <b>${h.t}</b></p><ol>${h.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+function openHelp(){helpFrom=document.activeElement;const k0=!$("vConsent").hidden?"consent":($("vEditor").hidden?"inicio":cur),k=HELP[k0]?k0:"panel",h=HELP[k];
+  $("hBody").innerHTML=`<button type="button" class="btn sec sm" data-asis-abrir style="justify-self:start;margin-bottom:10px">Escribirle al asistente</button><p class="muted" style="margin:0">Estás en: <b>${h.t}</b></p><ol>${h.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
    ${h.q.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}
    ${!["inicio","consent"].includes(k)?`<p style="margin:14px 0 4px;font-weight:700">Ir a otra parte</p><div class="chips">${TABS.map(t=>`<button type="button" data-h="${t}">${HELP[t].t}</button>`).join("")}</div>`:""}`;
   $("help").hidden=false;$("scrim").hidden=false;$("hClose").focus();}
 let helpFrom=null;function closeHelp(){$("help").hidden=true;$("scrim").hidden=true;(helpFrom||$("helpBtn")).focus();}
-$("helpBtn").onclick=openHelp;$("helpBtn2").onclick=openHelp;$("hClose").onclick=closeHelp;$("scrim").onclick=closeHelp;
-$("hBody").onclick=e=>{const b=e.target.closest("[data-h]");if(b){closeHelp();selectTab(b.dataset.h);$("t-"+b.dataset.h).focus();}};
+$("helpBtn2").onclick=openHelp;$("hClose").onclick=closeHelp;$("scrim").onclick=closeHelp;
+$("hBody").onclick=e=>{if(e.target.closest("[data-asis-abrir]")){closeHelp();asisAbrir();return;}const b=e.target.closest("[data-h]");if(b){closeHelp();selectTab(b.dataset.h);$("t-"+b.dataset.h).focus();}};
 document.addEventListener("keydown",e=>{if($("help").hidden)return;if(e.key==="Escape")closeHelp();
   if(e.key==="Tab"){const f=[...$("help").querySelectorAll("button,summary,a[href]")];const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
@@ -4692,6 +4718,7 @@ function asisResponder(q){asisMsg(q,"yo");const e=asisBuscar(q);const tip=docume
   setTimeout(()=>{tip.remove();if(e)asisMsg(e.r,"bot",e.a);else asisMsg("No entendí bien tu pregunta. Prueba con otras palabras, o toca uno de estos temas:","bot",[["Productos y fotos","q:¿Cómo agrego un producto?"],["Colores y letras","q:Cambiar colores"],["Publicar","q:¿Cómo publico?"],["Me perdí","q:Me perdí"]]);},380);}
 function asisAccion(v){const d=$("chat"),cerrar=()=>{d.close?d.close():d.removeAttribute("open");};
   if(v.startsWith("q:"))return asisResponder(v.slice(2));
+  if(v==="guia"){cerrar();openHelp();return;}
   if(v.startsWith("doc:")){window.open({terminos:"../../terminos/",privacidad:"../../privacidad/"}[v.slice(4)],"_blank","noopener");return;}
   const enEditor=!$("vEditor").hidden&&!$("ed").hidden;
   if(!enEditor)return asisMsg("Primero entra con tu cuenta de Google (botón «Entrar con Google» o «Seguir editando»). Después te llevo a esa parte.","bot");
@@ -4700,15 +4727,13 @@ function asisAccion(v){const d=$("chat"),cerrar=()=>{d.close?d.close():d.removeA
   if(v==="nuevo"){selectTab("productos");setTimeout(()=>$("addProd").click(),40);return;}
   if(v==="pedido"){selectTab("panel");setTimeout(()=>{const b=document.querySelector('.d-ac[data-ac="pedido"]');if(b)b.click();},80);return;}
   if(v.startsWith("ir:")){const n=v.slice(3);selectTab(n);($("t-"+n)||$("ajT")).focus();}}
-function asisAbrir(){const d=$("chat");if(!$("cLog").children.length){asisMsg("¡Hola! Soy el asistente de tu página. Escribe tu pregunta o toca un tema de abajo.","bot");
+function asisAbrir(){asisDesde=document.activeElement;const d=$("chat");if(!$("cLog").children.length){asisMsg("¡Hola! Soy el asistente de tu página. Escribe tu pregunta o toca un tema de abajo. Si prefieres, mira la guía paso a paso de la parte donde estás.","bot",[["Ver la guía de esta parte","guia"]]);
     $("cChips").innerHTML=CHIPS.map(c=>`<button type="button" data-asis="q:${c}">${c}</button>`).join("");}
   d.showModal?d.showModal():d.setAttribute("open","");$("cIn").focus();}
-$("chatBtn").onclick=asisAbrir;$("cCerrar").onclick=()=>{const d=$("chat");d.close?d.close():d.removeAttribute("open");$("chatBtn").focus();};
+let asisDesde=null;$("helpBtn").onclick=asisAbrir;$("cCerrar").onclick=()=>{const d=$("chat");d.close?d.close():d.removeAttribute("open");(asisDesde||$("helpBtn")).focus();};
 $("cForm").onsubmit=e=>{e.preventDefault();const q=$("cIn").value.trim();if(!q)return;$("cIn").value="";asisResponder(q);};
 $("chat").addEventListener("click",e=>{const b=e.target.closest("[data-asis]");if(b)asisAccion(b.dataset.asis);});
 /* el botón del asistente sube cuando aparece la barra de Guardar */
-new MutationObserver(()=>document.body.classList.toggle("sin-barra",$("bar").hidden)).observe($("bar"),{attributes:true,attributeFilter:["hidden"]});
-document.body.classList.toggle("sin-barra",$("bar").hidden);
 
 /* ---------- arranque ---------- */
 if(!haveId()){$("conf").hidden=false;$("login").disabled=true;$("login").style.opacity=.5;}
