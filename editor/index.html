@@ -22,6 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height:1.15}h3{font-size:19px;line-height:1.25}
 .muted{color:var(--soft)}.small{font-size:14px}
+.pruebabar.mal{background:var(--danger);color:#fff;font-weight:700;font-size:14px;line-height:1.35;padding:8px 16px;text-align:center}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
 .top b{font:400 19px/1 var(--display)}
 .who{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
@@ -50,6 +51,18 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tab i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:12px}
+/* menú ☰: fila fija con el botón y las mismas pestañas de siempre */
+.navrow{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.navrow .tabs{position:static;flex:1;min-width:0;border-bottom:0}
+.mbtn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.mbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mlist{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 170px);overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.18);display:grid;gap:2px}
+.mlist button,.mlist a{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:inherit;text-align:left;font-weight:600;font-size:16px;text-decoration:none;display:flex;align-items:center;cursor:pointer}
+.mlist button:hover,.mlist a[href]:hover{background:var(--wash)}
+.mlist [aria-current="true"]{background:var(--ink);color:var(--paper)}
+.mlist a[aria-disabled="true"]{opacity:.55;cursor:default}
+.mlist hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.mlist small{display:block;padding:0 14px 8px;color:var(--soft);font-size:13px}
 .panel{padding:18px 0}
 .panel>h2{margin-bottom:6px}.panel>p.muted{margin:0 0 16px}
 /* campos */
@@ -79,7 +92,26 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 .fotorow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .fthumb{width:72px;height:72px;border-radius:12px;object-fit:contain;background:repeating-conic-gradient(var(--line) 0 25%,var(--sheet) 0 50%) 0 0/16px 16px;border:1px solid var(--line)}
 .fthumb.empty{display:grid;place-items:center;font-size:12px;color:var(--soft)}
-.upl{position:relative;cursor:pointer}.upl:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.upl{position:relative;cursor:pointer}
+/* vistas del producto: fotos desde distintos lados */
+.ang{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.angs{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.angs li{border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:6px;background:var(--sheet)}
+.angs .fthumb{width:100%;height:auto;aspect-ratio:1}
+.angs .an{font-size:13px;font-weight:700;color:var(--soft);text-align:center}
+.angs .ab{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.angs .ab .ico{width:44px;height:44px;font-size:16px}
+/* vistas desde un video: el video se procesa en el teléfono y se descarta; solo se suben las fotos elegidas */
+.vsel{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:8px 0;display:grid;gap:10px;background:var(--wash)}
+.vsel .vg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.vsel .vg button{position:relative;display:block;width:100%;padding:0;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sheet);cursor:pointer;aspect-ratio:1}
+.vsel .vg button img{width:100%;height:100%;object-fit:cover;display:block}
+.vsel .vg button span{position:absolute;left:4px;top:4px;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.vsel .vg button[aria-pressed="false"]{border-color:var(--line);opacity:.45}
+.vsel .vg button[aria-pressed="false"] span{background:var(--soft)}
+.vsel .vb{display:flex;flex-wrap:wrap;gap:8px}
+.angs .ab .ico:disabled{opacity:.35;cursor:default}
+.angs .ab label.ico{position:relative;font-size:13px;font-weight:700}.upl:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;line-height:1.45}.chk input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--ink);cursor:pointer}
 .empty{text-align:center;padding:28px 16px;border:1.5px dashed var(--line);border-radius:18px;color:var(--soft)}
 /* estilo */
@@ -486,6 +518,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 </script>
 </head>
 <body>
+<div class="pruebabar" role="alert" hidden></div>
 <div class="wrap">
   <header class="top"><b>Mi página</b><button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>¿Te perdiste?</button></header>
 </div>
@@ -531,12 +564,26 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <main id="vEditor" class="wrap" hidden>
   <p class="muted small" id="loading" role="status"><span class="spin" aria-hidden="true"></span> Cargando tu planilla…</p>
   <div id="ed" hidden>
+    <div class="navrow">
+    <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Menú: ir a otra sección"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="mlist" id="menuLista" aria-label="Secciones del editor" hidden>
+      <button type="button" data-ir="panel">Hoy (resumen)</button>
+      <button type="button" data-ir="negocio">Mi negocio</button>
+      <button type="button" data-ir="productos">Productos</button>
+      <button type="button" data-ir="estilo">Colores y letras</button>
+      <button type="button" data-ir="publicar">Publicar</button>
+      <hr>
+      <button type="button" id="mAyuda">Ayuda</button>
+      <a id="mCatalogo" target="_blank" rel="noopener">Ver mi catálogo ↗<span class="sr"> (se abre en otra pestaña)</span></a>
+      <small id="mCatNota">Aparece cuando publiques tu página.</small>
+    </nav>
     <div class="tabs" role="tablist" aria-label="Partes de tu página">
       <button class="tab" role="tab" id="t-panel" aria-controls="p-panel" aria-selected="false" tabindex="-1"><i aria-hidden="true">★</i>Hoy</button>
       <button class="tab" role="tab" id="t-negocio" aria-controls="p-negocio" aria-selected="true"><i>1</i>Mi negocio</button>
       <button class="tab" role="tab" id="t-productos" aria-controls="p-productos" aria-selected="false" tabindex="-1"><i>2</i>Productos</button>
       <button class="tab" role="tab" id="t-estilo" aria-controls="p-estilo" aria-selected="false" tabindex="-1"><i>3</i>Colores y letras</button>
       <button class="tab" role="tab" id="t-publicar" aria-controls="p-publicar" aria-selected="false" tabindex="-1"><i>4</i>Publicar</button>
+    </div>
     </div>
 
     <section class="panel" id="p-panel" role="tabpanel" aria-labelledby="t-panel" hidden>
@@ -545,7 +592,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
     </section>
 
     <section class="panel" id="p-negocio" role="tabpanel" aria-labelledby="t-negocio">
-      <h2>Mi negocio</h2><p class="muted">Lo que verán tus clientas arriba de tu página.</p>
+      <h2>Mi negocio</h2><p class="muted">Lo que verán tus clientes arriba de tu página.</p>
       <div class="advice" id="adv-negocio" role="status" hidden></div>
       <div class="stack">
         <label class="f">Nombre de tu negocio<input type="text" data-b="nombre" maxlength="60" placeholder="Ej: Dulces del Sur"></label>
@@ -564,6 +611,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
           <label class="f">Retiro<input type="text" data-b="retiro" maxlength="60" placeholder="Ej: Retiro en feria"></label>
         </div>
         <label class="f">Cambios y devoluciones <small>Si lo dejas vacío, tu página muestra un texto según la Ley del Consumidor: 10 días de retracto en compras a distancia (salvo alimentos frescos, productos hechos a pedido o de higiene abiertos) y 6 meses de garantía legal por fallas.</small><textarea data-b="devoluciones" maxlength="700" placeholder="Déjalo vacío para usar el texto según la ley, o escribe tus condiciones (sin quitar derechos de la ley)."></textarea></label>
+        <label class="f">Título de tu historia <small>Opcional. Si lo dejas vacío, tu página dice «Nuestra historia».</small><input type="text" data-b="historia_titulo" maxlength="40" placeholder="Ej: Sobre mí, Sobre nosotros, Quiénes somos"></label>
         <label class="f">Sobre ti <small>Opcional, 2 o 3 frases.</small><textarea data-b="historia" maxlength="400" placeholder="Ej: Cocino con recetas de mi familia."></textarea></label>
         <div class="f"><span>Tu foto o la de tu puesto <small>Opcional. Sale junto a «Sobre ti». Sube solo fotos tuyas o de personas que te dieron permiso.</small></span>
           <div class="fotorow" data-bizfoto="retrato"></div><p class="small muted" data-bst="retrato" role="status" style="margin:0"></p></div>
@@ -627,7 +675,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
         <div class="advice" id="adv-publicar" style="margin:0" hidden></div>
         <div class="res" id="res" hidden>
           <h2>¡Tu página está lista!</h2>
-          <p style="margin:6px 0 0">Este es tu link. Compártelo con tus clientas.</p>
+          <p style="margin:6px 0 0">Este es tu link. Compártelo con tus clientes.</p>
           <div class="lnk" id="link"></div>
           <div class="row">
             <a class="btn acc" id="open" href="#" target="_blank" rel="noopener">Abrir mi página</a>
@@ -3264,7 +3312,7 @@ var qrcode = function() {
       estadoSync("", '<span class="spin" aria-hidden="true"></span> Guardando…', true);
       api.guardar().then(function (ok) {
         if (!ok) return estadoSync("err", "No se pudo guardar. Revisa tu internet; lo intentamos de nuevo al próximo cambio.");
-        if (api.publicada()) estadoSync("ok", "Listo. Tus clientas lo verán en tu página en unos minutos.");
+        if (api.publicada()) estadoSync("ok", "Listo. Tus clientes lo verán en tu página en unos minutos.");
         else estadoSync("", 'Guardado. Tu página aún no está publicada. <button type="button" class="d-go" data-go="publicar">Publicarla</button>', true);
         api.refrescar();
       });
@@ -3302,7 +3350,7 @@ var qrcode = function() {
       '<p class="d-sync" id="dSyncV" role="status" aria-live="polite"></p><div id="dPendW"></div>' +
       '<div class="d-bloque"><h4 class="d-h4">Lo más pedido</h4><ol class="d-top" id="dTop"></ol></div>' +
       '<details class="d-hist" id="dHist"><summary>Ver todos los pedidos</summary><ul id="dHistL"></ul></details>' +
-      '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientas no las ven.</p></section>' +
+      '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientes no las ven.</p></section>' +
       '</div>' + dialogo();
     eventos();
   }
@@ -3471,12 +3519,12 @@ var qrcode = function() {
 </script>
 <script>/* panel/recomendador.js */
 /* =====================================================================
-   panel/recomendador.js — «¿Cómo verán tu tienda tus clientas?»
+   panel/recomendador.js — «¿Cómo verán tu tienda tus clientes?»
    ---------------------------------------------------------------------
    Muestra los 4 estilos (comun/plantillas.js) con una mini tienda hecha
    con los productos y colores reales de la emprendedora, marca el
    recomendado según lo que vende y guarda la elección:
-   - en la planilla (fila "plantilla"): es lo que ven las clientas
+   - en la planilla (fila "plantilla"): es lo que ven los clientes
    - en este teléfono (Almacen, hv:plantilla:<idPlanilla>): copia local
    El editor le pasa sus funciones con HVRecomendador.iniciar(api):
      api.datos(), api.marcar(), api.idPlanilla(), api.rubro(),
@@ -3527,7 +3575,7 @@ var qrcode = function() {
     var L = PL().lista, rec = PL().recomendar(infoNegocio()), sel = actual(), url = api.urlTienda();
     var lite = document.documentElement.classList.contains("lite");
     raiz.innerHTML =
-      '<h3 id="plT">¿Cómo verán tu tienda tus clientas?</h3>' +
+      '<h3 id="plT">¿Cómo verán tu tienda tus clientes?</h3>' +
       '<p class="muted small" style="margin:0">Cuatro estilos. Te marcamos el que mejor va con lo que vendes. Toca «Usar este» y después «Guardar».</p>' +
       '<p class="pl-porque"><b>Recomendado: ' + esc(L[rec.id].nombre) + '.</b> ' + esc(rec.porque) + '</p>' +
       '<div class="pl-grid" role="radiogroup" aria-labelledby="plT">' +
@@ -3623,6 +3671,7 @@ const $=id=>document.getElementById(id);
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const API={drive:"https://www.googleapis.com/drive/v3",sheets:"https://sheets.googleapis.com/v4/spreadsheets"};
 const KEYS=["nombre","rubro","titulo","descripcion","lugar","hoy","envio","retiro","whatsapp","numero_visible","tema","historia","logo","retrato","devoluciones","portada","plantilla","estado"];
+const OKEYS=["historia_titulo"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
 const EKEYS=["fondo","tarjetas","texto","destacado","acento","fuente","fuente_texto"];
 const COLS=[["fondo","Fondo de la página","paper"],["tarjetas","Fondo de las tarjetas","sheet"],["texto","Letras y botones","ink"],["destacado","Precios y detalles","accent"],["acento","Categorías e íconos","sea"]];
 const PCOLS=["rojo","coral","amarillo","verde","salvia","azul","azul oscuro","rosa"];
@@ -3637,20 +3686,101 @@ function getToken(prompt){return new Promise((res,rej)=>{
   tc.callback=r=>{if(r&&r.access_token){tok=r.access_token;res(tok);}else rej(new Error("No se pudo entrar con Google."));};
   tc.error_callback=e=>rej(new Error(e&&e.type==="popup_closed"?"Cerraste la ventana de Google antes de terminar. Vuelve a tocar «Entrar con Google».":"No se pudo entrar con Google."));
   tc.requestAccessToken({prompt:prompt??""});});}
+/* ---------- GUARDIÁN ----------
+   Protección contra errores: la página solo trabaja con TU planilla y TU carpeta de fotos de esta app:
+   - busca y crea solo archivos con su marca: creatupagina='1' (planilla) y 'fotos' (carpeta);
+   - TODA llamada a Google pasa por gfetch() → pruebaRevisar(), que solo deja pasar operaciones sobre esos archivos;
+   - antes de escribir, lee la marca del archivo en Google y la compara; si algo no calza, bloquea y no envía nada. */
+const PRUEBA={planilla:null,carpeta:null,buscada:false,pendiente:null,revisando:null,fotos:new Set(),bloqueado:false,bloqueos:[]};
+const MARCA_P="1",MARCA_F="fotos";
+const Q_P="appProperties has { key='creatupagina' and value='"+MARCA_P+"' } and trashed=false";
+const Q_F="appProperties has { key='creatupagina' and value='"+MARCA_F+"' } and trashed=false";
+window.__PRUEBA_BLOQUEOS=PRUEBA.bloqueos;
+function pruebaBloquear(motivo,metodo,url,grave){
+  const escritura=grave||String(metodo||"GET").toUpperCase()!=="GET";
+  PRUEBA.bloqueos.push({motivo,metodo,url:String(url).split("?")[0],hora:new Date().toISOString()});
+  try{console.error("[guardián] bloqueado:",motivo,metodo,String(url).split("?")[0]);}catch(e){}
+  /* una lectura bloqueada no envía nada y termina ahí; un intento de ESCRITURA bloquea además Guardar/Publicar por esta sesión */
+  if(!escritura)throw new Error("No pude abrir ese archivo: no es de esta página.");
+  PRUEBA.bloqueado=true;
+  try{const b=document.querySelector(".pruebabar");if(b){b.hidden=false;b.classList.add("mal");b.textContent="La página bloqueó una acción sobre un archivo que no es de tu página. No se guardó nada. Recarga la página.";}
+    ["save","pub"].forEach(i=>{const e=document.getElementById(i);if(e)e.disabled=true;});}catch(e){}
+  throw new Error("La página bloqueó una acción sobre un archivo que no es de tu página. No se guardó nada.");}
+async function pruebaCuerpoJSON(opt){try{return JSON.parse(opt.body||"{}");}catch(e){return null;}}
+async function pruebaRevisar(url,opt={}){
+  const m=String(opt.method||"GET").toUpperCase(),lee=m==="GET";let u;
+  try{u=new URL(url);}catch(e){return pruebaBloquear("dirección inválida",m,url,true);}
+  if(u.protocol!=="https:"||!["www.googleapis.com","sheets.googleapis.com"].includes(u.host))return pruebaBloquear("servidor no permitido",m,url,true);
+  if(PRUEBA.bloqueado&&!lee)return pruebaBloquear("la sesión ya estaba bloqueada",m,url);
+  const p=u.pathname,P=PRUEBA;let x;
+  // Drive: buscar archivos (solo las dos búsquedas de la página)
+  if(p==="/drive/v3/files"&&lee){const q=u.searchParams.get("q");if(q===Q_P||q===Q_F)return;return pruebaBloquear("búsqueda no permitida",m,url);}
+  // Drive: crear la carpeta de fotos
+  if(p==="/drive/v3/files"&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(b&&b.mimeType==="application/vnd.google-apps.folder"&&b.appProperties&&b.appProperties.creatupagina===MARCA_F&&Object.keys(b.appProperties).length===1&&!P.carpeta)return;
+    return pruebaBloquear("solo se puede crear la carpeta de fotos",m,url);}
+  // Drive: subir una foto (solo a la carpeta de fotos ya verificada)
+  if(p==="/upload/drive/v3/files"&&m==="POST"){let meta=null;
+    try{const blob=opt.body&&opt.body.get&&opt.body.get("metadata");meta=blob?JSON.parse(await blob.text()):null;}catch(e){}
+    if(meta&&P.carpeta&&Array.isArray(meta.parents)&&meta.parents.length===1&&meta.parents[0]===P.carpeta&&!meta.appProperties)return;
+    return pruebaBloquear("la foto no iba a la carpeta de fotos",m,url);}
+  // Drive: permiso público solo para fotos recién subidas en esta sesión
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)\/permissions$/))&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(P.fotos.has(x[1])&&b&&b.role==="reader"&&b.type==="anyone"&&Object.keys(b).length===2)return;
+    return pruebaBloquear("permiso sobre un archivo que no es una foto nueva",m,url);}
+  // Drive: revisiones (ver y publicar) solo de la planilla de la página
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)\/revisions(\/[\w-]+)?$/))){
+    if(x[1]===P.planilla&&(lee||(m==="PATCH"&&x[2])))return;return pruebaBloquear("revisiones de un archivo que no es la planilla de la página",m,url);}
+  // Drive: un archivo
+  if((x=p.match(/^\/drive\/v3\/files\/([\w-]+)$/))){const id=x[1];
+    if(lee){if(id===P.revisando||id===P.planilla||id===P.carpeta||P.fotos.has(id))return;
+      // foto antigua: solo si está dentro de la carpeta de fotos (se lista esa carpeta una vez; no se consulta el archivo desconocido)
+      if(u.searchParams.get("alt")==="media"&&(await pruebaFotosDeCarpeta()).has(id))return;
+      return pruebaBloquear("lectura de un archivo que no es de la página",m,url);}
+    if(m==="PATCH"&&id===P.pendiente){const b=await pruebaCuerpoJSON(opt);
+      if(b&&b.appProperties&&b.appProperties.creatupagina===MARCA_P&&Object.keys(b.appProperties).length===1)return;}
+    return pruebaBloquear("cambio en un archivo que no es la planilla de la página recién creada",m,url);}
+  // Sheets: crear la planilla de la página (solo si no se encontró una)
+  if(p==="/v4/spreadsheets"&&m==="POST"){const b=await pruebaCuerpoJSON(opt);
+    if(P.buscada&&!P.planilla&&!P.pendiente&&b&&b.properties&&String(b.properties.title||"")==="Mi página web (no borrar)")return;
+    return pruebaBloquear("solo se puede crear la planilla de la página",m,url);}
+  // Sheets: leer o escribir solo la planilla de la página verificada
+  if((x=p.match(/^\/v4\/spreadsheets\/([\w-]+)([\/:].*)?$/))){if(x[1]===P.planilla)return;
+    return pruebaBloquear("la planilla no es la de la página",m,url);}
+  return pruebaBloquear("operación no permitida",m,url);}
+/* lista (una vez por sesión) las fotos que ya están en la carpeta de fotos verificada */
+async function pruebaFotosDeCarpeta(){if(PRUEBA.viejas)return PRUEBA.viejas;const set=new Set();
+  try{if(!PRUEBA.carpeta){const l=await api(`${API.drive}/files?q=${encodeURIComponent(Q_F)}&fields=files(id)&spaces=drive`);
+      if(!(l.files&&l.files.length))return PRUEBA.viejas=set;fotosFolder=PRUEBA.carpeta=await pruebaVerificar(l.files[0].id,MARCA_F,T_FOLDER);}
+    const q=encodeURIComponent(`'${PRUEBA.carpeta}' in parents and trashed=false`);
+    const r=await fetch(`${API.drive}/files?q=${q}&fields=files(id)&pageSize=1000&spaces=drive`,{headers:{Authorization:"Bearer "+tok}});
+    if(r.ok)((await r.json()).files||[]).forEach(f=>set.add(f.id));}catch(e){}
+  return PRUEBA.viejas=set;}
+/* toda llamada a Google con el token pasa por aquí */
+async function gfetch(url,opt={}){await pruebaRevisar(url,opt);return fetch(url,opt);}
+/* lee la marca del archivo en Google; si no es la correcta, bloquea */
+async function pruebaVerificar(id,marca,tipo){PRUEBA.revisando=id;
+  try{const j=await api(`${API.drive}/files/${id}?fields=id,mimeType,trashed,appProperties`);
+    const ok=j&&j.id===id&&!j.trashed&&j.mimeType===tipo&&j.appProperties&&j.appProperties.creatupagina===marca;
+    if(!ok)pruebaBloquear("el archivo no tiene la marca de la página","GET",`${API.drive}/files/${id}`,true);
+    return id;}finally{PRUEBA.revisando=null;}}
+const T_SHEET="application/vnd.google-apps.spreadsheet",T_FOLDER="application/vnd.google-apps.folder";
+
 async function api(url,opt={},retry=true){
-  const r=await fetch(url,{...opt,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json",...(opt.headers||{})}});
+  const r=await gfetch(url,{...opt,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json",...(opt.headers||{})}});
   if(r.status===401&&retry){await getToken("");return api(url,opt,false);}
   if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(e){}throw new Error("Google respondió con un error ("+r.status+"). "+m);}
   return r.status===204?{}:r.json();}
 
 async function findFile(){
-  const q=encodeURIComponent("appProperties has { key='creatupagina' and value='1' } and trashed=false");
-  const l=await api(`${API.drive}/files?q=${q}&fields=files(id,name)&orderBy=createdTime&spaces=drive`);
-  if(l.files&&l.files.length){fileId=l.files[0].id;return true;}return false;}
+  const q=encodeURIComponent(Q_P);
+  const l=await api(`${API.drive}/files?q=${q}&fields=files(id,name)&orderBy=createdTime&spaces=drive`);PRUEBA.buscada=true;
+  if(l.files&&l.files.length){fileId=l.files[0].id;PRUEBA.planilla=await pruebaVerificar(fileId,MARCA_P,T_SHEET);return true;}return false;}
 async function createFile(){
   const c=await api(API.sheets,{method:"POST",body:JSON.stringify({properties:{title:"Mi página web (no borrar)"},sheets:[{properties:{sheetId:0,title:"Productos",gridProperties:{frozenRowCount:1}}},{properties:{sheetId:1,title:"Tienda"}},{properties:{sheetId:2,title:"Registro",gridProperties:{frozenRowCount:1}}}]})});
-  fileId=c.spreadsheetId;
-  await api(`${API.drive}/files/${fileId}`,{method:"PATCH",body:JSON.stringify({appProperties:{creatupagina:"1"},description:"Planilla de tu página web. La edita la página «Mi página». No cambies los títulos de la fila 1."})});
+  fileId=c.spreadsheetId;PRUEBA.pendiente=fileId;
+  await api(`${API.drive}/files/${fileId}`,{method:"PATCH",body:JSON.stringify({appProperties:{creatupagina:MARCA_P},description:"Planilla de tu página web. La edita la página «Mi página». No cambies los títulos de la fila 1."})});
+  PRUEBA.revisando=null;PRUEBA.planilla=await pruebaVerificar(fileId,MARCA_P,T_SHEET);PRUEBA.pendiente=null;
   S.biz={nombre:"",tema:"marino",numero_visible:"parcial",retiro:"Retiro en feria"};S.est={};
   S.prods=[{nombre:"Producto de ejemplo",precio:"3500",categoria:"General",descripcion:"Cámbialo por uno tuyo.",disponible:"Sí",etiqueta:"",color:"verde",foto:""}];
   await writeAll();}
@@ -3667,18 +3797,84 @@ async function logConsent(){
   if(CONF.form&&CONF.form.url){try{const f=new FormData(),e=CONF.form.entries;
     f.append(e.planilla,fileId);f.append(e.terminos,VERS.terminos);f.append(e.privacidad,VERS.privacidad);f.append(e.fecha,row[0]);f.append(e.metodo,row[6]);f.append(e.navegador,row[7]);
     await fetch(CONF.form.url,{method:"POST",mode:"no-cors",body:f});}catch(e){}}}
+/* ---------- leer y guardar la planilla ----------
+   Guardar NO borra antes de escribir: una sola solicitud spreadsheets.batchUpdate escribe
+   las celdas nuevas y deja vacías las que sobran (updateCells con un rango más grande
+   que los datos). Si esa solicitud no llega a Google, la planilla queda como estaba.
+   Las columnas que la emprendedora agregó a mano (desde la I) y las filas de «Tienda»
+   que el editor no conoce se leen y se vuelven a escribir junto a su producto o clave. */
+const P_FILAS=500,T_FILAS=80,ANCHO=26;            // Productos!A1:Z500 y Tienda!A1:Z80
+let XP={cab:{},sueltas:[]},XT={cab:{},filas:[]};  // datos ajenos al editor que hay que conservar
+/* Vistas: la columna I («angulos») guarda de 2 a 12 links de fotos separados por espacios.
+   Se usa solo si la columna I está vacía o ya se llama «angulos». Si alguien la usa para otra cosa,
+   esa columna se conserva tal cual y las vistas quedan desactivadas en esta planilla. */
+const COL_ANG=HEAD.length,MAX_ANG=12;let ANG={ok:true,existe:false};
+const angLista=p=>String(p.angulos||"").split(/\s+/).filter(Boolean).slice(0,MAX_ANG);
+const vacio=v=>v===undefined||v===null||String(v).trim()==="";
+function celdaX(u,f){return typeof f==="string"&&f.startsWith("=")?f:(u===undefined?"":u);}  // fórmula si la había, si no el valor
 async function readAll(){
-  const r=await api(`${API.sheets}/${fileId}/values:batchGet?ranges=Productos!A1:H500&ranges=Tienda!A1:B80&valueRenderOption=UNFORMATTED_VALUE`);
-  const [p,t]=r.valueRanges.map(v=>v.values||[]);
-  const h=(p[0]||HEAD).map(x=>String(x).trim().toLowerCase());
-  S.prods=p.slice(1).filter(r=>r.some(c=>String(c).trim())).map(r=>{const o={};HEAD.forEach(k=>{const i=h.indexOf(k);o[k]=i>=0&&r[i]!=null?String(r[i]):"";});return o;});
-  S.biz={};S.est={};
-  t.slice(1).forEach(([k,v])=>{k=String(k||"").trim().toLowerCase();v=v==null?"":String(v);if(KEYS.includes(k))S.biz[k]=v;else if(EKEYS.includes(k)&&v)S.est[k]=v;});}
+  const q=o=>`${API.sheets}/${fileId}/values:batchGet?ranges=${encodeURIComponent("Productos!A1:Z"+P_FILAS)}&ranges=${encodeURIComponent("Tienda!A1:Z"+T_FILAS)}&valueRenderOption=${o}`;
+  const [ru,rf]=await Promise.all([api(q("UNFORMATTED_VALUE")),api(q("FORMULA"))]);
+  const [p,t]=ru.valueRanges.map(v=>v.values||[]),[pf,tf]=rf.valueRanges.map(v=>v.values||[]);
+  const h=(p[0]||HEAD).map(x=>String(x??"").trim().toLowerCase());
+  const colI=!vacio(h[COL_ANG])||p.some((r,i)=>i>0&&!vacio(r[COL_ANG]));
+  ANG={existe:h[COL_ANG]==="angulos",ok:h[COL_ANG]==="angulos"||!colI};
+  const extra=[];for(let j=HEAD.length;j<ANCHO;j++){if(j===COL_ANG&&ANG.ok)continue;if(!vacio(h[j])||p.some((r,i)=>i>0&&!vacio(r[j])))extra.push(j);}
+  XP={cab:{},sueltas:[]};extra.forEach(j=>{XP.cab[j]=celdaX(p[0]&&p[0][j],pf[0]&&pf[0][j]);});
+  S.prods=[];
+  p.slice(1).forEach((r,i)=>{const rf=pf[i+1]||[],x={};extra.forEach(j=>{const v=celdaX(r[j],rf[j]);if(!vacio(v))x[j]=v;});
+    if(HEAD.some(k=>{const c=h.indexOf(k);return c>=0&&!vacio(r[c]);})){const o={};HEAD.forEach(k=>{const c=h.indexOf(k);o[k]=c>=0&&r[c]!=null?String(r[c]):"";});
+      if(ANG.existe)o.angulos=angLista({angulos:r[COL_ANG]}).join(" ");o._x=x;S.prods.push(o);}
+    else if(Object.keys(x).length)XP.sueltas.push(x);});   // fila sin producto pero con datos propios: se conserva al final
+  S.biz={};S.est={};XT={cab:{},filas:[]};
+  const tex=[];for(let j=2;j<ANCHO;j++){if(t.some(r=>!vacio(r[j])))tex.push(j);}
+  tex.forEach(j=>{XT.cab[j]=celdaX(t[0]&&t[0][j],tf[0]&&tf[0][j]);});
+  t.slice(1).forEach((r,i)=>{const rf=tf[i+1]||[];let k=String(r[0]??"").trim().toLowerCase();const v=r[1]==null?"":String(r[1]);
+    const x={};tex.forEach(j=>{const c=celdaX(r[j],rf[j]);if(!vacio(c))x[j]=c;});
+    if(KEYS.includes(k)||OKEYS.includes(k))S.biz[k]=v;else if(EKEYS.includes(k)&&v)S.est[k]=v;
+    else if(!vacio(r[0])||!vacio(r[1])||Object.keys(x).length){XT.filas.push({a:celdaX(r[0],rf[0]),b:celdaX(r[1],rf[1]),x});return;}
+    if(Object.keys(x).length)(XT.porClave=XT.porClave||{})[k]=x;});}
+function filasProductos(){
+  const conAng=ANG.ok&&(ANG.existe||S.prods.some(p=>angLista(p).length));
+  const cab=[...HEAD];if(conAng)cab[COL_ANG]="angulos";Object.entries(XP.cab).forEach(([j,v])=>{cab[+j]=v;});
+  const fila=p=>{const r=HEAD.map(k=>k==="precio"?(String(p[k]??"").replace(/[^\d]/g,"")||""):String(p[k]??""));if(conAng)r[COL_ANG]=angLista(p).join(" ");Object.entries(p._x||{}).forEach(([j,v])=>{r[+j]=v;});return r;};
+  return [cab,...S.prods.map(fila),...XP.sueltas.map(x=>{const r=[];Object.entries(x).forEach(([j,v])=>{r[+j]=v;});return r;})];}
+function filasTienda(){
+  const pc=XT.porClave||{},con=(k,v)=>{const r=[k,v];Object.entries(pc[k]||{}).forEach(([j,c])=>{r[+j]=c;});return r;};
+  const cab=["campo","valor"];Object.entries(XT.cab).forEach(([j,v])=>{cab[+j]=v;});
+  return [cab,...KEYS.map(k=>con(k,S.biz[k]??"")),...OKEYS.filter(k=>String(S.biz[k]??"").trim()).map(k=>con(k,S.biz[k])),...EKEYS.filter(k=>S.est[k]).map(k=>con(k,S.est[k])),
+    ...XT.filas.map(f=>{const r=[f.a,f.b];Object.entries(f.x).forEach(([j,c])=>{r[+j]=c;});return r;})];}
+/* columnas A:H y Tienda A:B son del editor: siempre texto. Lo demás conserva número, sí/no o fórmula. */
+function celda(v,texto){if(vacio(v)&&v!==0)return{};
+  if(texto)return{userEnteredValue:{stringValue:String(v)}};
+  if(typeof v==="number")return{userEnteredValue:{numberValue:v}};
+  if(typeof v==="boolean")return{userEnteredValue:{boolValue:v}};
+  v=String(v);return v.startsWith("=")?{userEnteredValue:{formulaValue:v}}:{userEnteredValue:{stringValue:v}};}
+const gridRows=(filas,nTexto)=>filas.map(r=>({values:Array.from({length:Math.min(Math.max(r.length,1),ANCHO)},(_,j)=>celda(r[j],j<nTexto))}));
 async function writeAll(){
-  const prods=S.prods.map(p=>HEAD.map(k=>k==="precio"?(String(p[k]).replace(/[^\d]/g,"")||""):(p[k]??"")));
-  const tienda=[["campo","valor"],...KEYS.map(k=>[k,S.biz[k]??""]),...EKEYS.filter(k=>S.est[k]).map(k=>[k,S.est[k]])];
-  await api(`${API.sheets}/${fileId}/values:batchClear`,{method:"POST",body:JSON.stringify({ranges:["Productos!A1:H500","Tienda!A1:C80"]})});
-  await api(`${API.sheets}/${fileId}/values:batchUpdate`,{method:"POST",body:JSON.stringify({valueInputOption:"RAW",data:[{range:"Productos!A1",values:[HEAD,...prods]},{range:"Tienda!A1",values:tienda}]})});}
+  const P=filasProductos(),T=filasTienda();
+  if(P.length>P_FILAS)throw new Error("Tienes demasiados productos para la planilla (máximo "+(P_FILAS-1)+").");
+  if(T.length>T_FILAS)throw new Error("La pestaña «Tienda» tiene demasiadas filas.");
+  const m=await api(`${API.sheets}/${fileId}?fields=${encodeURIComponent("sheets.properties(sheetId,title,gridProperties(rowCount,columnCount))")}`);
+  const hoja=n=>(m.sheets||[]).map(s=>s.properties).find(s=>s.title===n);
+  const hp=hoja("Productos"),ht=hoja("Tienda");
+  if(!hp||!ht)throw new Error("No encontré las pestañas «Productos» y «Tienda» en tu planilla. No cambié nada.");
+  const req=[];
+  [[hp,P_FILAS],[ht,T_FILAS]].forEach(([s,f])=>{const g=s.gridProperties||{};
+    if((g.rowCount||0)<f)req.push({appendDimension:{sheetId:s.sheetId,dimension:"ROWS",length:f-(g.rowCount||0)}});
+    if((g.columnCount||0)<ANCHO)req.push({appendDimension:{sheetId:s.sheetId,dimension:"COLUMNS",length:ANCHO-(g.columnCount||0)}});});
+  /* range más grande que los datos: lo que no se envía queda vacío (solo el valor; el formato no se toca) */
+  req.push({updateCells:{range:{sheetId:hp.sheetId,startRowIndex:0,endRowIndex:P_FILAS,startColumnIndex:0,endColumnIndex:ANCHO},rows:gridRows(P,ANG.ok?COL_ANG+1:HEAD.length),fields:"userEnteredValue"}});
+  req.push({updateCells:{range:{sheetId:ht.sheetId,startRowIndex:0,endRowIndex:T_FILAS,startColumnIndex:0,endColumnIndex:ANCHO},rows:gridRows(T,2),fields:"userEnteredValue"}});
+  await api(`${API.sheets}/${fileId}:batchUpdate`,{method:"POST",body:JSON.stringify({requests:req})});
+  await verificar(P,T);if(P[0][COL_ANG]==="angulos")ANG.existe=true;}
+/* lee lo guardado y lo compara con lo enviado */
+async function verificar(P,T){
+  const r=await api(`${API.sheets}/${fileId}/values:batchGet?ranges=${encodeURIComponent("Productos!A1:Z"+P_FILAS)}&ranges=${encodeURIComponent("Tienda!A1:Z"+T_FILAS)}&valueRenderOption=FORMULA`);
+  const [gp,gt]=r.valueRanges.map(v=>v.values||[]);
+  const norm=v=>vacio(v)&&v!==0?"":String(v);
+  const igual=(a,b)=>{const n=Math.max(a.length,b.length);for(let i=0;i<n;i++){const x=a[i]||[],y=b[i]||[],w=Math.max(x.length,y.length);for(let j=0;j<w;j++)if(norm(x[j])!==norm(y[j]))return false;}return true;};
+  if(!igual(P,gp)||!igual(T,gt))throw new Error("No pude confirmar que tus datos quedaron guardados. Vuelve a tocar «Guardar».");}
 async function publish(){
   const l=await api(`${API.drive}/files/${fileId}/revisions?fields=revisions(id,published,publishedLink)&pageSize=1000`);
   const revs=l.revisions||[];if(!revs.length)throw new Error("No encontré versiones de tu planilla.");
@@ -3736,6 +3932,20 @@ function selectTab(n){TABS.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;b.
 let cur="negocio";
 TABS.forEach((t,i)=>{const b=$("t-"+t);b.onclick=()=>selectTab(t);b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();selectTab(TABS[j]);$("t-"+TABS[j]).focus();}};});
 
+/* ---------- menú ☰: usa las mismas funciones de las pestañas (selectTab), la ayuda (openHelp) y el link de la tienda (storeUrl) ---------- */
+const MLISTA=$("menuLista"),MBTN=$("menuBtn");
+function menuAbrir(){MLISTA.querySelectorAll("[data-ir]").forEach(b=>b.setAttribute("aria-current",b.dataset.ir===cur?"true":"false"));
+  const a=$("mCatalogo");if(pubId){a.href=storeUrl();a.removeAttribute("aria-disabled");$("mCatNota").hidden=true;}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");$("mCatNota").hidden=false;}
+  MLISTA.hidden=false;MBTN.setAttribute("aria-expanded","true");(MLISTA.querySelector('[aria-current="true"]')||MLISTA.querySelector("button")).focus();}
+function menuCerrar(foco){MLISTA.hidden=true;MBTN.setAttribute("aria-expanded","false");if(foco)MBTN.focus();}
+MBTN.onclick=()=>MLISTA.hidden?menuAbrir():menuCerrar(true);
+MLISTA.onclick=e=>{const b=e.target.closest("button,a");if(!b)return;
+  if(b.dataset.ir){menuCerrar(false);selectTab(b.dataset.ir);$("t-"+b.dataset.ir).focus();return;}
+  if(b.id==="mAyuda"){menuCerrar(true);openHelp();return;}
+  if(b.id==="mCatalogo"){if(!b.getAttribute("href")){e.preventDefault();return;}menuCerrar(true);}};
+document.addEventListener("pointerdown",e=>{if(!MLISTA.hidden&&!e.target.closest("#menuLista,#menuBtn"))menuCerrar(false);});
+document.addEventListener("keydown",e=>{if(!MLISTA.hidden&&e.key==="Escape"){e.preventDefault();menuCerrar(true);}});
+
 /* ---------- negocio ---------- */
 document.querySelectorAll("[data-b]").forEach(el=>el.addEventListener("input",()=>{S.biz[el.dataset.b]=el.value;setDirty(true);if(el.dataset.b==="nombre")preview();}));
 document.querySelectorAll('input[name=nv]').forEach(r=>r.addEventListener("change",()=>{S.biz.numero_visible=r.value;setDirty(true);}));
@@ -3779,7 +3989,24 @@ function renderProds(){
         <p class="small muted" data-fst="${i}" role="status" style="margin:0"></p>
         <details class="comofoto"><summary>Cómo sacar una buena foto</summary><ol><li>Ponte cerca de una ventana, de día. Sin flash.</li><li>Deja el producto solo sobre una mesa, con una pared lisa atrás.</li><li>Limpia el lente y pon el celular a la altura del producto.</li><li>Que el producto se vea entero y ocupe casi toda la foto.</li><li>Sube la foto y toca «Quitar el fondo».</li></ol></details></div>
       <label class="f">O pega el link de una foto<input type="url" data-k="foto" value="${esc(p.foto)}" placeholder="https://…"></label>
+      ${angHtml(p,i)}
     </div></details></article>`).join("");}
+/* ---------- vistas (opcional): de 2 a 12 fotos del mismo producto desde distintos lados ---------- */
+function angHtml(p,i){
+  if(!ANG.ok)return `<div class="f ang"><span>Vistas del producto <small>No disponible en tu planilla</small></span><p class="small muted" style="margin:0">La columna I de la pestaña «Productos» tiene otra información, así que no puedo guardar ahí las fotos de las vistas. Tus datos de esa columna se conservan.</p></div>`;
+  const L=angLista(p),n=L.length,nom=esc(p.nombre)||"producto";
+  return `<div class="f ang"><span>Vistas del producto <small>Opcional. Sube de 2 a 12 fotos del mismo producto, girándolo un poco entre una y otra. En tu página, tus clientes podrán pasar de una vista a otra deslizando el dedo.</small></span>
+    ${n?`<ol class="angs" aria-label="Fotos de las vistas de ${nom}">${L.map((u,j)=>`<li><img class="fthumb" src="${esc(prev(u))}" alt="Vista ${j+1} de ${nom}" loading="lazy"><span class="an">${j+1} de ${n}</span>
+      <div class="ab"><button class="ico" type="button" data-ang-mv="${i}:${j}:-1" aria-label="Mover la vista ${j+1} antes" ${j?"":"disabled"}>←</button>
+      <button class="ico" type="button" data-ang-mv="${i}:${j}:1" aria-label="Mover la vista ${j+1} después" ${j<n-1?"":"disabled"}>→</button>
+      <label class="ico upl" title="Cambiar esta foto">↻<input type="file" accept="image/*" data-ang-rep="${i}:${j}" class="sr" aria-label="Cambiar la foto de la vista ${j+1}"></label>
+      <button class="ico del" type="button" data-ang-rm="${i}:${j}" aria-label="Quitar la vista ${j+1}">✕</button></div></li>`).join("")}</ol>`:""}
+    ${n===1?`<p class="small muted" style="margin:0">Con una sola foto se ve la foto normal. Agrega al menos una más para activar las vistas.</p>`:""}
+    ${n<MAX_ANG?`<label class="btn sec sm upl">${n?"Agregar más vistas":"Agregar fotos de vistas"}<input type="file" accept="image/*" multiple data-ang-add="${i}" class="sr"></label>`:`<p class="small muted" style="margin:0">Ya tienes las ${MAX_ANG} fotos posibles.</p>`}
+    ${n<MAX_ANG?`<label class="btn sec sm upl">Sacar vistas de un video<input type="file" accept="video/*" data-vid="${i}" class="sr"></label>`:""}
+    ${p._vid?vidSelHtml(p,i):""}
+    <p class="small muted" data-ast="${i}" role="status" style="margin:0"></p>
+    <details class="comofoto"><summary>Cómo sacar las fotos de las vistas</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 a 12 fotos das la vuelta completa. Súbelas en el mismo orden.</li><li>O graba un video corto (5 a 10 segundos) girando el producto lento, sobre un fondo liso, y toca «Sacar vistas de un video». El video no se sube: solo las fotos que elijas.</li></ol></details></div>`;}
 $("prods").addEventListener("input",e=>{const k=e.target.dataset.k,c=e.target.closest("[data-i]");if(!k||!c)return;const p=S.prods[+c.dataset.i];
   p[k]=e.target.type==="checkbox"?(e.target.checked?"Sí":"No"):e.target.value;
   if(k==="precio")e.target.value=p.precio=e.target.value.replace(/[^\d]/g,"");
@@ -3796,12 +4023,13 @@ $("addProd").onclick=()=>{S.prods.push({nombre:"",precio:"",categoria:(S.prods[S
 const thumb=u=>{const m=String(u||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);return m?"https://lh3.googleusercontent.com/d/"+m[1]+"=w200":u;};
 let fotosFolder=null;
 async function carpetaFotos(){if(fotosFolder)return fotosFolder;
-  const q=encodeURIComponent("appProperties has { key='creatupagina' and value='fotos' } and trashed=false");
-  const l=await api(`${API.drive}/files?q=${q}&fields=files(id)&spaces=drive`);
-  if(l.files&&l.files.length)return fotosFolder=l.files[0].id;
-  const f=await api(`${API.drive}/files?fields=id`,{method:"POST",body:JSON.stringify({name:"Fotos de mi página (no borrar)",mimeType:"application/vnd.google-apps.folder",appProperties:{creatupagina:"fotos"}})});
-  return fotosFolder=f.id;}
-async function achicar(file){const bmp=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));
+  const q=encodeURIComponent(Q_F);
+  const l=await api(`${API.drive}/files?q=${q}&fields=files(id)&spaces=drive`);let id;
+  if(l.files&&l.files.length)id=l.files[0].id;
+  else id=(await api(`${API.drive}/files?fields=id`,{method:"POST",body:JSON.stringify({name:"Fotos de mi página (no borrar)",mimeType:"application/vnd.google-apps.folder",appProperties:{creatupagina:MARCA_F}})})).id;
+  PRUEBA.carpeta=await pruebaVerificar(id,MARCA_F,T_FOLDER);
+  return fotosFolder=id;}
+async function achicar(file,max=1400){const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   let cut=false;try{const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4*7)if(d[i]<200)n++;cut=n>d.length/4/7*.04;}catch(e){}
   const b=await new Promise(r=>c.toBlob(r,"image/webp",.86))||await new Promise(r=>c.toBlob(r,"image/png"));b.cut=cut;return b;}
@@ -3811,17 +4039,18 @@ async function subirFoto(file,nombre){
 const FOTOS=new Map(),PREV=new Map();
 function prev(u){const k=FOTOS.has(u)?u:[...FOTOS.keys()].find(x=>x.split("#")[0]===u);if(!k)return thumb(u);if(!PREV.has(k))PREV.set(k,URL.createObjectURL(FOTOS.get(k)));return PREV.get(k);}
 async function subirBlob(blob,nombre){const folder=await carpetaFotos();
-  const meta={name:(nombre||"producto").slice(0,60)+(blob.type==="image/webp"?".webp":".png"),parents:[folder],mimeType:blob.type};
+  if(!/^image\//.test(blob.type||""))throw new Error("Solo se pueden subir fotos.");
+  const meta={name:(nombre||"producto").slice(0,60)+({"image/webp":".webp","image/jpeg":".jpg"}[blob.type]||".png"),parents:[folder],mimeType:blob.type};
   const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));fd.append("file",blob);
-  let r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
-  if(r.status===401){await getToken("");r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
+  let r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
+  if(r.status===401){await getToken("");r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
   if(!r.ok)throw new Error("Google no aceptó la foto ("+r.status+"). Prueba otra vez.");
-  const {id}=await r.json();
+  const {id}=await r.json();PRUEBA.fotos.add(id);
   await api(`${API.drive}/files/${id}/permissions`,{method:"POST",body:JSON.stringify({role:"reader",type:"anyone"})});
   const url="https://drive.google.com/file/d/"+id+"/view"+(blob.cut?"#sinfondo":"");FOTOS.set(url,blob);return url;}
 async function fotoLienzo(url){let blob=FOTOS.get(url);
   if(!blob){const m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await fetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await getToken("");r=await fetch(u,{headers:{Authorization:"Bearer "+tok}});}}
+    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await getToken("");r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});}}
       else r=await fetch(url.split("#")[0],{mode:"cors"});
       if(!r.ok)throw 0;blob=await r.blob();}catch(e){throw new Error("abrir");}}
   let bmp;try{bmp=await createImageBitmap(blob);}catch(e){throw new Error("abrir");}
@@ -3847,6 +4076,90 @@ $("prods").addEventListener("change",async e=>{const inp=e.target.closest("[data
   try{const url=await subirFoto(inp.files[0],S.prods[i].nombre);S.prods[i].foto=url;renderProds();setDirty(true);
     const st2=document.querySelector(`[data-fst="${i}"]`);document.querySelector(`[data-i="${i}"] details`).open=true;st2.textContent=url.includes("#sinfondo")?"Foto sin fondo lista. Toca «Guardar» para que aparezca en tu página.":"Foto lista. Toca «Guardar» para que aparezca en tu página. Para que se vea como foto de estudio, toca «Quitar el fondo».";}
   catch(err){st.textContent=err.message;}});
+/* vistas: agregar, cambiar, mover y quitar fotos */
+function angAbrir(i){const d=document.querySelector(`[data-i="${i}"] details`);if(d)d.open=true;}
+function angSay(i,t,html){const el=document.querySelector(`[data-ast="${i}"]`);if(el){if(html)el.innerHTML=t;else el.textContent=t;}}
+let angOcupado=false;
+$("prods").addEventListener("change",async e=>{const add=e.target.closest("[data-ang-add]"),rep=e.target.closest("[data-ang-rep]");if((!add&&!rep)||!e.target.files.length)return;
+  if(angOcupado){angSay(+(add?add.dataset.angAdd:rep.dataset.angRep.split(":")[0]),"Espera a que termine de subir la foto anterior.");e.target.value="";return;}
+  const p=add?S.prods[+add.dataset.angAdd]:S.prods[+rep.dataset.angRep.split(":")[0]],i=S.prods.indexOf(p);if(!p)return;
+  let files=[...e.target.files].filter(f=>/^image\//.test(f.type));e.target.value="";
+  if(!files.length){angSay(i,"Ese archivo no es una imagen. Elige fotos.");return;}
+  const L=angLista(p);let sobran=0;
+  if(add){const cabe=MAX_ANG-L.length;sobran=Math.max(0,files.length-cabe);files=files.slice(0,cabe);}else files=files.slice(0,1);
+  angOcupado=true;let hechas=0;
+  try{for(const f of files){angSay(i,`<span class="spin" aria-hidden="true"></span> Subiendo ${files.length>1?(hechas+1)+" de "+files.length:"la foto"}…`,1);
+      const url=await subirBlob(await achicar(f,1000),(p.nombre||"producto")+" angulo");
+      const cur=angLista(p);if(add)cur.push(url);else cur[+rep.dataset.angRep.split(":")[1]]=url;
+      p.angulos=cur.join(" ");hechas++;setDirty(true);}
+    renderProds();angAbrir(i);const n=angLista(p).length;
+    angSay(i,(n<2?"Foto lista. Agrega al menos una más para activar las vistas.":`Listo: ${n} fotos. Toca «Guardar» para que las vistas aparezcan en tu página.`)+(sobran?` No subí ${sobran===1?"1 foto":sobran+" fotos"}: el máximo es ${MAX_ANG}.`:""));}
+  catch(err){renderProds();angAbrir(i);angSay(i,(hechas?`Subí ${hechas} de ${files.length}. `:"")+(err.message||"No se pudo subir la foto. Revisa tu internet y prueba otra vez."));}
+  finally{angOcupado=false;}});
+$("prods").addEventListener("click",e=>{const mv=e.target.closest("[data-ang-mv]"),rm=e.target.closest("[data-ang-rm]");if(!mv&&!rm)return;
+  const [i,j,d]=(mv?mv.dataset.angMv:rm.dataset.angRm).split(":").map(Number),p=S.prods[i];if(!p)return;const L=angLista(p);
+  if(mv){const k=j+d;if(k<0||k>=L.length)return;[L[j],L[k]]=[L[k],L[j]];}else L.splice(j,1);
+  p.angulos=L.join(" ");renderProds();angAbrir(i);setDirty(true);
+  const foco=mv?document.querySelector(`[data-ang-mv="${i}:${j+d}:${d}"]`)||document.querySelector(`[data-ang-mv="${i}:${j+d}:${-d}"]`):document.querySelector(`[data-ang-add="${i}"]`);if(foco)(foco.tagName==="INPUT"?foco.closest("label"):foco).focus?.();
+  angSay(i,mv?`Vista movida al lugar ${j+d+1}.`:`Vista quitada. Quedan ${L.length}.`);});
+
+/* ---------- vistas desde un video (Fase 1) ----------
+   El video se abre SOLO en este teléfono: se toman hasta 12 cuadros repartidos en todo el video, se dibujan en un lienzo
+   y se convierten en fotos JPG. El video se descarta enseguida (no se sube a Drive). La persona elige qué cuadros usar
+   y solo esos se suben, por el mismo camino de las fotos de siempre (subirBlob). */
+const VID_MAX_SEG=120,VID_LADO=1000;
+function vidSelHtml(p,i){const v=p._vid,n=v.cuadros.length,on=v.cuadros.filter(c=>c.on).length;
+  return `<div class="vsel" data-vsel="${i}"><p class="small" style="margin:0"><b>Saqué ${n} cuadros del video.</b> Toca una foto para quitarla o volver a elegirla. El video no se sube: solo las fotos que elijas.</p>
+    <ol class="vg" aria-label="Cuadros sacados del video">${v.cuadros.map((c,j)=>`<li><button type="button" data-vt="${i}:${j}" aria-pressed="${c.on}" aria-label="Cuadro ${j+1}${c.on?", elegido":", no elegido"}"><img src="${c.url}" alt=""><span>${j+1}</span></button></li>`).join("")}</ol>
+    <div class="vb"><button class="btn sm" type="button" data-vup="${i}" ${on?"":"disabled"}>Usar ${on} ${on===1?"foto":"fotos"}</button>
+    <label class="btn sec sm upl">Probar con otro video<input type="file" accept="video/*" data-vid="${i}" class="sr"></label>
+    <button class="btn quiet sm" type="button" data-vno="${i}">Descartar</button></div></div>`;}
+function vidLimpiar(p){if(p&&p._vid){p._vid.cuadros.forEach(c=>{try{URL.revokeObjectURL(c.url)}catch(e){}});delete p._vid;}}
+function vidEsperar(el,ev,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>{el.removeEventListener(ev,f);rej(new Error("tiempo"));},ms);
+  const f=()=>{clearTimeout(t);el.removeEventListener(ev,f);res();};el.addEventListener(ev,f);});}
+async function vidCuadros(file,n,avance){
+  if(!/^video\//.test(file.type||"")&&!/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name||""))throw new Error("Ese archivo no es un video. Elige un video.");
+  const url=URL.createObjectURL(file),v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.crossOrigin="anonymous";
+  try{v.src=url;
+    try{await vidEsperar(v,"loadeddata",20000);}catch(e){throw new Error("Este teléfono no pudo abrir el video. Prueba grabándolo de nuevo con la cámara del teléfono.");}
+    let d=v.duration;if(!isFinite(d)||d<=0)throw new Error("No pude leer cuánto dura el video. Prueba con otro.");
+    if(d<1)throw new Error("El video es muy corto. Graba al menos 3 segundos girando el producto.");
+    if(d>VID_MAX_SEG)throw new Error("El video es muy largo. Usa uno de menos de 2 minutos (con 5 a 10 segundos basta).");
+    const w=v.videoWidth,h=v.videoHeight;if(!w||!h)throw new Error("Este teléfono no pudo leer las imágenes del video. Prueba con otro.");
+    const k=Math.min(1,VID_LADO/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const cx=c.getContext("2d");
+    const out=[];
+    for(let j=0;j<n;j++){const t=d*(j+.5)/n;
+      if(Math.abs(v.currentTime-t)>1e-3){const sk=vidEsperar(v,"seeked",8000);v.currentTime=t;try{await sk;}catch(e){throw new Error("El video se trabó al leerlo. Prueba con uno más corto.");}}
+      if(v.requestVideoFrameCallback)await Promise.race([new Promise(r=>v.requestVideoFrameCallback(()=>r())),new Promise(r=>setTimeout(r,250))]);
+      cx.drawImage(v,0,0,c.width,c.height);
+      const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(!b||!/^image\//.test(b.type))throw new Error("No pude convertir el video en fotos en este teléfono.");
+      out.push({blob:b,url:URL.createObjectURL(b),on:true,t});if(avance)avance(j+1,n);}
+    return out;}
+  finally{try{v.removeAttribute("src");v.load();}catch(e){}URL.revokeObjectURL(url);}}   // el video se descarta aquí
+$("prods").addEventListener("change",async e=>{const inp=e.target.closest("[data-vid]");if(!inp||!inp.files.length)return;
+  const i=+inp.dataset.vid,p=S.prods[i];const file=inp.files[0];inp.value="";if(!p)return;
+  if(angOcupado){angSay(i,"Espera a que termine lo anterior.");return;}
+  const cabe=MAX_ANG-angLista(p).length;if(cabe<1){angSay(i,`Ya tienes las ${MAX_ANG} vistas posibles.`);return;}
+  angOcupado=true;vidLimpiar(p);angSay(i,'<span class="spin" aria-hidden="true"></span> Leyendo el video en tu teléfono…',1);
+  try{const cuadros=await vidCuadros(file,Math.min(cabe,MAX_ANG),(a,b)=>angSay(i,`<span class="spin" aria-hidden="true"></span> Sacando cuadros: ${a} de ${b}…`,1));
+    p._vid={cuadros};renderProds();angAbrir(i);angSay(i,`Listo: ${cuadros.length} cuadros. Quita los que salieron movidos y toca «Usar».`);}
+  catch(err){renderProds();angAbrir(i);angSay(i,err.message||"No pude leer ese video.");}
+  finally{angOcupado=false;}});
+$("prods").addEventListener("click",async e=>{const t=e.target.closest("[data-vt]"),up=e.target.closest("[data-vup]"),no=e.target.closest("[data-vno]");if(!t&&!up&&!no)return;
+  if(t){const [i,j]=t.dataset.vt.split(":").map(Number),p=S.prods[i];if(!p||!p._vid)return;const c=p._vid.cuadros[j];c.on=!c.on;
+    renderProds();angAbrir(i);const b=document.querySelector(`[data-vt="${i}:${j}"]`);if(b)b.focus();return;}
+  if(no){const i=+no.dataset.vno,p=S.prods[i];vidLimpiar(p);renderProds();angAbrir(i);angSay(i,"Descarté los cuadros del video.");return;}
+  const i=+up.dataset.vup,p=S.prods[i];if(!p||!p._vid||angOcupado)return;
+  const elegidas=p._vid.cuadros.filter(c=>c.on).slice(0,MAX_ANG-angLista(p).length);if(!elegidas.length)return;
+  angOcupado=true;let hechas=0;
+  try{for(const c of elegidas){angSay(i,`<span class="spin" aria-hidden="true"></span> Subiendo ${hechas+1} de ${elegidas.length}…`,1);
+      const url=await subirBlob(c.blob,(p.nombre||"producto")+" vista");const L=angLista(p);L.push(url);p.angulos=L.join(" ");FOTOS.set(url,c.blob);hechas++;setDirty(true);}
+    vidLimpiar(p);renderProds();angAbrir(i);const n=angLista(p).length;
+    angSay(i,n<2?"Foto lista. Agrega al menos una más para activar las vistas.":`Listo: ${n} fotos. Toca «Guardar» para que las vistas aparezcan en tu página.`);}
+  catch(err){p._vid.cuadros=p._vid.cuadros.filter(c=>!elegidas.slice(0,hechas).includes(c));renderProds();angAbrir(i);
+    angSay(i,(hechas?`Subí ${hechas} de ${elegidas.length}. `:"")+(err.message||"No se pudo subir. Revisa tu internet y prueba otra vez."));}
+  finally{angOcupado=false;}});
 $("prods").addEventListener("click",e=>{const b=e.target.closest("[data-rm-foto]");if(!b)return;const i=+b.dataset.rmFoto;S.prods[i].foto="";delete S.prods[i]._orig;renderProds();setDirty(true);document.querySelector(`[data-i="${i}"] details`).open=true;});
 /* ---------- estilo ---------- */
 function themeVals(){const t=TEMAS[S.biz.tema]||TEMAS.marino;return{paper:t.paper,sheet:t.sheet||"#FFFFFF",ink:t.ink,accent:t.accent,sea:t.sea,font:t.font,fx:t.fx||"Instrument Sans"};}
@@ -3948,8 +4261,8 @@ function renderCheck(){const p=problems();$("check").innerHTML=p.length?p.map(([
 $("check").onclick=e=>{const b=e.target.closest("[data-go]");if(b){selectTab(b.dataset.go);$("t-"+b.dataset.go).focus();}};
 async function save(){if(busy)return;busy=true;$("save").disabled=true;$("st").className="st";$("st").innerHTML='<span class="spin" aria-hidden="true"></span> Guardando…';
   try{await writeAll();setDirty(false);$("st").className="st ok";$("st").textContent=pubId?"Guardado. Tu página se actualiza en unos minutos.":"Guardado";return true;}
-  catch(e){$("st").className="st dirty";$("st").textContent="No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
-  finally{busy=false;$("save").disabled=false;}}
+  catch(e){dirty=true;$("st").className="st dirty";$("st").textContent=/demasiad|No encontré|No pude confirmar/.test(e.message||"")?e.message:"No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
+  finally{busy=false;$("save").disabled=PRUEBA.bloqueado;}}
 $("save").onclick=save;
 function storeUrl(){const u=new URL("../tienda/",location.href);u.searchParams.set("s",pubId);u.searchParams.set("p","0");u.searchParams.set("t","1");return u.toString();}
 function showResult(){const url=storeUrl();$("res").hidden=false;$("link").textContent=url;$("open").href=url;
@@ -3961,7 +4274,7 @@ $("pub").onclick=async()=>{const p=problems();$("pubErr").hidden=true;if(p.lengt
   const b=$("pub");b.disabled=true;const t0=b.textContent;b.innerHTML='<span class="spin" aria-hidden="true"></span> Publicando…';
   try{if(!(await save()))throw new Error("No se pudo guardar. Revisa tu internet y prueba otra vez.");await publish();try{localStorage.setItem("mp:pub:"+fileId,pubId)}catch(e){}showResult();$("res").scrollIntoView({block:"start"});$("open").focus();}
   catch(e){$("pubErr").textContent=e.message;$("pubErr").hidden=false;b.textContent=t0;}
-  finally{b.disabled=false;}};
+  finally{b.disabled=PRUEBA.bloqueado;}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").textContent);$("copy").textContent="¡Copiado!";}catch(e){$("copy").textContent="Mantén presionado el link para copiarlo";}setTimeout(()=>$("copy").textContent="Copiar link",2500);};
 
 /* ---------- asistente guiado ---------- */
@@ -3972,9 +4285,9 @@ const HELP={
  negocio:{t:"Mi negocio",s:["Escribe el nombre de tu negocio.","Pon tu número de WhatsApp: ahí te llegan los pedidos.","Escribe dónde te encuentran y, cada día, dónde estás hoy.","Toca «Guardar» abajo a la derecha."],
    q:[["¿Mi número se ve?","Tú eliges: completo, tapado o que no se vea. El botón de WhatsApp funciona igual."],["¿Qué pongo en «Dónde estás hoy»?","Por ejemplo «Feria Angelmó, hasta las 18:00». Si hoy no vendes, déjalo vacío."]]},
  panel:{t:"Hoy: tu panel",s:["Arriba, toca dónde estás: en el muelle o feria, desde casa, o cerrado. Tu página lo muestra sola.","Si estás en la feria, escribe el lugar exacto.","En «Productos», toca el interruptor cuando algo se te acabe.","Cuando te llegue un pedido por WhatsApp, copia el mensaje y toca «Llegó un pedido por WhatsApp».","Cuando te paguen, toca «Venta concretada»."],
-   q:[["¿Tengo que tocar Guardar?","No. En esta pestaña se guarda solo. Tus clientas lo ven en tu página en unos minutos."],["¿Quién ve mis ventas?","Nadie más. Se guardan solo en este teléfono. Tus clientas no las ven."],["¿Por qué tengo que pegar el mensaje?","Porque así se cuentan los pedidos que de verdad te llegaron. Cada pedido de tu página trae un código (por ejemplo #K7Q2), así no se cuenta dos veces."],["Me equivoqué con un pedido","Abre «Ver todos los pedidos» y toca «borrar» en ese pedido."],["¿Puedo cambiar cómo se ve el panel?","Sí: arriba a la derecha elige Claro, Oscuro o Vidrio."]]},
+   q:[["¿Tengo que tocar Guardar?","No. En esta pestaña se guarda solo. Tus clientes lo ven en tu página en unos minutos."],["¿Quién ve mis ventas?","Nadie más. Se guardan solo en este teléfono. Tus clientes no las ven."],["¿Por qué tengo que pegar el mensaje?","Porque así se cuentan los pedidos que de verdad te llegaron. Cada pedido de tu página trae un código (por ejemplo #K7Q2), así no se cuenta dos veces."],["Me equivoqué con un pedido","Abre «Ver todos los pedidos» y toca «borrar» en ese pedido."],["¿Puedo cambiar cómo se ve el panel?","Sí: arriba a la derecha elige Claro, Oscuro o Vidrio."]]},
  productos:{t:"Productos",s:["Toca «+ Agregar producto».","Escribe el nombre y el precio (solo números, sin puntos ni $).","Si se te acaba, apaga «Disponible». Cuando vuelva, lo enciendes.","Toca «Guardar»."],
-   q:[["¿Cómo pongo una foto?","Abre «Más datos» y toca «Subir foto» para elegirla desde tu galería. Si no tienes, la página pone un dibujo de color."],["¿Cómo le quito el fondo a una foto?","Después de subirla, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta cómo quedó, toca «Volver a la foto original»."],["¿Cómo saco una buena foto?","Cerca de una ventana, de día y sin flash. El producto solo, entero, con una pared lisa atrás."],["¿Cómo ordeno los productos?","Usa la flecha ↑ para subir un producto. El primero de la lista sale primero."],["Borré un producto sin querer","Si todavía no tocaste «Guardar», recarga la página y vuelve a entrar: se recupera lo último guardado."]]},
+   q:[["¿Cómo pongo una foto?","Abre «Más datos» y toca «Subir foto» para elegirla desde tu galería. Si no tienes, la página pone un dibujo de color."],["¿Cómo le quito el fondo a una foto?","Después de subirla, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta cómo quedó, toca «Volver a la foto original»."],["¿Cómo saco una buena foto?","Cerca de una ventana, de día y sin flash. El producto solo, entero, con una pared lisa atrás."],["¿Cómo muestro mi producto desde varios lados?","Abre «Más datos» y busca «Vistas del producto». Sube de 2 a 12 fotos girando el producto un poco entre una y otra, o toca «Sacar vistas de un video»: grabas el producto girando, eliges los cuadros que salieron bien y solo esas fotos se suben. El video no se sube."],["¿Cómo ordeno los productos?","Usa la flecha ↑ para subir un producto. El primero de la lista sale primero."],["Borré un producto sin querer","Si todavía no tocaste «Guardar», recarga la página y vuelve a entrar: se recupera lo último guardado."]]},
  estilo:{t:"Colores y letras",s:["Toca un estilo para partir.","Si quieres, cambia cada color tocando el cuadrito.","Elige la letra de los títulos y del texto.","Mira «Así se ve». Si aparece el aviso rojo, cambia el color hasta que desaparezca.","Toca «Guardar»."],
    q:[["Quiero volver a como estaba","Toca «Volver a los colores del estilo»."]]},
  publicar:{t:"Publicar",s:["Revisa la lista: si falta algo, toca «Ir a arreglarlo».","Toca «Publicar mi página».","Copia tu link o compártelo por WhatsApp.","Descarga tu QR e imprímelo."],
