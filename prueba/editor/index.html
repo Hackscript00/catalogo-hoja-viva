@@ -98,7 +98,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 .fthumb{width:72px;height:72px;border-radius:12px;object-fit:contain;background:repeating-conic-gradient(var(--line) 0 25%,var(--sheet) 0 50%) 0 0/16px 16px;border:1px solid var(--line)}
 .fthumb.empty{display:grid;place-items:center;font-size:12px;color:var(--soft)}
 .upl{position:relative;cursor:pointer}
-/* vista 360°: fotos de ángulos */
+/* vistas del producto: fotos desde distintos lados */
 .ang{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .angs{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .angs li{border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:6px;background:var(--sheet)}
@@ -3795,10 +3795,10 @@ async function logConsent(){
    que el editor no conoce se leen y se vuelven a escribir junto a su producto o clave. */
 const P_FILAS=500,T_FILAS=80,ANCHO=26;            // Productos!A1:Z500 y Tienda!A1:Z80
 let XP={cab:{},sueltas:[]},XT={cab:{},filas:[]};  // datos ajenos al editor que hay que conservar
-/* Vista 360°: la columna I («angulos») guarda de 2 a 8 links de fotos separados por espacios.
+/* Vistas: la columna I («angulos») guarda de 2 a 12 links de fotos separados por espacios.
    Se usa solo si la columna I está vacía o ya se llama «angulos». Si alguien la usa para otra cosa,
-   esa columna se conserva tal cual y la vista 360° queda desactivada en esta planilla. */
-const COL_ANG=HEAD.length,MAX_ANG=8;let ANG={ok:true,existe:false};
+   esa columna se conserva tal cual y las vistas quedan desactivadas en esta planilla. */
+const COL_ANG=HEAD.length,MAX_ANG=12;let ANG={ok:true,existe:false};
 const angLista=p=>String(p.angulos||"").split(/\s+/).filter(Boolean).slice(0,MAX_ANG);
 const vacio=v=>v===undefined||v===null||String(v).trim()==="";
 function celdaX(u,f){return typeof f==="string"&&f.startsWith("=")?f:(u===undefined?"":u);}  // fórmula si la había, si no el valor
@@ -3981,20 +3981,20 @@ function renderProds(){
       <label class="f">O pega el link de una foto<input type="url" data-k="foto" value="${esc(p.foto)}" placeholder="https://…"></label>
       ${angHtml(p,i)}
     </div></details></article>`).join("");}
-/* ---------- vista 360° (opcional): de 2 a 8 fotos del mismo producto desde distintos ángulos ---------- */
+/* ---------- vistas (opcional): de 2 a 12 fotos del mismo producto desde distintos lados ---------- */
 function angHtml(p,i){
-  if(!ANG.ok)return `<div class="f ang"><span>Vista 360° <small>No disponible en tu planilla</small></span><p class="small muted" style="margin:0">La columna I de la pestaña «Productos» tiene otra información, así que no puedo guardar ahí las fotos de ángulos. Tus datos de esa columna se conservan.</p></div>`;
+  if(!ANG.ok)return `<div class="f ang"><span>Vistas del producto <small>No disponible en tu planilla</small></span><p class="small muted" style="margin:0">La columna I de la pestaña «Productos» tiene otra información, así que no puedo guardar ahí las fotos de ángulos. Tus datos de esa columna se conservan.</p></div>`;
   const L=angLista(p),n=L.length,nom=esc(p.nombre)||"producto";
-  return `<div class="f ang"><span>Vista 360° <small>Opcional. Sube de 2 a 8 fotos del mismo producto, girándolo un poco entre una y otra. En tu página, tus clientes lo podrán girar con el dedo.</small></span>
+  return `<div class="f ang"><span>Vistas del producto <small>Opcional. Sube de 2 a 12 fotos del mismo producto, girándolo un poco entre una y otra. En tu página, tus clientes podrán pasar de una vista a otra deslizando el dedo.</small></span>
     ${n?`<ol class="angs" aria-label="Fotos de ángulos de ${nom}">${L.map((u,j)=>`<li><img class="fthumb" src="${esc(prev(u))}" alt="Ángulo ${j+1} de ${nom}" loading="lazy"><span class="an">${j+1} de ${n}</span>
       <div class="ab"><button class="ico" type="button" data-ang-mv="${i}:${j}:-1" aria-label="Mover el ángulo ${j+1} antes" ${j?"":"disabled"}>←</button>
       <button class="ico" type="button" data-ang-mv="${i}:${j}:1" aria-label="Mover el ángulo ${j+1} después" ${j<n-1?"":"disabled"}>→</button>
       <label class="ico upl" title="Cambiar esta foto">↻<input type="file" accept="image/*" data-ang-rep="${i}:${j}" class="sr" aria-label="Cambiar la foto del ángulo ${j+1}"></label>
       <button class="ico del" type="button" data-ang-rm="${i}:${j}" aria-label="Quitar el ángulo ${j+1}">✕</button></div></li>`).join("")}</ol>`:""}
-    ${n===1?`<p class="small muted" style="margin:0">Con una sola foto se ve la foto normal. Agrega al menos una más para activar la vista 360°.</p>`:""}
-    ${n<MAX_ANG?`<label class="btn sec sm upl">${n?"Agregar más ángulos":"Agregar fotos de ángulos"}<input type="file" accept="image/*" multiple data-ang-add="${i}" class="sr"></label>`:`<p class="small muted" style="margin:0">Ya tienes las 8 fotos posibles.</p>`}
+    ${n===1?`<p class="small muted" style="margin:0">Con una sola foto se ve la foto normal. Agrega al menos una más para activar las vistas.</p>`:""}
+    ${n<MAX_ANG?`<label class="btn sec sm upl">${n?"Agregar más vistas":"Agregar fotos de vistas"}<input type="file" accept="image/*" multiple data-ang-add="${i}" class="sr"></label>`:`<p class="small muted" style="margin:0">Ya tienes las ${MAX_ANG} fotos posibles.</p>`}
     <p class="small muted" data-ast="${i}" role="status" style="margin:0"></p>
-    <details class="comofoto"><summary>Cómo sacar las fotos 360°</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 fotos das la vuelta completa. Súbelas en el mismo orden.</li></ol></details></div>`;}
+    <details class="comofoto"><summary>Cómo sacar las fotos de las vistas</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 a 12 fotos das la vuelta completa. Súbelas en el mismo orden.</li></ol></details></div>`;}
 $("prods").addEventListener("input",e=>{const k=e.target.dataset.k,c=e.target.closest("[data-i]");if(!k||!c)return;const p=S.prods[+c.dataset.i];
   p[k]=e.target.type==="checkbox"?(e.target.checked?"Sí":"No"):e.target.value;
   if(k==="precio")e.target.value=p.precio=e.target.value.replace(/[^\d]/g,"");
@@ -4063,7 +4063,7 @@ $("prods").addEventListener("change",async e=>{const inp=e.target.closest("[data
   try{const url=await subirFoto(inp.files[0],S.prods[i].nombre);S.prods[i].foto=url;renderProds();setDirty(true);
     const st2=document.querySelector(`[data-fst="${i}"]`);document.querySelector(`[data-i="${i}"] details`).open=true;st2.textContent=url.includes("#sinfondo")?"Foto sin fondo lista. Toca «Guardar» para que aparezca en tu página.":"Foto lista. Toca «Guardar» para que aparezca en tu página. Para que se vea como foto de estudio, toca «Quitar el fondo».";}
   catch(err){st.textContent=err.message;}});
-/* vista 360°: agregar, cambiar, mover y quitar fotos de ángulos */
+/* vistas: agregar, cambiar, mover y quitar fotos */
 function angAbrir(i){const d=document.querySelector(`[data-i="${i}"] details`);if(d)d.open=true;}
 function angSay(i,t,html){const el=document.querySelector(`[data-ast="${i}"]`);if(el){if(html)el.innerHTML=t;else el.textContent=t;}}
 let angOcupado=false;
@@ -4080,7 +4080,7 @@ $("prods").addEventListener("change",async e=>{const add=e.target.closest("[data
       const cur=angLista(p);if(add)cur.push(url);else cur[+rep.dataset.angRep.split(":")[1]]=url;
       p.angulos=cur.join(" ");hechas++;setDirty(true);}
     renderProds();angAbrir(i);const n=angLista(p).length;
-    angSay(i,(n<2?"Foto lista. Agrega al menos una más para activar la vista 360°.":`Listo: ${n} fotos. Toca «Guardar» para que la vista 360° aparezca en tu página.`)+(sobran?` No subí ${sobran===1?"1 foto":sobran+" fotos"}: el máximo es 8.`:""));}
+    angSay(i,(n<2?"Foto lista. Agrega al menos una más para activar las vistas.":`Listo: ${n} fotos. Toca «Guardar» para que las vistas aparezcan en tu página.`)+(sobran?` No subí ${sobran===1?"1 foto":sobran+" fotos"}: el máximo es ${MAX_ANG}.`:""));}
   catch(err){renderProds();angAbrir(i);angSay(i,(hechas?`Subí ${hechas} de ${files.length}. `:"")+(err.message||"No se pudo subir la foto. Revisa tu internet y prueba otra vez."));}
   finally{angOcupado=false;}});
 $("prods").addEventListener("click",e=>{const mv=e.target.closest("[data-ang-mv]"),rm=e.target.closest("[data-ang-rm]");if(!mv&&!rm)return;
