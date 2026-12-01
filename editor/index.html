@@ -63,6 +63,14 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height
 .mlist a[aria-disabled="true"]{opacity:.55;cursor:default}
 .mlist hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 .mlist small{display:block;padding:0 14px 8px;color:var(--soft);font-size:13px}
+.navrow .mbtn.aj{order:3}
+.linkbtn{border:0;background:none;padding:6px 0;color:var(--sea,inherit);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.btn.peligro{color:var(--danger);border-color:var(--danger);background:transparent}
+.sesbar{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#5A3B00;color:#FFF1D6;border-radius:0 0 14px 14px;padding:10px 14px;font-weight:600;font-size:15px}
+.sesbar button{min-height:40px;border:0;border-radius:999px;padding:0 16px;font-weight:700;background:#FFF1D6;color:#3A2600;cursor:pointer}
+.aj h3{margin:0;font-size:19px}.aj p{margin:0}.aj .ajl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.aj .ajl a,.aj .ajl button{display:flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.info{background:var(--wash);border-radius:12px;padding:12px 14px;font-weight:600;margin:12px 0 0}
 .panel{padding:18px 0}
 .panel>h2{margin-bottom:6px}.panel>p.muted{margin:0 0 16px}
 /* campos */
@@ -311,6 +319,22 @@ html.lite .dash[data-tema="vidrio"] .d-card{backdrop-filter:none;-webkit-backdro
 .d-pend .d-pa{display:flex;gap:8px;flex-wrap:wrap}
 .d-pend .d-pa button{flex:1;min-height:46px;border-radius:14px;font:700 14px var(--body);cursor:pointer;border:0;background:var(--d-card);color:var(--d-ink);box-shadow:var(--d-sh-sm)}
 .d-pend .d-pa button.ok{background:var(--d-acc);color:var(--d-onacc);box-shadow:none}
+.d-acs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.d-ac{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:18px;border:0;background:var(--d-chip);color:var(--d-ink);font:600 15px/1.2 var(--body);text-align:left;text-decoration:none;cursor:pointer}
+.d-ac svg{flex:none;color:var(--d-acc)}.d-ac.prin{background:var(--d-ink);color:var(--d-card)}.d-ac.prin svg{color:inherit}
+.d-ac[aria-disabled="true"]{opacity:.5;cursor:default}
+@media (min-width:600px){.d-acs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.d-kpi.gan{grid-column:1/-1}.d-kpi.gan b{color:var(--d-acc)}
+.d-mar{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.d-mar li{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--d-chip)}
+.d-mn{display:grid;gap:2px;min-width:0}.d-mn b{overflow-wrap:anywhere}.d-mn span{font-size:13px;color:var(--d-soft)}
+.d-mc{display:grid;gap:2px;font-size:12px;font-weight:600;color:var(--d-soft)}
+.d-mc input{min-height:44px;border-radius:12px;border:1.5px solid var(--d-line,rgba(0,0,0,.15));padding:0 10px;font:600 16px var(--body);width:100%;background:var(--d-card);color:var(--d-ink)}
+.d-mg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px}
+.d-mg b{font-size:17px;font-variant-numeric:tabular-nums}.d-mg .bien{color:#1E7B4C}.d-mg .medio{color:#9A6400}.d-mg .bajo{color:#B3261E}
+.d-mg .d-bar{flex-basis:100%;height:6px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}.d-mg .d-bar i{display:block;height:100%;border-radius:999px;background:currentColor}
+.d-mg .d-bar.bien{color:#1E7B4C}.d-mg .d-bar.medio{color:#C98A00}.d-mg .d-bar.bajo{color:#B3261E}
+.dash[data-tema="oscuro"] .d-mg .bien{color:#6FD39C}.dash[data-tema="oscuro"] .d-mg .medio{color:#F2C14E}.dash[data-tema="oscuro"] .d-mg .bajo{color:#F2877F}
 .d-top{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .d-top li{display:grid;gap:8px;font-size:15px}
 .d-top .d-tl{display:flex;justify-content:space-between;gap:8px}.d-top .d-tl b{font-variant-numeric:tabular-nums;color:var(--d-soft);font-weight:600}
@@ -526,13 +550,15 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <!-- ===== INICIO ===== -->
 <main id="vInicio" class="wrap">
   <div class="hero">
-    <h1>La página web de tu negocio, desde tu celular</h1>
-    <p>Escribe tus productos, elige tus colores y toca Publicar. Te entregamos tu link y tu código QR. Gratis.</p>
+    <h1 id="iniT">La página web de tu negocio, desde tu celular</h1>
+    <p id="iniP">Escribe tus productos, elige tus colores y toca Publicar. Te entregamos tu link y tu código QR. Gratis.</p>
     <p class="warnbox" id="conf" hidden>Falta configurar el ID de Google de este sitio (lo hace quien lo administra). Mientras tanto usa <a href="../crear/">Crea tu página</a>.</p>
     <button class="gbtn" id="login" type="button">
       <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>
-      Entrar con Google
+      <span id="loginTxt">Entrar con Google</span>
     </button>
+    <button class="linkbtn" id="otraCuenta" type="button" hidden>Entrar con otra cuenta de Google</button>
+    <p class="info" id="loginInfo" role="status" hidden></p>
     <p class="err" id="loginErr" role="alert" hidden></p>
     <p style="margin:14px 0 0"><a href="../ejemplos/">Mira cómo pueden quedar: 6 tiendas de ejemplo</a></p>
     <ul class="points">
@@ -567,24 +593,27 @@ html.lite .pl-vitrina25d .m-hint{display:none}
     <div class="navrow">
     <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Menú: ir a otra sección"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="mlist" id="menuLista" aria-label="Secciones del editor" hidden>
-      <button type="button" data-ir="panel">Hoy (resumen)</button>
+      <button type="button" data-ir="panel">Inicio (resumen)</button>
       <button type="button" data-ir="negocio">Mi negocio</button>
       <button type="button" data-ir="productos">Productos</button>
       <button type="button" data-ir="estilo">Colores y letras</button>
       <button type="button" data-ir="publicar">Publicar</button>
+      <button type="button" data-ir="ajustes">Ajustes y cuenta</button>
       <hr>
       <button type="button" id="mAyuda">Ayuda</button>
       <a id="mCatalogo" target="_blank" rel="noopener">Ver mi catálogo ↗<span class="sr"> (se abre en otra pestaña)</span></a>
       <small id="mCatNota">Aparece cuando publiques tu página.</small>
     </nav>
     <div class="tabs" role="tablist" aria-label="Partes de tu página">
-      <button class="tab" role="tab" id="t-panel" aria-controls="p-panel" aria-selected="false" tabindex="-1"><i aria-hidden="true">★</i>Hoy</button>
+      <button class="tab" role="tab" id="t-panel" aria-controls="p-panel" aria-selected="false" tabindex="-1"><i aria-hidden="true">★</i>Inicio</button>
       <button class="tab" role="tab" id="t-negocio" aria-controls="p-negocio" aria-selected="true"><i>1</i>Mi negocio</button>
       <button class="tab" role="tab" id="t-productos" aria-controls="p-productos" aria-selected="false" tabindex="-1"><i>2</i>Productos</button>
       <button class="tab" role="tab" id="t-estilo" aria-controls="p-estilo" aria-selected="false" tabindex="-1"><i>3</i>Colores y letras</button>
       <button class="tab" role="tab" id="t-publicar" aria-controls="p-publicar" aria-selected="false" tabindex="-1"><i>4</i>Publicar</button>
     </div>
+    <button class="mbtn aj" id="ajBtn" type="button" aria-label="Ajustes y cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
+    <div class="sesbar" id="sesBar" role="status" hidden><span id="sesTxt">Tu sesión de Google se venció. Tus cambios siguen aquí.</span><button type="button" id="sesSeguir">Seguir</button></div>
 
     <section class="panel" id="p-panel" role="tabpanel" aria-labelledby="t-panel" hidden>
       <h2 class="sr">Hoy</h2>
@@ -687,6 +716,37 @@ html.lite .pl-vitrina25d .m-hint{display:none}
           <p class="small" style="margin:14px 0 0;opacity:.85">Cuando cambies algo aquí y toques Guardar, tu página se actualiza sola en unos minutos.</p>
         </div>
         <p class="small muted" id="sheetLink"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-ajustes" aria-labelledby="ajT" hidden>
+      <h2 id="ajT" tabindex="-1">Ajustes y cuenta</h2><p class="muted">Tu cuenta, tu página y los datos guardados en este teléfono.</p>
+      <div class="stack">
+        <div class="card stack aj">
+          <h3>Tu cuenta de Google</h3>
+          <p class="muted small">La página recuerda tu sesión en este teléfono, así entras directo a editar. Si usas un teléfono prestado, cierra la sesión al terminar.</p>
+          <button class="btn sec" id="ajCambiar" type="button">Cambiar a otra cuenta</button>
+          <button class="btn peligro" id="ajSalir" type="button">Cerrar sesión</button>
+          <p class="err" id="ajErr" role="alert" hidden></p>
+        </div>
+        <div class="card stack aj">
+          <h3>Tu página</h3>
+          <ul class="ajl">
+            <li><a id="ajTienda" target="_blank" rel="noopener">Ver mi tienda ↗</a></li>
+            <li><button type="button" class="linkbtn" id="ajCopiar">Copiar el link de mi tienda</button></li>
+            <li><a id="ajPlanilla" target="_blank" rel="noopener">Abrir mi planilla en Google Drive ↗</a></li>
+          </ul>
+          <p class="small muted" id="ajNota" role="status"></p>
+        </div>
+        <div class="card stack aj">
+          <h3>Datos de este teléfono</h3>
+          <p class="muted small">Los pedidos que anotas y los costos de tus productos se guardan solo en este teléfono. No están en tu planilla y tus clientes no los ven.</p>
+          <button class="btn sec" id="ajBorrar" type="button">Borrar pedidos y costos de este teléfono</button>
+        </div>
+        <div class="card stack aj">
+          <h3>Documentos</h3>
+          <p class="small"><a href="../terminos/" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="../privacidad/" target="_blank" rel="noopener">Política de privacidad</a></p>
+        </div>
       </div>
     </section>
   </div>
@@ -3287,6 +3347,52 @@ var qrcode = function() {
     mas: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
   };
   var ESTADOS = [["feria", "En el muelle / feria"], ["casa", "Atendiendo desde casa"], ["cerrado", "Cerrado"]];
+  var ACCESOS = [["nuevo", "Añadir producto"], ["pedido", "Anotar un pedido"], ["productos", "Mis productos"], ["negocio", "Mi negocio"],
+    ["estilo", "Colores y letras"], ["ver", "Ver mi tienda"], ["compartir", "Compartir mi link"], ["ajustes", "Ajustes y cuenta"]];
+  var sv = function (d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var ICO2 = {
+    nuevo: sv('<path d="M12 5v14M5 12h14"/>'), pedido: sv('<path d="M8 4h8l1 3H7z"/><path d="M6 7h12v13H6z"/><path d="M9 11h6M9 15h4"/>'),
+    productos: sv('<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/>'), negocio: sv('<path d="M3 10h18M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/>'),
+    estilo: sv('<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.6-4.5-8.3-10-8.3z"/>'),
+    ver: sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), compartir: sv('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'),
+    ajustes: sv('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>')
+  };
+  /* ---------- costos (solo en este teléfono) y ganancia ---------- */
+  var costos = {}, costosId = null, tCost = 0;
+  var norm = function (n) { return String(n || "").trim().toLowerCase(); };
+  var costoDe = function (n) { var v = costos[norm(n)]; return v > 0 ? v : 0; };
+  function desdeDe(per) {
+    var a = new Date();
+    if (per === "hoy") return new Date(a.getFullYear(), a.getMonth(), a.getDate()).getTime();
+    if (per === "7" || per === "30") return a.getTime() - parseInt(per, 10) * 864e5;
+    return 0;
+  }
+  /* ganancia de las ventas concretadas del periodo: ventas − costo de lo vendido */
+  function ganancia(per) {
+    var desde = desdeDe(per), ventas = 0, costo = 0, sin = 0, con = 0;
+    libro.datos.pedidos.forEach(function (x) {
+      if (x.estado !== "concretada" || new Date(x.fecha).getTime() < desde) return;
+      ventas += x.total || 0;
+      (x.items || []).forEach(function (it) { var c = costoDe(it.n); if (c) { costo += c * (it.q || 1); con++; } else sin++; });
+    });
+    var g = ventas - costo;
+    return { ventas: ventas, costo: costo, ganancia: g, margen: ventas ? Math.round(g / ventas * 100) : 0, sinCosto: sin, conCosto: con };
+  }
+  function pintarMargenes() {
+    var P = api.datos().prods.filter(function (p) { return String(p.nombre || "").trim(); });
+    $("dMar").innerHTML = P.length ? P.map(function (p, k) {
+      var pr = precio(p), c = costoDe(p.nombre);
+      return '<li><div class="d-mn"><b>' + esc(p.nombre) + '</b><span>Precio ' + (pr ? clp(pr) : "sin precio") + '</span></div>' +
+        '<label class="d-mc">Costo<input type="text" inputmode="numeric" data-cost="' + esc(p.nombre) + '" value="' + (c ? c : "") + '" placeholder="$0" aria-label="Costo de ' + esc(p.nombre) + '"></label>' +
+        '<div class="d-mg" id="dMg' + k + '">' + margenTxt(pr, c) + '</div></li>';
+    }).join("") : '<li class="d-vacio">Agrega productos para ver sus márgenes.</li>';
+  }
+  function margenTxt(pr, c) {
+    if (!pr) return '<span class="d-mut">Ponle precio</span>';
+    if (!c) return '<span class="d-mut">Falta el costo</span>';
+    var g = pr - c, m = Math.round(g / pr * 100), cls = m >= 40 ? "bien" : m >= 15 ? "medio" : "bajo";
+    return '<b class="' + cls + '">' + clp(g) + '</b><span class="' + cls + '">' + m + '% de margen</span><div class="d-bar ' + cls + '" aria-hidden="true"><i style="width:' + Math.max(4, Math.min(100, m)) + '%"></i></div>';
+  }
 
   /* ---------- estado del día ---------- */
   function estadoActual() {
@@ -3332,6 +3438,9 @@ var qrcode = function() {
       '<div class="d-temas" role="radiogroup" aria-label="Aspecto del panel">' +
       TEMAS.map(function (t) { return '<button type="button" role="radio" data-tema="' + t[0] + '" aria-checked="false"><i style="background:' + t[2] + '"></i>' + t[1] + '</button>'; }).join("") +
       '</div></div>' +
+      '<section class="d-card d-full" aria-labelledby="dAccT"><h3 id="dAccT" class="sr">Accesos rápidos</h3><div class="d-acs">' +
+      ACCESOS.map(function (a) { return a[0] === "ver" ? '<a class="d-ac" id="dVer" target="_blank" rel="noopener">' + ICO2[a[0]] + '<span>' + a[1] + '</span></a>' : '<button type="button" class="d-ac' + (a[0] === "nuevo" ? " prin" : "") + '" data-ac="' + a[0] + '">' + ICO2[a[0]] + '<span>' + a[1] + '</span></button>'; }).join("") +
+      '</div><p class="d-sync" id="dSyncA" role="status" aria-live="polite"></p></section>' +
       '<section class="d-card" aria-labelledby="dEstT"><h3 id="dEstT">¿Dónde estás hoy?</h3>' +
       '<div class="d-estado" role="radiogroup" aria-labelledby="dEstT">' +
       ESTADOS.map(function (e) { return '<button type="button" role="radio" data-v="' + e[0] + '" aria-checked="false">' + ICON[e[0]] + '<span>' + e[1] + '</span></button>'; }).join("") +
@@ -3351,6 +3460,9 @@ var qrcode = function() {
       '<div class="d-bloque"><h4 class="d-h4">Lo más pedido</h4><ol class="d-top" id="dTop"></ol></div>' +
       '<details class="d-hist" id="dHist"><summary>Ver todos los pedidos</summary><ul id="dHistL"></ul></details>' +
       '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientes no las ven.</p></section>' +
+      '<section class="d-card d-full" aria-labelledby="dMarT"><div class="d-row"><h3 id="dMarT">Márgenes por producto</h3><p class="d-mut">Solo tú lo ves</p></div>' +
+      '<p class="d-mut">Escribe cuánto te cuesta hacer o comprar cada producto (materiales, envase, etc.). Así calculamos cuánto ganas en cada venta.</p>' +
+      '<ul class="d-mar" id="dMar"></ul></section>' +
       '</div>' + dialogo();
     eventos();
   }
@@ -3359,7 +3471,7 @@ var qrcode = function() {
       '<h3 id="dDlgT">Llegó un pedido</h3>' +
       '<div class="d-modo" role="tablist" aria-label="Cómo anotarlo"><button type="button" role="tab" data-modo="pegar" aria-selected="true">Pegar el mensaje</button><button type="button" role="tab" data-modo="mano" aria-selected="false">Anotar a mano</button></div>' +
       '<div id="dModoPegar"><label>Copia el mensaje de WhatsApp y pégalo aquí<textarea id="dTexto" placeholder="Hola! Quiero hacer este pedido (Pedido #K7Q2): • 2 x Mermelada — $7.000 …"></textarea></label><div class="d-leido" id="dLeido" role="status"></div></div>' +
-      '<div id="dModoMano" hidden><ul class="d-mano" id="dMano"></ul><label>Nombre de la clienta (opcional)<input type="text" id="dCliente" maxlength="60"></label></div>' +
+      '<div id="dModoMano" hidden><ul class="d-mano" id="dMano"></ul><label>Nombre del cliente (opcional)<input type="text" id="dCliente" maxlength="60"></label></div>' +
       '<label class="d-check"><input type="checkbox" id="dYa"> Ya está pagado: contarlo como venta concretada</label>' +
       '<p class="d-tot">Total: <b id="dTot">$0</b></p><p class="err" id="dErr" role="alert" hidden></p>' +
       '<div class="d-acc"><button type="button" class="btn sec" id="dCan">Cancelar</button><button type="button" class="btn" id="dOk">Guardar pedido</button></div>' +
@@ -3399,7 +3511,11 @@ var qrcode = function() {
     $("dKpis").innerHTML =
       kpi("big", "Ingresos (ventas concretadas)", clp(r.ingresos), r.concretadas ? "Promedio por venta: " + clp(r.ticket) : "Aún sin ventas cerradas") +
       kpi("", "Pedidos por WhatsApp", r.pedidos, r.pendientes ? r.pendientes + " por confirmar" : "mensajes que te llegaron") +
-      kpi("", "Ventas concretadas", r.concretadas, r.pedidos ? r.conversion + "% de los pedidos" : "—");
+      kpi("", "Ventas concretadas", r.concretadas, r.pedidos ? r.conversion + "% de los pedidos" : "—") +
+      (function () { var g = ganancia(periodo);
+        if (!g.ventas) return kpi("gan", "Ganancia", "$0", "Se calcula con tus ventas concretadas y tus costos");
+        if (!g.conCosto) return kpi("gan", "Ganancia", "—", '<button type="button" class="d-go" data-ac="costos">Escribe tus costos</button> para verla');
+        return kpi("gan", "Ganancia" + (g.sinCosto ? " (aprox.)" : ""), clp(g.ganancia), g.margen + "% de margen" + (g.sinCosto ? " · faltan costos de algunos productos" : "")); })();
     var pend = libro.datos.pedidos.filter(function (x) { return x.estado === "pendiente"; });
     $("dPendW").innerHTML = pend.length ? '<h4 class="d-h4">Por confirmar <span class="d-num">' + pend.length + '</span></h4><ul class="d-pend">' + pend.slice(0, 8).map(function (x) {
       return '<li><div class="d-pt"><span>#' + esc(x.id) + (x.cliente ? " · " + esc(x.cliente) : "") + '</span><span>' + clp(x.total) + '</span></div>' +
@@ -3481,6 +3597,7 @@ var qrcode = function() {
         return cambio(on ? p.nombre + " vuelve a estar disponible…" : p.nombre + " queda agotado…");
       }
       if (t.dataset.go) return api.irA(t.dataset.go);
+      if (t.dataset.ac) return acceso(t.dataset.ac);
       if (t.dataset.per) { periodo = t.dataset.per; window.Almacen.escribir("hv:dash:periodo", periodo); return pintarVentas(); }
       if (t.id === "dNuevo") return abrirPedido();
       if (t.dataset.ok) { libro.marcar(t.dataset.ok, "concretada"); return pintarVentas(); }
@@ -3494,9 +3611,27 @@ var qrcode = function() {
     raiz.addEventListener("input", function (e) {
       if (e.target.id === "dLugar") { api.datos().biz.hoy = e.target.value; if (!estadoActual()) api.datos().biz.estado = "feria"; cambio(); }
       if (e.target.id === "dTexto" || e.target.id === "dCliente") totalDlg();
+      if (e.target.dataset.cost != null) {
+        var v = parseInt(String(e.target.value).replace(/[^\d]/g, ""), 10) || 0, n = e.target.dataset.cost;
+        if (v) costos[norm(n)] = v; else delete costos[norm(n)];
+        var P = api.datos().prods.filter(function (p) { return String(p.nombre || "").trim(); }), k = P.findIndex(function (p) { return p.nombre === n; });
+        if (k >= 0) $("dMg" + k).innerHTML = margenTxt(precio(P[k]), v);
+        clearTimeout(tCost); tCost = setTimeout(function () { window.Almacen.escribir("hv:costos:" + costosId, costos); pintarVentas(); }, 400);
+      }
     });
   }
 
+  function acceso(a) {
+    if (a === "nuevo") return api.nuevoProducto();
+    if (a === "pedido") return abrirPedido();
+    if (a === "costos") { var el = raiz.querySelector("[data-cost]"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
+    if (a === "compartir") {
+      var u = api.urlTienda(); if (!u) return estadoSync("", 'Primero publica tu página. <button type="button" class="d-go" data-go="publicar">Ir a Publicar</button>', true, "dSyncA");
+      if (navigator.share) return navigator.share({ title: api.datos().biz.nombre || "Mi tienda", url: u }).catch(function () {});
+      return (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { estadoSync("ok", "Link copiado. Pégalo en WhatsApp o en tus redes.", false, "dSyncA"); }, function () { estadoSync("", u, false, "dSyncA"); });
+    }
+    return api.irA(a);
+  }
   window.HVPanel = {
     iniciar: function (a) {
       api = a; raiz = $("panelRaiz"); if (!raiz) return;
@@ -3510,10 +3645,14 @@ var qrcode = function() {
     mostrar: function () {
       if (!api) return;
       var id = api.idPlanilla();
-      var listo = function () { pintarEstado(); pintarProductos(); pintarVentas(); };
+      var u = api.urlTienda(), ver = $("dVer");
+      if (u) { ver.href = u; ver.removeAttribute("aria-disabled"); } else { ver.removeAttribute("href"); ver.setAttribute("aria-disabled", "true"); ver.title = "Aparece cuando publiques tu página"; }
+      var listo = function () { pintarEstado(); pintarProductos(); pintarVentas(); pintarMargenes(); };
+      if (costosId !== id) { costosId = id; costos = window.Almacen.leerYa("hv:costos:" + id) || {}; }
       if (!libro || libro.id !== id) { libro = new window.HV_METRICAS.Libro(id); libro.id = id; libro.cargar().then(listo); listo(); }
       else listo();
-    }
+    },
+    olvidar: function () { libro = null; costos = {}; costosId = null; if (api && !$("p-panel").hidden) this.mostrar(); }
   };
 })();
 </script>
@@ -3683,9 +3822,20 @@ function haveId(){return CONF.client_id&&!CONF.client_id.startsWith("{{");}
 function getToken(prompt){return new Promise((res,rej)=>{
   if(!window.google||!google.accounts||!google.accounts.oauth2)return rej(new Error("No se pudo cargar Google. Revisa tu internet y recarga la página."));
   if(!tc)tc=google.accounts.oauth2.initTokenClient({client_id:CONF.client_id,scope:SCOPE,callback:()=>{}});
-  tc.callback=r=>{if(r&&r.access_token){tok=r.access_token;res(tok);}else rej(new Error("No se pudo entrar con Google."));};
+  tc.callback=r=>{if(r&&r.access_token){tok=r.access_token;tokExp=Date.now()+(+r.expires_in||3600)*1000;sesGuardar();sesBar(false);res(tok);}else rej(new Error("No se pudo entrar con Google."));};
   tc.error_callback=e=>rej(new Error(e&&e.type==="popup_closed"?"Cerraste la ventana de Google antes de terminar. Vuelve a tocar «Entrar con Google».":"No se pudo entrar con Google."));
   tc.requestAccessToken({prompt:prompt??""});});}
+/* ---------- sesión recordada ----------
+   Google entrega un permiso que dura 1 hora. Se guarda en este teléfono (solo ese permiso y su hora de vencimiento)
+   para que al volver a editar entres directo, sin pasar por el inicio. «Cerrar sesión» lo borra. */
+const SES_K="mp:sesion";let tokExp=0;
+function sesLeer(){try{return JSON.parse(localStorage.getItem(SES_K)||"null")}catch(e){return null}}
+function sesGuardar(){try{localStorage.setItem(SES_K,JSON.stringify({t:tok,exp:tokExp,neg:String((S.biz&&S.biz.nombre)||"").slice(0,60)}))}catch(e){}}
+function sesBorrar(){try{localStorage.removeItem(SES_K)}catch(e){}}
+function sesBar(on){const b=document.getElementById("sesBar");if(b)b.hidden=!on;}
+/* si Google pide renovar el permiso en medio del trabajo, no se pierde nada: se avisa y se sigue con un toque */
+function renovar(){return getToken("").catch(()=>{sesBar(true);throw new Error("Tu sesión de Google se venció. Toca «Seguir» en el aviso de arriba y vuelve a intentarlo. No perdiste nada de lo que escribiste.");});}
+setInterval(()=>{if(tok&&tokExp&&tokExp-Date.now()<4*60000&&!$("vEditor").hidden)sesBar(true);},30000);
 /* ---------- GUARDIÁN ----------
    Protección contra errores: la página solo trabaja con TU planilla y TU carpeta de fotos de esta app:
    - busca y crea solo archivos con su marca: creatupagina='1' (planilla) y 'fotos' (carpeta);
@@ -3768,7 +3918,7 @@ const T_SHEET="application/vnd.google-apps.spreadsheet",T_FOLDER="application/vn
 
 async function api(url,opt={},retry=true){
   const r=await gfetch(url,{...opt,headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/json",...(opt.headers||{})}});
-  if(r.status===401&&retry){await getToken("");return api(url,opt,false);}
+  if(r.status===401&&retry){await renovar();return api(url,opt,false);}
   if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(e){}throw new Error("Google respondió con un error ("+r.status+"). "+m);}
   return r.status===204?{}:r.json();}
 
@@ -3889,13 +4039,15 @@ const show=v=>{$("vInicio").hidden=v!=="inicio";$("vConsent").hidden=v!=="consen
 function setDirty(d){dirty=d;const s=$("st");s.className="st"+(d?" dirty":"");s.textContent=d?"Cambios sin guardar":"Todo guardado";}
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
 let existe=false;
-async function start(){
-  $("loginErr").hidden=true;
-  try{await getToken("");show("editor");$("loading").hidden=false;$("ed").hidden=true;
+async function start(conTok){
+  $("loginErr").hidden=true;$("loginInfo").hidden=true;
+  try{if(!(conTok===true&&tok))await getToken("");show("editor");$("loading").hidden=false;$("ed").hidden=true;
     existe=await findFile();
     if(existe&&await consentOk())return openEditor(false);
     show("consent");$("cT").checked=false;$("cP").checked=false;$("cT").focus();
-  }catch(e){show("inicio");$("loginErr").textContent=e.message;$("loginErr").hidden=false;}}
+  }catch(e){show("inicio");
+    if(conTok===true){tok=null;tokExp=0;bienvenida(sesLeer());return;}
+    $("loginErr").textContent=e.message;$("loginErr").hidden=false;}}
 $("consentForm").onsubmit=async ev=>{ev.preventDefault();const er=$("consErr");er.hidden=true;
   if(!$("cT").checked||!$("cP").checked){er.textContent=!$("cT").checked&&!$("cP").checked?"Para continuar, marca las dos casillas.":(!$("cT").checked?"Falta aceptar los Términos y condiciones.":"Falta aceptar la Política de privacidad.");er.hidden=false;(!$("cT").checked?$("cT"):$("cP")).focus();return;}
   const b=$("consOk");b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span> Guardando…';
@@ -3911,15 +4063,32 @@ async function openEditor(nuevo){
     let saved=(()=>{try{return localStorage.getItem("mp:pub:"+fileId)}catch(e){return ""}})();
     if(!saved){try{const l=await api(`${API.drive}/files/${fileId}/revisions?fields=revisions(published,publishedLink)&pageSize=1000`);const r=(l.revisions||[]).filter(x=>x.published&&x.publishedLink).pop();const m=r&&String(r.publishedLink).match(/\/d\/e\/(2PACX-[\w-]+)/);if(m)saved=m[1];}catch(e){}}
     if(saved){pubId=saved;showResult();}
+    sesGuardar();
     /* si ya tiene productos y página publicada, abre en «Hoy» (lo que usa en la feria) */
-    selectTab(nuevo?"negocio":(pubId&&S.prods.some(p=>String(p.nombre||"").trim())?"panel":"productos"));}
-$("login").onclick=start;
+    /* enlace directo desde la tienda o el panel: #ir=productos&nuevo=1 */
+    const H=new URLSearchParams(location.hash.slice(1)),ir=H.get("ir");
+    if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+    if(ir&&!nuevo&&PANELES.includes(ir)){selectTab(ir);if(ir==="productos"&&H.get("nuevo"))setTimeout(()=>$("addProd").click(),60);}
+    else selectTab(nuevo?"negocio":(pubId&&S.prods.some(p=>String(p.nombre||"").trim())?"panel":"productos"));}
+$("login").onclick=()=>start(false);
+function bienvenida(s){if(!s)return;
+  $("iniT").textContent="Hola de nuevo"+(s.neg?", "+s.neg:"");
+  $("iniP").textContent="Toca «Seguir editando» y vuelves directo a tu página. Se abre una ventanita de Google que se cierra sola.";
+  $("loginTxt").textContent="Seguir editando";$("otraCuenta").hidden=false;}
+$("otraCuenta").onclick=()=>{$("loginErr").hidden=true;getToken("select_account").then(()=>location.reload()).catch(e=>{$("loginErr").textContent=e.message;$("loginErr").hidden=false;});};
+/* al abrir: si hay una sesión vigente en este teléfono, entra directo; si venció, saluda y pide un solo toque */
+setTimeout(()=>{if(!haveId())return;
+  let m="";try{m=sessionStorage.getItem("mp:aviso")||"";sessionStorage.removeItem("mp:aviso");}catch(e){}
+  if(m){$("loginInfo").textContent=m;$("loginInfo").hidden=false;}
+  const s=sesLeer();if(!s)return;
+  if(s.t&&s.exp-Date.now()>3*60000){tok=s.t;tokExp=s.exp;start(true);}else bienvenida(s);},0);
 
 /* ---------- módulos: panel «Hoy» y recomendador de estilos ---------- */
 const COLOR_PROD={"verde":"#28756E","coral":"#E06A4E","azul oscuro":"#17363D","amarillo":"#E8B35C","salvia":"#7A9E7E","azul":"#5B7DB1","rosa":"#B05A7A","rojo":"#C0492F"};
 const fotoMini=p=>{const f=String(p.foto||"").trim();return f?prev(f.split("#")[0]):"";};
 window.HVPanel&&HVPanel.iniciar({datos:()=>S,guardar:save,marcar:()=>setDirty(true),refrescar:()=>{renderBiz();renderProds();},
-  idPlanilla:()=>fileId,publicada:()=>!!pubId,irA:t=>selectTab(t),foto:fotoMini,disponible:v=>isOn(v)});
+  idPlanilla:()=>fileId,publicada:()=>!!pubId,irA:t=>selectTab(t),foto:fotoMini,disponible:v=>isOn(v),
+  urlTienda:()=>pubId?storeUrl():"",nuevoProducto:()=>{selectTab("productos");setTimeout(()=>$("addProd").click(),30);}});
 /* cada vez que se dibujan los diseños por rubro, también se actualizan los 4 estilos */
 renderRecos=(f=>function(){f.apply(this,arguments);window.HVRecomendador&&HVRecomendador.mostrar();})(renderRecos);
 window.HVRecomendador&&HVRecomendador.iniciar({datos:()=>S,marcar:()=>setDirty(true),idPlanilla:()=>fileId,rubro:()=>rubroSel||guessRubro(),
@@ -3927,8 +4096,8 @@ window.HVRecomendador&&HVRecomendador.iniciar({datos:()=>S,marcar:()=>setDirty(t
   foto:fotoMini,colorProd:p=>COLOR_PROD[String(p.color||"").toLowerCase()]||(/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#7A9E7E"),urlTienda:()=>pubId?storeUrl():""});
 
 /* ---------- tabs ---------- */
-const TABS=["panel","negocio","productos","estilo","publicar"];
-function selectTab(n){TABS.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;p.hidden=!on;if(on)b.scrollIntoView({inline:"nearest",block:"nearest"});});cur=n;if(n==="publicar")renderCheck();renderAdvice();if(n==="estilo"){renderRecos();preview();}if(n==="panel"&&window.HVPanel)HVPanel.mostrar();window.scrollTo({top:0});}
+const TABS=["panel","negocio","productos","estilo","publicar"],PANELES=TABS.concat(["ajustes"]);
+function selectTab(n){PANELES.forEach(t=>{const b=$("t-"+t),p=$("p-"+t),on=t===n;if(b){b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;}p.hidden=!on;if(on&&b)b.scrollIntoView({inline:"nearest",block:"nearest"});});cur=n;$("ajBtn").setAttribute("aria-current",n==="ajustes"?"page":"false");if(n==="ajustes")pintarAjustes();if(n==="publicar")renderCheck();renderAdvice();if(n==="estilo"){renderRecos();preview();}if(n==="panel"&&window.HVPanel)HVPanel.mostrar();window.scrollTo({top:0});}
 let cur="negocio";
 TABS.forEach((t,i)=>{const b=$("t-"+t);b.onclick=()=>selectTab(t);b.onkeydown=e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;if(j!=null){e.preventDefault();selectTab(TABS[j]);$("t-"+TABS[j]).focus();}};});
 
@@ -3940,10 +4109,25 @@ function menuAbrir(){MLISTA.querySelectorAll("[data-ir]").forEach(b=>b.setAttrib
 function menuCerrar(foco){MLISTA.hidden=true;MBTN.setAttribute("aria-expanded","false");if(foco)MBTN.focus();}
 MBTN.onclick=()=>MLISTA.hidden?menuAbrir():menuCerrar(true);
 MLISTA.onclick=e=>{const b=e.target.closest("button,a");if(!b)return;
-  if(b.dataset.ir){menuCerrar(false);selectTab(b.dataset.ir);$("t-"+b.dataset.ir).focus();return;}
+  if(b.dataset.ir){menuCerrar(false);selectTab(b.dataset.ir);($("t-"+b.dataset.ir)||$("ajT")).focus();return;}
   if(b.id==="mAyuda"){menuCerrar(true);openHelp();return;}
   if(b.id==="mCatalogo"){if(!b.getAttribute("href")){e.preventDefault();return;}menuCerrar(true);}};
 document.addEventListener("pointerdown",e=>{if(!MLISTA.hidden&&!e.target.closest("#menuLista,#menuBtn"))menuCerrar(false);});
+/* ---------- ajustes y cuenta ---------- */
+$("ajBtn").onclick=()=>{selectTab("ajustes");$("ajT").focus();};
+function pintarAjustes(){const t=$("ajTienda"),c=$("ajCopiar");$("ajErr").hidden=true;$("ajNota").textContent="";
+  if(pubId){t.href=storeUrl();t.removeAttribute("aria-disabled");c.disabled=false;}else{t.removeAttribute("href");t.setAttribute("aria-disabled","true");c.disabled=true;$("ajNota").textContent="El link de tu tienda aparece cuando publiques tu página.";}
+  $("ajPlanilla").href=fileId?"https://docs.google.com/spreadsheets/d/"+fileId+"/edit":"#";}
+$("ajCopiar").onclick=async()=>{try{await navigator.clipboard.writeText(storeUrl());$("ajNota").textContent="Link copiado. Pégalo en WhatsApp o en tus redes.";}catch(e){$("ajNota").textContent=storeUrl();}};
+function salirDeVerdad(aviso){dirty=false;sesBorrar();tok=null;tokExp=0;try{sessionStorage.setItem("mp:aviso",aviso)}catch(e){}location.replace(location.pathname+location.search);}
+$("ajSalir").onclick=()=>{if(dirty&&!confirm("Tienes cambios sin guardar. Si cierras la sesión ahora, se pierden. ¿Cerrar sesión igual?"))return;
+  salirDeVerdad("Cerraste tu sesión en este teléfono. Para volver a editar, toca «Entrar con Google».");};
+$("ajCambiar").onclick=()=>{if(dirty&&!confirm("Tienes cambios sin guardar. Si cambias de cuenta ahora, se pierden. ¿Cambiar igual?"))return;
+  $("ajErr").hidden=true;getToken("select_account").then(()=>{dirty=false;location.replace(location.pathname+location.search);}).catch(e=>{$("ajErr").textContent=e.message;$("ajErr").hidden=false;});};
+$("ajBorrar").onclick=()=>{if(!confirm("¿Borrar de este teléfono los pedidos anotados y los costos de tus productos? No se puede deshacer. Tu página y tu planilla no cambian."))return;
+  if(fileId){window.Almacen.borrar("hv:metricas:"+fileId);window.Almacen.borrar("hv:costos:"+fileId);}
+  window.HVPanel&&HVPanel.olvidar&&HVPanel.olvidar();$("ajNota").textContent="";alert("Listo: se borraron los pedidos y costos de este teléfono.");};
+$("sesSeguir").onclick=()=>{$("sesTxt").textContent="Abriendo Google…";getToken("").then(()=>{$("sesTxt").textContent="Tu sesión de Google se venció. Tus cambios siguen aquí.";sesBar(false);}).catch(e=>{$("sesTxt").textContent=e.message;});};
 document.addEventListener("keydown",e=>{if(!MLISTA.hidden&&e.key==="Escape"){e.preventDefault();menuCerrar(true);}});
 
 /* ---------- negocio ---------- */
@@ -4043,14 +4227,14 @@ async function subirBlob(blob,nombre){const folder=await carpetaFotos();
   const meta={name:(nombre||"producto").slice(0,60)+({"image/webp":".webp","image/jpeg":".jpg"}[blob.type]||".png"),parents:[folder],mimeType:blob.type};
   const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));fd.append("file",blob);
   let r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
-  if(r.status===401){await getToken("");r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
+  if(r.status===401){await renovar();r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});}
   if(!r.ok)throw new Error("Google no aceptó la foto ("+r.status+"). Prueba otra vez.");
   const {id}=await r.json();PRUEBA.fotos.add(id);
   await api(`${API.drive}/files/${id}/permissions`,{method:"POST",body:JSON.stringify({role:"reader",type:"anyone"})});
   const url="https://drive.google.com/file/d/"+id+"/view"+(blob.cut?"#sinfondo":"");FOTOS.set(url,blob);return url;}
 async function fotoLienzo(url){let blob=FOTOS.get(url);
   if(!blob){const m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await getToken("");r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});}}
+    try{let r;if(m){const u=`${API.drive}/files/${m[1]}?alt=media`;r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});if(r.status===401){await renovar();r=await gfetch(u,{headers:{Authorization:"Bearer "+tok}});}}
       else r=await fetch(url.split("#")[0],{mode:"cors"});
       if(!r.ok)throw 0;blob=await r.blob();}catch(e){throw new Error("abrir");}}
   let bmp;try{bmp=await createImageBitmap(blob);}catch(e){throw new Error("abrir");}
@@ -4261,7 +4445,7 @@ function renderCheck(){const p=problems();$("check").innerHTML=p.length?p.map(([
 $("check").onclick=e=>{const b=e.target.closest("[data-go]");if(b){selectTab(b.dataset.go);$("t-"+b.dataset.go).focus();}};
 async function save(){if(busy)return;busy=true;$("save").disabled=true;$("st").className="st";$("st").innerHTML='<span class="spin" aria-hidden="true"></span> Guardando…';
   try{await writeAll();setDirty(false);$("st").className="st ok";$("st").textContent=pubId?"Guardado. Tu página se actualiza en unos minutos.":"Guardado";return true;}
-  catch(e){dirty=true;$("st").className="st dirty";$("st").textContent=/demasiad|No encontré|No pude confirmar/.test(e.message||"")?e.message:"No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
+  catch(e){dirty=true;$("st").className="st dirty";$("st").textContent=/demasiad|No encontré|No pude confirmar|sesión de Google/.test(e.message||"")?e.message:"No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
   finally{busy=false;$("save").disabled=PRUEBA.bloqueado;}}
 $("save").onclick=save;
 function storeUrl(){const u=new URL("../tienda/",location.href);u.searchParams.set("s",pubId);u.searchParams.set("p","0");u.searchParams.set("t","1");return u.toString();}
