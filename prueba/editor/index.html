@@ -597,7 +597,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
     </section>
 
     <section class="panel" id="p-negocio" role="tabpanel" aria-labelledby="t-negocio">
-      <h2>Mi negocio</h2><p class="muted">Lo que verán tus clientas arriba de tu página.</p>
+      <h2>Mi negocio</h2><p class="muted">Lo que verán tus clientes arriba de tu página.</p>
       <div class="advice" id="adv-negocio" role="status" hidden></div>
       <div class="stack">
         <label class="f">Nombre de tu negocio<input type="text" data-b="nombre" maxlength="60" placeholder="Ej: Dulces del Sur"></label>
@@ -616,6 +616,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
           <label class="f">Retiro<input type="text" data-b="retiro" maxlength="60" placeholder="Ej: Retiro en feria"></label>
         </div>
         <label class="f">Cambios y devoluciones <small>Si lo dejas vacío, tu página muestra un texto según la Ley del Consumidor: 10 días de retracto en compras a distancia (salvo alimentos frescos, productos hechos a pedido o de higiene abiertos) y 6 meses de garantía legal por fallas.</small><textarea data-b="devoluciones" maxlength="700" placeholder="Déjalo vacío para usar el texto según la ley, o escribe tus condiciones (sin quitar derechos de la ley)."></textarea></label>
+        <label class="f">Título de tu historia <small>Opcional. Si lo dejas vacío, tu página dice «Nuestra historia».</small><input type="text" data-b="historia_titulo" maxlength="40" placeholder="Ej: Sobre mí, Sobre nosotros, Quiénes somos"></label>
         <label class="f">Sobre ti <small>Opcional, 2 o 3 frases.</small><textarea data-b="historia" maxlength="400" placeholder="Ej: Cocino con recetas de mi familia."></textarea></label>
         <div class="f"><span>Tu foto o la de tu puesto <small>Opcional. Sale junto a «Sobre ti». Sube solo fotos tuyas o de personas que te dieron permiso.</small></span>
           <div class="fotorow" data-bizfoto="retrato"></div><p class="small muted" data-bst="retrato" role="status" style="margin:0"></p></div>
@@ -679,7 +680,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
         <div class="advice" id="adv-publicar" style="margin:0" hidden></div>
         <div class="res" id="res" hidden>
           <h2>¡Tu página está lista!</h2>
-          <p style="margin:6px 0 0">Este es tu link. Compártelo con tus clientas.</p>
+          <p style="margin:6px 0 0">Este es tu link. Compártelo con tus clientes.</p>
           <div class="lnk" id="link"></div>
           <div class="row">
             <a class="btn acc" id="open" href="#" target="_blank" rel="noopener">Abrir mi página</a>
@@ -3316,7 +3317,7 @@ var qrcode = function() {
       estadoSync("", '<span class="spin" aria-hidden="true"></span> Guardando…', true);
       api.guardar().then(function (ok) {
         if (!ok) return estadoSync("err", "No se pudo guardar. Revisa tu internet; lo intentamos de nuevo al próximo cambio.");
-        if (api.publicada()) estadoSync("ok", "Listo. Tus clientas lo verán en tu página en unos minutos.");
+        if (api.publicada()) estadoSync("ok", "Listo. Tus clientes lo verán en tu página en unos minutos.");
         else estadoSync("", 'Guardado. Tu página aún no está publicada. <button type="button" class="d-go" data-go="publicar">Publicarla</button>', true);
         api.refrescar();
       });
@@ -3354,7 +3355,7 @@ var qrcode = function() {
       '<p class="d-sync" id="dSyncV" role="status" aria-live="polite"></p><div id="dPendW"></div>' +
       '<div class="d-bloque"><h4 class="d-h4">Lo más pedido</h4><ol class="d-top" id="dTop"></ol></div>' +
       '<details class="d-hist" id="dHist"><summary>Ver todos los pedidos</summary><ul id="dHistL"></ul></details>' +
-      '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientas no las ven.</p></section>' +
+      '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientes no las ven.</p></section>' +
       '</div>' + dialogo();
     eventos();
   }
@@ -3523,12 +3524,12 @@ var qrcode = function() {
 </script>
 <script>/* panel/recomendador.js */
 /* =====================================================================
-   panel/recomendador.js — «¿Cómo verán tu tienda tus clientas?»
+   panel/recomendador.js — «¿Cómo verán tu tienda tus clientes?»
    ---------------------------------------------------------------------
    Muestra los 4 estilos (comun/plantillas.js) con una mini tienda hecha
    con los productos y colores reales de la emprendedora, marca el
    recomendado según lo que vende y guarda la elección:
-   - en la planilla (fila "plantilla"): es lo que ven las clientas
+   - en la planilla (fila "plantilla"): es lo que ven los clientes
    - en este teléfono (Almacen, hv:plantilla:<idPlanilla>): copia local
    El editor le pasa sus funciones con HVRecomendador.iniciar(api):
      api.datos(), api.marcar(), api.idPlanilla(), api.rubro(),
@@ -3579,7 +3580,7 @@ var qrcode = function() {
     var L = PL().lista, rec = PL().recomendar(infoNegocio()), sel = actual(), url = api.urlTienda();
     var lite = document.documentElement.classList.contains("lite");
     raiz.innerHTML =
-      '<h3 id="plT">¿Cómo verán tu tienda tus clientas?</h3>' +
+      '<h3 id="plT">¿Cómo verán tu tienda tus clientes?</h3>' +
       '<p class="muted small" style="margin:0">Cuatro estilos. Te marcamos el que mejor va con lo que vendes. Toca «Usar este» y después «Guardar».</p>' +
       '<p class="pl-porque"><b>Recomendado: ' + esc(L[rec.id].nombre) + '.</b> ' + esc(rec.porque) + '</p>' +
       '<div class="pl-grid" role="radiogroup" aria-labelledby="plT">' +
@@ -3675,6 +3676,7 @@ const $=id=>document.getElementById(id);
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const API={drive:"https://www.googleapis.com/drive/v3",sheets:"https://sheets.googleapis.com/v4/spreadsheets"};
 const KEYS=["nombre","rubro","titulo","descripcion","lugar","hoy","envio","retiro","whatsapp","numero_visible","tema","historia","logo","retrato","devoluciones","portada","plantilla","estado"];
+const OKEYS=["historia_titulo"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
 const EKEYS=["fondo","tarjetas","texto","destacado","acento","fuente","fuente_texto"];
 const COLS=[["fondo","Fondo de la página","paper"],["tarjetas","Fondo de las tarjetas","sheet"],["texto","Letras y botones","ink"],["destacado","Precios y detalles","accent"],["acento","Categorías e íconos","sea"]];
 const PCOLS=["rojo","coral","amarillo","verde","salvia","azul","azul oscuro","rosa"];
@@ -3834,7 +3836,7 @@ async function readAll(){
   tex.forEach(j=>{XT.cab[j]=celdaX(t[0]&&t[0][j],tf[0]&&tf[0][j]);});
   t.slice(1).forEach((r,i)=>{const rf=tf[i+1]||[];let k=String(r[0]??"").trim().toLowerCase();const v=r[1]==null?"":String(r[1]);
     const x={};tex.forEach(j=>{const c=celdaX(r[j],rf[j]);if(!vacio(c))x[j]=c;});
-    if(KEYS.includes(k))S.biz[k]=v;else if(EKEYS.includes(k)&&v)S.est[k]=v;
+    if(KEYS.includes(k)||OKEYS.includes(k))S.biz[k]=v;else if(EKEYS.includes(k)&&v)S.est[k]=v;
     else if(!vacio(r[0])||!vacio(r[1])||Object.keys(x).length){XT.filas.push({a:celdaX(r[0],rf[0]),b:celdaX(r[1],rf[1]),x});return;}
     if(Object.keys(x).length)(XT.porClave=XT.porClave||{})[k]=x;});}
 function filasProductos(){
@@ -3845,7 +3847,7 @@ function filasProductos(){
 function filasTienda(){
   const pc=XT.porClave||{},con=(k,v)=>{const r=[k,v];Object.entries(pc[k]||{}).forEach(([j,c])=>{r[+j]=c;});return r;};
   const cab=["campo","valor"];Object.entries(XT.cab).forEach(([j,v])=>{cab[+j]=v;});
-  return [cab,...KEYS.map(k=>con(k,S.biz[k]??"")),...EKEYS.filter(k=>S.est[k]).map(k=>con(k,S.est[k])),
+  return [cab,...KEYS.map(k=>con(k,S.biz[k]??"")),...OKEYS.filter(k=>String(S.biz[k]??"").trim()).map(k=>con(k,S.biz[k])),...EKEYS.filter(k=>S.est[k]).map(k=>con(k,S.est[k])),
     ...XT.filas.map(f=>{const r=[f.a,f.b];Object.entries(f.x).forEach(([j,c])=>{r[+j]=c;});return r;})];}
 /* columnas A:H y Tienda A:B son del editor: siempre texto. Lo demás conserva número, sí/no o fórmula. */
 function celda(v,texto){if(vacio(v)&&v!==0)return{};
@@ -4288,7 +4290,7 @@ const HELP={
  negocio:{t:"Mi negocio",s:["Escribe el nombre de tu negocio.","Pon tu número de WhatsApp: ahí te llegan los pedidos.","Escribe dónde te encuentran y, cada día, dónde estás hoy.","Toca «Guardar» abajo a la derecha."],
    q:[["¿Mi número se ve?","Tú eliges: completo, tapado o que no se vea. El botón de WhatsApp funciona igual."],["¿Qué pongo en «Dónde estás hoy»?","Por ejemplo «Feria Angelmó, hasta las 18:00». Si hoy no vendes, déjalo vacío."]]},
  panel:{t:"Hoy: tu panel",s:["Arriba, toca dónde estás: en el muelle o feria, desde casa, o cerrado. Tu página lo muestra sola.","Si estás en la feria, escribe el lugar exacto.","En «Productos», toca el interruptor cuando algo se te acabe.","Cuando te llegue un pedido por WhatsApp, copia el mensaje y toca «Llegó un pedido por WhatsApp».","Cuando te paguen, toca «Venta concretada»."],
-   q:[["¿Tengo que tocar Guardar?","No. En esta pestaña se guarda solo. Tus clientas lo ven en tu página en unos minutos."],["¿Quién ve mis ventas?","Nadie más. Se guardan solo en este teléfono. Tus clientas no las ven."],["¿Por qué tengo que pegar el mensaje?","Porque así se cuentan los pedidos que de verdad te llegaron. Cada pedido de tu página trae un código (por ejemplo #K7Q2), así no se cuenta dos veces."],["Me equivoqué con un pedido","Abre «Ver todos los pedidos» y toca «borrar» en ese pedido."],["¿Puedo cambiar cómo se ve el panel?","Sí: arriba a la derecha elige Claro, Oscuro o Vidrio."]]},
+   q:[["¿Tengo que tocar Guardar?","No. En esta pestaña se guarda solo. Tus clientes lo ven en tu página en unos minutos."],["¿Quién ve mis ventas?","Nadie más. Se guardan solo en este teléfono. Tus clientes no las ven."],["¿Por qué tengo que pegar el mensaje?","Porque así se cuentan los pedidos que de verdad te llegaron. Cada pedido de tu página trae un código (por ejemplo #K7Q2), así no se cuenta dos veces."],["Me equivoqué con un pedido","Abre «Ver todos los pedidos» y toca «borrar» en ese pedido."],["¿Puedo cambiar cómo se ve el panel?","Sí: arriba a la derecha elige Claro, Oscuro o Vidrio."]]},
  productos:{t:"Productos",s:["Toca «+ Agregar producto».","Escribe el nombre y el precio (solo números, sin puntos ni $).","Si se te acaba, apaga «Disponible». Cuando vuelva, lo enciendes.","Toca «Guardar»."],
    q:[["¿Cómo pongo una foto?","Abre «Más datos» y toca «Subir foto» para elegirla desde tu galería. Si no tienes, la página pone un dibujo de color."],["¿Cómo le quito el fondo a una foto?","Después de subirla, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta cómo quedó, toca «Volver a la foto original»."],["¿Cómo saco una buena foto?","Cerca de una ventana, de día y sin flash. El producto solo, entero, con una pared lisa atrás."],["¿Cómo muestro mi producto desde varios lados?","Abre «Más datos» y busca «Vistas del producto». Sube de 2 a 12 fotos girando el producto un poco entre una y otra, o toca «Sacar vistas de un video»: grabas el producto girando, eliges los cuadros que salieron bien y solo esas fotos se suben. El video no se sube."],["¿Cómo ordeno los productos?","Usa la flecha ↑ para subir un producto. El primero de la lista sale primero."],["Borré un producto sin querer","Si todavía no tocaste «Guardar», recarga la página y vuelve a entrar: se recupera lo último guardado."]]},
  estilo:{t:"Colores y letras",s:["Toca un estilo para partir.","Si quieres, cambia cada color tocando el cuadrito.","Elige la letra de los títulos y del texto.","Mira «Así se ve». Si aparece el aviso rojo, cambia el color hasta que desaparezca.","Toca «Guardar»."],
