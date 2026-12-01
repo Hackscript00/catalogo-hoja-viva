@@ -129,6 +129,59 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 .th .sw{display:flex;gap:4px}.th .sw span{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
 .crow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:600}
 .crow input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:3px;cursor:pointer}
+
+/* letras y rueda de colores */
+.fsel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.csw{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px 4px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--sheet);color:inherit;cursor:pointer;font-weight:600}
+.csw i{width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.csw code{font:600 14px/1 ui-monospace,Menlo,monospace}
+dialog.dlg{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
+.dlg .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 8px}
+.dlg .dh h3{margin:0;font-size:20px}
+.dlg .ico{min-width:44px;min-height:44px;border:0;border-radius:999px;background:var(--wash);color:inherit;font-size:18px;cursor:pointer}
+.dlg .db{padding:0 18px 18px;display:grid;gap:14px;overflow:auto}
+.rw{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto;touch-action:none}
+.rw canvas{width:100%;height:100%;border-radius:50%;display:block;cursor:crosshair}
+.rk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+.rsl{display:grid;gap:4px;font-weight:600;font-size:14px}
+.rsl input[type=range]{width:100%;height:32px;accent-color:var(--ink)}
+.rsw{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.rsw button{aspect-ratio:1;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);cursor:pointer;min-height:30px}
+.rrow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end}
+.rprev{display:flex;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);height:48px}
+.rprev i{width:44px}
+.rrow input{min-height:48px;font:600 17px ui-monospace,Menlo,monospace;text-transform:uppercase}
+.dacc{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.gal-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.gal-tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.gal-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal button{display:grid;gap:4px;align-content:center;min-height:86px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
+.gal button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.gal b{font-size:24px;line-height:1.05;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gal.x b{font-size:16px;white-space:normal}
+.gal small{font:600 12px/1.2 system-ui,sans-serif;color:var(--soft)}
+/* asistente */
+.chat-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);cursor:pointer}
+body.sin-barra .chat-fab{bottom:calc(20px + env(safe-area-inset-bottom))}
+.chat{width:min(460px,calc(100vw - 16px));height:min(640px,calc(100dvh - 16px));flex-direction:column}
+.chat[open]{display:flex}
+.chat .db{flex:1;padding:6px 14px 10px;gap:10px;align-content:start}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;line-height:1.4;font-size:16px;white-space:pre-line}
+.msg.bot{background:var(--wash);border-bottom-left-radius:6px;justify-self:start}
+.msg.yo{background:var(--ink);color:var(--paper);border-bottom-right-radius:6px;justify-self:end}
+.msg .acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .acc button,.msg .acc a{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.chips2{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.chips2 button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chat form.cf{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chat form.cf input{flex:1;min-height:48px;border-radius:999px;border:1.5px solid var(--line);padding:0 16px;font-size:16px;background:var(--paper);color:var(--ink)}
+.chat form.cf button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer}
+.escribiendo{display:inline-flex;gap:4px}.escribiendo i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:pun 1s infinite}.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes pun{50%{opacity:.25;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.escribiendo i{animation:none}}
 .prev{border-radius:18px;padding:18px;border:1px solid var(--line)}
 .prev .pt{font-size:28px;line-height:1.1}.prev p{margin:8px 0 12px}
 .prev .pc{border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -601,6 +654,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
       <button type="button" data-ir="ajustes">Ajustes y cuenta</button>
       <hr>
       <button type="button" id="mAyuda">Ayuda</button>
+      <button type="button" id="mAsis">Asistente (chat)</button>
       <a id="mCatalogo" target="_blank" rel="noopener">Ver mi catálogo ↗<span class="sr"> (se abre en otra pestaña)</span></a>
       <small id="mCatNota">Aparece cuando publiques tu página.</small>
     </nav>
@@ -683,8 +737,9 @@ html.lite .pl-vitrina25d .m-hint{display:none}
         </div>
         <div class="card stack">
           <h3>Letras</h3>
-          <label class="f">Letra de los títulos<select id="ft"></select></label>
-          <label class="f">Letra del texto<select id="fx"></select></label>
+          <p class="muted small" style="margin:0">Hay 62 letras para títulos y 27 para el texto. Toca «Ver todas» para verlas dibujadas.</p>
+          <div class="fsel"><label class="f">Letra de los títulos<select id="ft"></select></label><button class="btn sec sm" type="button" data-galeria="t">Ver todas</button></div>
+          <div class="fsel"><label class="f">Letra del texto<select id="fx"></select></label><button class="btn sec sm" type="button" data-galeria="x">Ver todas</button></div>
         </div>
         <div>
           <h3 style="margin-bottom:8px">Así se ve</h3>
@@ -751,6 +806,42 @@ html.lite .pl-vitrina25d .m-hint{display:none}
     </section>
   </div>
 </main>
+
+
+<!-- ===== RUEDA DE COLORES ===== -->
+<dialog class="dlg" id="rueda" aria-labelledby="rT">
+  <div class="dh"><h3 id="rT">Elige un color</h3><button class="ico" type="button" id="rCerrar" aria-label="Cerrar sin cambiar">✕</button></div>
+  <div class="db">
+    <p class="muted small" id="rSub" style="margin:0"></p>
+    <div class="rw" id="rW"><canvas id="rC" width="520" height="520" role="img" aria-label="Rueda de colores: toca o arrastra para elegir el color"></canvas><span class="rk" id="rK" aria-hidden="true"></span></div>
+    <label class="rsl">Tono<input type="range" id="rH" min="0" max="359" step="1"></label>
+    <label class="rsl">Intensidad<input type="range" id="rS" min="0" max="100" step="1"></label>
+    <label class="rsl">Luz<input type="range" id="rV" min="0" max="100" step="1"></label>
+    <div class="rsw" id="rSw" role="group" aria-label="Colores sugeridos"></div>
+    <div class="rrow"><span class="rprev" title="Antes y ahora"><i id="rAntes"></i><i id="rAhora"></i></span><label class="f" style="margin:0">Código del color<input id="rHex" maxlength="7" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="rErr"></label></div>
+    <p class="err" id="rErr" role="alert" hidden>Escribe un código como #1F6B5C.</p>
+    <p class="err cwarn" id="rWarn" role="status" hidden>Con este color las letras casi no se leen. Prueba uno más claro o más oscuro.</p>
+    <div class="dacc"><button class="btn sec" type="button" id="rNo">Cancelar</button><button class="btn" type="button" id="rOk">Usar este color</button></div>
+  </div>
+</dialog>
+
+<!-- ===== GALERÍA DE LETRAS ===== -->
+<dialog class="dlg" id="galeria" aria-labelledby="gT">
+  <div class="dh"><h3 id="gT">Letras</h3><button class="ico" type="button" id="gCerrar" aria-label="Cerrar">✕</button></div>
+  <div class="db">
+    <div class="gal-tabs" id="gTabs" role="group" aria-label="Estilo de letra"></div>
+    <div class="gal" id="gLista"></div>
+  </div>
+</dialog>
+
+<!-- ===== ASISTENTE ===== -->
+<button class="chat-fab" id="chatBtn" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Asistente</button>
+<dialog class="dlg chat" id="chat" aria-labelledby="cT">
+  <div class="dh"><div><h3 id="cT">Asistente</h3><p class="muted small" style="margin:0">Respuestas automáticas de la página. No es una persona.</p></div><button class="ico" type="button" id="cCerrar" aria-label="Cerrar asistente">✕</button></div>
+  <div class="db" id="cLog" role="log" aria-live="polite" aria-label="Conversación"></div>
+  <div class="chips2" id="cChips" role="group" aria-label="Preguntas frecuentes"></div>
+  <form class="cf" id="cForm"><label class="sr" for="cIn">Escribe tu pregunta</label><input id="cIn" autocomplete="off" maxlength="200" placeholder="Escribe tu pregunta…"><button type="submit" aria-label="Enviar">➤</button></form>
+</dialog>
 
 <div class="bar" id="bar" hidden><div class="wrap">
   <span class="st" id="st" role="status" aria-live="polite">Todo guardado</span>
@@ -3804,8 +3895,10 @@ const TEMAS={
  lavanda:{"n": "Lavanda", "paper": "#F4F1FA", "ink": "#2E2547", "soft": "#655E79", "sea": "#6447A8", "accent": "#F2C14E", "line": "#D8D4E1", "dot": "#C4C0CF", "art": "#FAF8FC", "wash": "#F2F2F4", "onink": "#C8C4D3", "font": "Josefin Sans", "dw": 700, "fx": "Nunito", "sheet": "#FFFFFF"},
  telar:{"n": "Telar", "paper": "#FFF6E8", "ink": "#2B1D3A", "soft": "#665A6B", "sea": "#C13A4D", "accent": "#EDAE49", "line": "#E1D8D0", "dot": "#CCC2BE", "art": "#FFFAF4", "wash": "#F2F1F3", "onink": "#D0C6C2", "font": "Bricolage Grotesque", "dw": 700, "fx": "Instrument Sans", "sheet": "#FFFFFF", "td": 1},
  sazon:{"n": "Sazón", "paper": "#FFF5EC", "ink": "#3A1408", "soft": "#715348", "sea": "#B53A0A", "accent": "#FFC93C", "line": "#E3D6CC", "dot": "#D0BFB5", "art": "#FFFAF6", "wash": "#F3F1F0", "onink": "#D4C4BA", "font": "Poppins", "dw": 700, "fx": "Poppins", "sheet": "#FFFFFF", "td": 1}};
-const FUENTES_T={"Young Serif":400,"DM Serif Display":400,"Fraunces":600,"Playfair Display":600,"Abril Fatface":400,"Merriweather":700,"Lora":600,"Bricolage Grotesque":700,"Space Grotesk":700,"Montserrat":700,"Poppins":700,"Josefin Sans":700,"Comfortaa":700,"Nunito":800,"Pacifico":400,"Caveat":700};
-const FUENTES_X={"Instrument Sans":[400,500,600,700],"Nunito":[400,600,700],"Open Sans":[400,600,700],"Poppins":[400,600,700],"Montserrat":[400,600,700],"Quicksand":[400,600,700],"Lora":[400,600,700],"Merriweather":[400,700]};
+const FUENTES_T={"Playfair Display":600,"DM Serif Display":400,"Fraunces":600,"Young Serif":400,"Cormorant Garamond":600,"Libre Baskerville":700,"Bodoni Moda":600,"Cinzel":600,"Marcellus":400,"Prata":400,"Italiana":400,"Yeseva One":400,"Abril Fatface":400,"Lora":600,"Merriweather":700,"Montserrat":700,"Poppins":700,"Bricolage Grotesque":700,"Space Grotesk":700,"Josefin Sans":700,"Raleway":700,"Outfit":700,"Sora":700,"Syne":700,"Unbounded":700,"League Spartan":700,"Oswald":600,"Bebas Neue":400,"Anton":400,"Archivo Black":400,"Comfortaa":700,"Nunito":800,"Fredoka":600,"Baloo 2":700,"Lilita One":400,"Chewy":400,"Titan One":400,"Righteous":400,"Bungee":400,"Luckiest Guy":400,"Shrikhand":400,"Pacifico":400,"Caveat":700,"Dancing Script":700,"Great Vibes":400,"Lobster":400,"Satisfy":400,"Kaushan Script":400,"Sacramento":400,"Yellowtail":400,"Courgette":400,"Amatic SC":700,"Permanent Marker":400,"Patrick Hand":400,"Indie Flower":400,"Shadows Into Light":400,"Alfa Slab One":400,"Zilla Slab":700,"Arvo":700,"Bevan":400,"Ultra":400,"Rye":400};
+const GRUPOS_T={"Elegantes":["Playfair Display","DM Serif Display","Fraunces","Young Serif","Cormorant Garamond","Libre Baskerville","Bodoni Moda","Cinzel","Marcellus","Prata","Italiana","Yeseva One","Abril Fatface","Lora","Merriweather"],"Modernas":["Montserrat","Poppins","Bricolage Grotesque","Space Grotesk","Josefin Sans","Raleway","Outfit","Sora","Syne","Unbounded","League Spartan","Oswald","Bebas Neue","Anton","Archivo Black"],"Divertidas":["Comfortaa","Nunito","Fredoka","Baloo 2","Lilita One","Chewy","Titan One","Righteous","Bungee","Luckiest Guy","Shrikhand"],"Escritas a mano":["Pacifico","Caveat","Dancing Script","Great Vibes","Lobster","Satisfy","Kaushan Script","Sacramento","Yellowtail","Courgette","Amatic SC","Permanent Marker","Patrick Hand","Indie Flower","Shadows Into Light"],"Retro":["Alfa Slab One","Zilla Slab","Arvo","Bevan","Ultra","Rye"]};
+const FUENTES_X={"Instrument Sans":[400,500,600,700],"Atkinson Hyperlegible":[400,700],"Inter":[400,600,700],"Open Sans":[400,600,700],"Lato":[400,700],"Roboto":[400,500,700],"Source Sans 3":[400,600,700],"Lexend":[400,600,700],"Poppins":[400,600,700],"Montserrat":[400,600,700],"DM Sans":[400,500,700],"Work Sans":[400,600,700],"Manrope":[400,600,700],"Figtree":[400,600,700],"Raleway":[400,600,700],"Karla":[400,600,700],"Libre Franklin":[400,600,700],"Nunito":[400,600,700],"Quicksand":[400,600,700],"Mulish":[400,600,700],"Rubik":[400,500,700],"Comfortaa":[400,600,700],"Josefin Sans":[400,600,700],"Lora":[400,600,700],"Merriweather":[400,700],"PT Serif":[400,700],"Crimson Text":[400,600,700]};
+const GRUPOS_X={"Fáciles de leer":["Instrument Sans","Atkinson Hyperlegible","Inter","Open Sans","Lato","Roboto","Source Sans 3","Lexend"],"Modernas":["Poppins","Montserrat","DM Sans","Work Sans","Manrope","Figtree","Raleway","Karla","Libre Franklin"],"Redondeadas":["Nunito","Quicksand","Mulish","Rubik","Comfortaa","Josefin Sans"],"Clásicas":["Lora","Merriweather","PT Serif","Crimson Text"]};
 const $=id=>document.getElementById(id);
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const API={drive:"https://www.googleapis.com/drive/v3",sheets:"https://sheets.googleapis.com/v4/spreadsheets"};
@@ -4111,6 +4204,7 @@ MBTN.onclick=()=>MLISTA.hidden?menuAbrir():menuCerrar(true);
 MLISTA.onclick=e=>{const b=e.target.closest("button,a");if(!b)return;
   if(b.dataset.ir){menuCerrar(false);selectTab(b.dataset.ir);($("t-"+b.dataset.ir)||$("ajT")).focus();return;}
   if(b.id==="mAyuda"){menuCerrar(true);openHelp();return;}
+  if(b.id==="mAsis"){menuCerrar(false);asisAbrir();return;}
   if(b.id==="mCatalogo"){if(!b.getAttribute("href")){e.preventDefault();return;}menuCerrar(true);}};
 document.addEventListener("pointerdown",e=>{if(!MLISTA.hidden&&!e.target.closest("#menuLista,#menuBtn"))menuCerrar(false);});
 /* ---------- ajustes y cuenta ---------- */
@@ -4386,10 +4480,10 @@ const fontsLoaded=new Set(["Young Serif","Instrument Sans"]);
 function loadFont(f,w){if(fontsLoaded.has(f))return;fontsLoaded.add(f);const l=document.createElement("link");l.rel="stylesheet";l.href=`https://fonts.googleapis.com/css2?family=${f.replace(/ /g,"+")}${w?":wght@"+[].concat(w).join(";"):""}&display=swap`;document.head.appendChild(l);}
 function renderEstilo(){document.querySelectorAll("input[name=portada]").forEach(r=>r.checked=r.value===portSel());
   $("themes").innerHTML=Object.entries(TEMAS).map(([k,t])=>`<button type="button" class="th" data-t="${k}" aria-pressed="${k===(S.biz.tema||"marino")}"><span class="sw" aria-hidden="true"><span style="background:${t.paper}"></span><span style="background:${t.ink}"></span><span style="background:${t.accent}"></span><span style="background:${t.sea}"></span></span><b>${t.n}</b></button>`).join("");
-  $("cols").innerHTML=COLS.map(([k,l])=>`<label class="crow">${l}<input type="color" data-c="${k}" value="${val(k)}"></label>`).join("");
+  $("cols").innerHTML=COLS.map(([k,l])=>`<div class="crow"><span>${l}</span><button type="button" class="csw" data-rueda="${k}" aria-label="${l}: ${val(k)}. Toca para cambiarlo"><i style="background:${val(k)}"></i><code>${val(k)}</code></button></div>`).join("");
   const ft=S.est.fuente||themeVals().font,fx=S.est.fuente_texto||themeVals().fx;
-  $("ft").innerHTML=Object.keys(FUENTES_T).map(f=>`<option ${f===ft?"selected":""}>${f}</option>`).join("");
-  $("fx").innerHTML=Object.keys(FUENTES_X).map(f=>`<option ${f===fx?"selected":""}>${f}</option>`).join("");
+  const ops=(G,sel)=>Object.entries(G).map(([g,l])=>`<optgroup label="${g}">${l.map(f=>`<option ${f===sel?"selected":""}>${f}</option>`).join("")}</optgroup>`).join("");
+  $("ft").innerHTML=ops(GRUPOS_T,ft);$("fx").innerHTML=ops(GRUPOS_X,fx);
   renderRecos();preview();}
 function lum(h){h=h.replace("#","");const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
 const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
@@ -4400,10 +4494,65 @@ function preview(){const ft=S.est.fuente||themeVals().font,fx=S.est.fuente_texto
   $("pvC").style.background=val("tarjetas");$("pvC").style.color=val("texto");$("pvPr").style.background=val("destacado");$("pvPr").style.color="#13161A";
   $("cwarn").hidden=cr(val("texto"),val("fondo"))>=4.5&&cr(val("texto"),val("tarjetas"))>=4.5;}
 $("themes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;S.biz.tema=b.dataset.t;["fondo","tarjetas","texto","destacado","acento","fuente"].forEach(k=>delete S.est[k]);renderEstilo();setDirty(true);$("themes").querySelector(`[data-t="${b.dataset.t}"]`).focus();};
-$("cols").oninput=e=>{const k=e.target.dataset.c;if(!k)return;S.est[k]=e.target.value.toUpperCase();preview();setDirty(true);};
+$("cols").onclick=e=>{const b=e.target.closest("[data-rueda]");if(b)ruedaAbrir(b.dataset.rueda,b);};
 document.querySelectorAll("input[name=portada]").forEach(r=>r.addEventListener("change",()=>{S.biz.portada=r.value;setDirty(true);}));
 $("ft").onchange=e=>{S.est.fuente=e.target.value;preview();setDirty(true);};
 $("fx").onchange=e=>{S.est.fuente_texto=e.target.value;preview();setDirty(true);};
+
+/* ---------- rueda de colores: cualquier color, con tono, intensidad y luz ---------- */
+const RD={k:null,antes:"",h:0,s:0,v:1,arr:false};
+const SUGERIDOS=["#13161A","#FFFFFF","#F6F1EA","#FFF1F2","#EEF1EA","#F4F1FA","#1F3A2E","#17363D","#2E2547","#B0124F","#C0492F","#E06A4E","#F2A516","#E8B35C","#28756E","#5B7DB1","#6447A8","#8E5226"];
+function hexHsv(x){x=x.replace("#","");const r=parseInt(x.substr(0,2),16)/255,g=parseInt(x.substr(2,2),16)/255,b=parseInt(x.substr(4,2),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+  let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}return{h,s:mx?d/mx:0,v:mx};}
+function hsvHex(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1));};return"#"+[5,3,1].map(n=>Math.round(f(n)*255).toString(16).padStart(2,"0")).join("").toUpperCase();}
+function ruedaPintar(){const c=$("rC"),x=c.getContext("2d"),W=c.width,R=W/2,img=x.createImageData(W,W),d=img.data;
+  for(let yy=0;yy<W;yy++)for(let xx=0;xx<W;xx++){const dx=xx-R,dy=yy-R,r=Math.sqrt(dx*dx+dy*dy)/R,i=(yy*W+xx)*4;if(r>1){d[i+3]=0;continue;}
+    let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;const hx=hsvHex(h,r,RD.v);d[i]=parseInt(hx.substr(1,2),16);d[i+1]=parseInt(hx.substr(3,2),16);d[i+2]=parseInt(hx.substr(5,2),16);d[i+3]=r>.985?Math.round((1-r)/.015*255):255;}
+  x.putImageData(img,0,0);}
+function ruedaMarca(){const a=RD.h*Math.PI/180,k=$("rK");k.style.left=(50+Math.cos(a)*RD.s*50)+"%";k.style.top=(50+Math.sin(a)*RD.s*50)+"%";}
+function ruedaAplicar(desde){const hx=hsvHex(RD.h,RD.s,RD.v);S.est[RD.k]=hx;preview();
+  $("rAhora").style.background=hx;$("rK").style.background=hx;if(desde!=="hex"){$("rHex").value=hx;$("rErr").hidden=true;}
+  if(desde!=="h")$("rH").value=Math.round(RD.h);if(desde!=="s")$("rS").value=Math.round(RD.s*100);if(desde!=="v")$("rV").value=Math.round(RD.v*100);
+  ruedaMarca();const fondo=RD.k==="texto"?val("fondo"):val("texto");$("rWarn").hidden=!["fondo","tarjetas","texto"].includes(RD.k)||cr(hx,fondo)>=4.5;}
+function ruedaPonerHex(hx){const o=hexHsv(hx);RD.h=o.h;RD.s=o.s;const cambiaLuz=Math.abs(o.v-RD.v)>.001;RD.v=o.v;if(cambiaLuz)ruedaPintar();}
+let ruedaBoton=null;
+function ruedaAbrir(k,btn){ruedaBoton=btn||null;RD.k=k;RD.antes=val(k);RD.tenia=Object.prototype.hasOwnProperty.call(S.est,k);RD.valorEst=S.est[k];const l=(COLS.find(c=>c[0]===k)||[,""])[1];$("rT").textContent=l;
+  $("rSub").textContent="Toca la rueda o mueve las barras. Lo verás al instante en «Así se ve».";
+  $("rAntes").style.background=RD.antes;$("rSw").innerHTML=SUGERIDOS.map(c=>`<button type="button" data-hx="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("");
+  RD.v=-1;ruedaPonerHex(RD.antes);ruedaAplicar();const d=$("rueda");d.showModal?d.showModal():d.setAttribute("open","");}
+function ruedaCerrar(guardar){const d=$("rueda");if(!guardar){if(RD.tenia)S.est[RD.k]=RD.valorEst;else delete S.est[RD.k];preview();}
+  else setDirty(true);d.close?d.close():d.removeAttribute("open");renderEstilo();
+  const b=document.querySelector(`[data-rueda="${RD.k}"]`);if(b)b.focus();}
+function ruedaPunto(e){const r=$("rC").getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,R=r.width/2;
+  let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;RD.h=h;RD.s=Math.min(1,Math.sqrt(dx*dx+dy*dy)/R);if(RD.v<.15){RD.v=.6;ruedaPintar();}ruedaAplicar();}
+$("rW").addEventListener("pointerdown",e=>{RD.arr=true;$("rW").setPointerCapture(e.pointerId);ruedaPunto(e);});
+$("rW").addEventListener("pointermove",e=>{if(RD.arr)ruedaPunto(e);});
+$("rW").addEventListener("pointerup",()=>RD.arr=false);$("rW").addEventListener("pointercancel",()=>RD.arr=false);
+$("rH").oninput=e=>{RD.h=+e.target.value;ruedaAplicar("h");};
+$("rS").oninput=e=>{RD.s=+e.target.value/100;ruedaAplicar("s");};
+$("rV").oninput=e=>{RD.v=+e.target.value/100;ruedaPintar();ruedaAplicar("v");};
+$("rHex").oninput=e=>{let v=e.target.value.trim();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){$("rErr").hidden=true;ruedaPonerHex(v.toUpperCase());ruedaAplicar("hex");}else $("rErr").hidden=v.length<7;};
+$("rSw").onclick=e=>{const b=e.target.closest("[data-hx]");if(!b)return;ruedaPonerHex(b.dataset.hx);ruedaAplicar();};
+$("rOk").onclick=()=>ruedaCerrar(true);$("rNo").onclick=()=>ruedaCerrar(false);$("rCerrar").onclick=()=>ruedaCerrar(false);
+$("rueda").addEventListener("cancel",e=>{e.preventDefault();ruedaCerrar(false);});
+
+/* ---------- galería de letras: cada letra dibujada con su propio estilo ---------- */
+const GAL={tipo:"t",grupo:null};
+function galCargar(lista,tipo){const txt=(tipo==="t"?(S.biz.nombre||"Tu negocio")+"Aa":"Así se lee el texto de tu página. 0123456789$")+"áéíóúñ";
+  const fams=lista.filter(f=>!fontsLoaded.has(f)&&!galCargadas.has(f+tipo));if(!fams.length)return;fams.forEach(f=>galCargadas.add(f+tipo));
+  const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+fams.map(f=>"family="+f.replace(/ /g,"+")+":wght@"+(tipo==="t"?FUENTES_T[f]:400)).join("&")+"&text="+encodeURIComponent(txt)+"&display=swap";document.head.appendChild(l);}
+const galCargadas=new Set();
+function galPintar(){const G=GAL.tipo==="t"?GRUPOS_T:GRUPOS_X,sel=GAL.tipo==="t"?(S.est.fuente||themeVals().font):(S.est.fuente_texto||themeVals().fx);
+  if(!G[GAL.grupo])GAL.grupo=Object.keys(G).find(g=>G[g].includes(sel))||Object.keys(G)[0];
+  $("gTabs").innerHTML=Object.keys(G).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===GAL.grupo}">${g}</button>`).join("");
+  const L=G[GAL.grupo];galCargar(L,GAL.tipo);
+  $("gLista").className="gal"+(GAL.tipo==="x"?" x":"");
+  $("gLista").innerHTML=L.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===sel}"><b style="font-family:'${f}',${GAL.tipo==="t"?"Georgia,serif":"sans-serif"};font-weight:${GAL.tipo==="t"?FUENTES_T[f]:400}">${esc(GAL.tipo==="t"?(S.biz.nombre||"Tu negocio"):"Así se lee el texto de tu página.")}</b><small>${f}${f===sel?" · en uso":""}</small></button>`).join("");}
+document.querySelectorAll("[data-galeria]").forEach(b=>b.onclick=()=>{GAL.tipo=b.dataset.galeria;GAL.grupo=null;$("gT").textContent=GAL.tipo==="t"?"Letra de los títulos":"Letra del texto";galPintar();const d=$("galeria");d.showModal?d.showModal():d.setAttribute("open","");});
+$("gTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;GAL.grupo=b.dataset.g;galPintar();};
+$("gLista").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;if(GAL.tipo==="t")S.est.fuente=b.dataset.f;else S.est.fuente_texto=b.dataset.f;setDirty(true);renderEstilo();
+  const d=$("galeria");d.close?d.close():d.removeAttribute("open");document.querySelector(`[data-galeria="${GAL.tipo}"]`).focus();};
+$("gCerrar").onclick=()=>{const d=$("galeria");d.close?d.close():d.removeAttribute("open");};
 $("resetCols").onclick=()=>{["fondo","tarjetas","texto","destacado","acento"].forEach(k=>delete S.est[k]);renderEstilo();setDirty(true);};
 
 /* ---------- guardar / publicar ---------- */
@@ -4468,11 +4617,11 @@ const HELP={
    q:[["No tengo Gmail","Necesitas una cuenta de Google. Créala gratis en accounts.google.com, o pídenos ayuda en el taller."],["Dice «Google no verificó esta app»","Toca «Configuración avanzada» y luego «Ir a Crea tu página». Es normal en apps nuevas y gratuitas."],["No pasa nada al tocar el botón","Revisa que tengas internet. Si usas el navegador dentro de otra app (Instagram, Facebook), ábrelo en Chrome."]]},
  negocio:{t:"Mi negocio",s:["Escribe el nombre de tu negocio.","Pon tu número de WhatsApp: ahí te llegan los pedidos.","Escribe dónde te encuentran y, cada día, dónde estás hoy.","Toca «Guardar» abajo a la derecha."],
    q:[["¿Mi número se ve?","Tú eliges: completo, tapado o que no se vea. El botón de WhatsApp funciona igual."],["¿Qué pongo en «Dónde estás hoy»?","Por ejemplo «Feria Angelmó, hasta las 18:00». Si hoy no vendes, déjalo vacío."]]},
- panel:{t:"Hoy: tu panel",s:["Arriba, toca dónde estás: en el muelle o feria, desde casa, o cerrado. Tu página lo muestra sola.","Si estás en la feria, escribe el lugar exacto.","En «Productos», toca el interruptor cuando algo se te acabe.","Cuando te llegue un pedido por WhatsApp, copia el mensaje y toca «Llegó un pedido por WhatsApp».","Cuando te paguen, toca «Venta concretada»."],
+ panel:{t:"Inicio: tu panel",s:["Usa los accesos rápidos de arriba para ir a cualquier parte.","Toca dónde estás: en el muelle o feria, desde casa, o cerrado. Tu página lo muestra sola.","Si estás en la feria, escribe el lugar exacto.","En «Productos», toca el interruptor cuando algo se te acabe.","Cuando te llegue un pedido por WhatsApp, copia el mensaje y toca «Llegó un pedido por WhatsApp».","Cuando te paguen, toca «Venta concretada»."],
    q:[["¿Tengo que tocar Guardar?","No. En esta pestaña se guarda solo. Tus clientes lo ven en tu página en unos minutos."],["¿Quién ve mis ventas?","Nadie más. Se guardan solo en este teléfono. Tus clientes no las ven."],["¿Por qué tengo que pegar el mensaje?","Porque así se cuentan los pedidos que de verdad te llegaron. Cada pedido de tu página trae un código (por ejemplo #K7Q2), así no se cuenta dos veces."],["Me equivoqué con un pedido","Abre «Ver todos los pedidos» y toca «borrar» en ese pedido."],["¿Puedo cambiar cómo se ve el panel?","Sí: arriba a la derecha elige Claro, Oscuro o Vidrio."]]},
  productos:{t:"Productos",s:["Toca «+ Agregar producto».","Escribe el nombre y el precio (solo números, sin puntos ni $).","Si se te acaba, apaga «Disponible». Cuando vuelva, lo enciendes.","Toca «Guardar»."],
    q:[["¿Cómo pongo una foto?","Abre «Más datos» y toca «Subir foto» para elegirla desde tu galería. Si no tienes, la página pone un dibujo de color."],["¿Cómo le quito el fondo a una foto?","Después de subirla, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta cómo quedó, toca «Volver a la foto original»."],["¿Cómo saco una buena foto?","Cerca de una ventana, de día y sin flash. El producto solo, entero, con una pared lisa atrás."],["¿Cómo muestro mi producto desde varios lados?","Abre «Más datos» y busca «Vistas del producto». Sube de 2 a 12 fotos girando el producto un poco entre una y otra, o toca «Sacar vistas de un video»: grabas el producto girando, eliges los cuadros que salieron bien y solo esas fotos se suben. El video no se sube."],["¿Cómo ordeno los productos?","Usa la flecha ↑ para subir un producto. El primero de la lista sale primero."],["Borré un producto sin querer","Si todavía no tocaste «Guardar», recarga la página y vuelve a entrar: se recupera lo último guardado."]]},
- estilo:{t:"Colores y letras",s:["Toca un estilo para partir.","Si quieres, cambia cada color tocando el cuadrito.","Elige la letra de los títulos y del texto.","Mira «Así se ve». Si aparece el aviso rojo, cambia el color hasta que desaparezca.","Toca «Guardar»."],
+ estilo:{t:"Colores y letras",s:["Toca un estilo para partir.","Si quieres, cambia cada color: toca el cuadrito y elige en la rueda de colores.","Elige la letra de los títulos y del texto. Toca «Ver todas» para verlas dibujadas.","Mira «Así se ve». Si aparece el aviso rojo, cambia el color hasta que desaparezca.","Toca «Guardar»."],
    q:[["Quiero volver a como estaba","Toca «Volver a los colores del estilo»."]]},
  publicar:{t:"Publicar",s:["Revisa la lista: si falta algo, toca «Ir a arreglarlo».","Toca «Publicar mi página».","Copia tu link o compártelo por WhatsApp.","Descarga tu QR e imprímelo."],
    q:[["Cambié algo y no se ve en mi página","Toca «Guardar» y espera unos 5 minutos. Google demora un poco en actualizar."],["¿Tengo que publicar cada vez?","No. Publicas una sola vez. Después basta con «Guardar»."],["Perdí mi link","Vuelve a entrar aquí con tu Gmail y ve a «Publicar»: ahí está tu link."]]}
@@ -4488,6 +4637,73 @@ $("hBody").onclick=e=>{const b=e.target.closest("[data-h]");if(b){closeHelp();se
 document.addEventListener("keydown",e=>{if($("help").hidden)return;if(e.key==="Escape")closeHelp();
   if(e.key==="Tab"){const f=[...$("help").querySelectorAll("button,summary,a[href]")];const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+
+
+/* ---------- asistente: chat de ayuda sin servidor ----------
+   Las respuestas están escritas aquí mismo. Busca las palabras de la pregunta (sin tildes ni mayúsculas)
+   y responde con la entrada que más coincide; cada respuesta puede traer botones que llevan al lugar. */
+const ASIS=[
+ {k:["hola","buenas","buenos dias","alo","holi"],r:"¡Hola! Soy el asistente de tu página. Pregúntame lo que necesites, por ejemplo «¿cómo agrego un producto?» o «¿cómo cambio los colores?»."},
+ {k:["gracias","muchas gracias","genial","perfecto","listo","ya entendi"],r:"¡De nada! Si te pierdes de nuevo, aquí estoy."},
+ {k:["agreg","añad","anad","nuevo producto","subir producto","poner producto","sumar producto","crear producto","cargar producto","otro producto"],w:2,r:"Para agregar un producto:\n1. Ve a «Productos».\n2. Toca «+ Agregar producto».\n3. Escribe el nombre y el precio (solo números, sin puntos ni $).\n4. Toca «Guardar».",a:[["Añadir un producto ahora","nuevo"]]},
+ {k:["producto","productos","catalogo","mis productos"],r:"Tus productos están en la pestaña «Productos». Ahí puedes cambiar nombres, precios, fotos y vistas. Para borrar uno, toca la ✕ de su tarjeta.",a:[["Ir a Productos","ir:productos"]]},
+ {k:["foto","imagen","galeria","camara"],r:"Para poner una foto: en el producto abre «Más datos» y toca «Subir foto». Puedes elegirla de tu galería o sacarla en el momento.\nConsejo: de día, cerca de una ventana, sin flash y con una pared lisa atrás.",a:[["Ir a Productos","ir:productos"]]},
+ {k:["quitar fondo","quitar el fondo","sacar fondo","recortar","fondo blanco","fondo de la foto"],w:3,r:"Después de subir la foto, toca «Quitar el fondo». La primera vez demora un poco. Si no te gusta, toca «Volver a la foto original».",a:[["Ir a Productos","ir:productos"]]},
+ {k:["vista","vistas","girar","gira","giro","gire","giren","girando","360","angulo","lados","rotar","video"],w:2,r:"Con las vistas tu cliente puede girar el producto con el dedo:\n• En el producto abre «Más datos» → «Vistas del producto».\n• Sube de 2 a 12 fotos girando el producto un poco entre una y otra.\n• O toca «Sacar vistas de un video»: grabas unos segundos girándolo y la página saca las fotos. El video no se sube.",a:[["Ir a Productos","ir:productos"]]},
+ {k:["precio","precios","valor","cuanto vale","cambiar precio","oferta","descuento"],r:"El precio se cambia en «Productos». Escríbelo solo con números, por ejemplo 3500. Después toca «Guardar».",a:[["Ir a Productos","ir:productos"]]},
+ {k:["agotad","disponible","se acabo","se me acabo","no tengo","stock","sin stock","no queda"],w:2,r:"Si algo se te acaba, apaga «Disponible» en ese producto: en tu página saldrá como agotado. En «Inicio» también lo puedes hacer con un toque.",a:[["Ir a Inicio","ir:panel"],["Ir a Productos","ir:productos"]]},
+ {k:["borrar producto","eliminar producto","quitar producto","sacar producto","borrar un producto","eliminar"],w:3,r:"Para borrar un producto, toca la ✕ arriba a la derecha de su tarjeta en «Productos» y después «Guardar».",a:[["Ir a Productos","ir:productos"]]},
+ {k:["color","colores","rueda","tono","pintar","cambiar el color","cambiar los colores"],w:2,r:"En «Colores y letras» toca el cuadrito de cada color y elige en la rueda de colores: puedes usar cualquier color. Si aparece un aviso rojo, las letras no se leen bien: prueba un color más claro o más oscuro.",a:[["Ir a Colores y letras","ir:estilo"]]},
+ {k:["letra","letras","fuente","tipografia","tipo de letra"],w:2,r:"En «Colores y letras» puedes elegir la letra de los títulos y la del texto. Toca «Ver todas» para verlas dibujadas, ordenadas por estilo: elegantes, modernas, divertidas, escritas a mano y retro.",a:[["Ir a Colores y letras","ir:estilo"]]},
+ {k:["diseño","diseno","estilo","plantilla","como se ve","bonita","apariencia","portada"],r:"En «Colores y letras» eliges un estilo para partir y después cambias lo que quieras: colores, letras y portada.",a:[["Ir a Colores y letras","ir:estilo"]]},
+ {k:["publicar","publico","link","enlace","qr","codigo qr","direccion de mi pagina"],w:2,r:"En «Publicar» toca «Publicar mi página». Te damos tu link y tu código QR. Solo se publica una vez: después basta con «Guardar».",a:[["Ir a Publicar","ir:publicar"]]},
+ {k:["compartir","comparto","redes","instagram","facebook","difundir","estado de whatsapp"],w:2,r:"Puedes compartir tu link por WhatsApp o en tus redes, e imprimir tu QR para tu puesto. Lo tienes en «Publicar» y en «Inicio» → «Compartir mi link».",a:[["Ir a Publicar","ir:publicar"],["Ver mi tienda","tienda"]]},
+ {k:["numero","telefono","whatsapp","celular"],r:"Tu número de WhatsApp va en «Mi negocio». Ahí te llegan los pedidos. Tú eliges si se ve completo, tapado o que no se vea.",a:[["Ir a Mi negocio","ir:negocio"]]},
+ {k:["pedido","pedidos","me pidieron","orden","comprar","compra","cliente","clientes"],r:"Tus clientes eligen productos en tu página y tocan «Enviar pedido por WhatsApp». Te llega un mensaje con los productos, el total y su nombre. Tú respondes y acuerdan el pago y la entrega.\nPara llevar la cuenta, copia ese mensaje y anótalo en «Inicio» → «Anotar un pedido».",a:[["Anotar un pedido","pedido"]]},
+ {k:["anotar","venta","ventas","vendi","concretad","registrar"],w:2,r:"En «Inicio» toca «Anotar un pedido», pega el mensaje de WhatsApp y guárdalo. Cuando te paguen, toca «Venta concretada». Así ves tus ventas de hoy, 7 días o 30 días.",a:[["Anotar un pedido","pedido"],["Ir a Inicio","ir:panel"]]},
+ {k:["ganancia","gano","margen","costo","costos","utilidad","cuanto gano"],w:3,r:"En «Inicio», en «Márgenes por producto», escribe cuánto te cuesta cada producto. Con eso calculamos tu ganancia y tu margen. Los costos se guardan solo en este teléfono: tus clientes no los ven.",a:[["Ir a Inicio","ir:panel"]]},
+ {k:["cobrar","cobro","pago","pagar","transferencia","tarjeta","dinero","plata","efectivo"],w:2,r:"La página no cobra ni recibe dinero. El pago y la entrega los conversas tú con tu cliente por WhatsApp (transferencia, efectivo, como prefieras)."},
+ {k:["gratis","cuanto cuesta la pagina","cobran","tiene costo","hay que pagar"],w:3,r:"La página es gratis. No hay planes pagados, comisiones ni cobros escondidos."},
+ {k:["sesion","cerrar sesion","salir","otra cuenta","cambiar cuenta","cambiar de cuenta","cuenta de google","gmail"],w:2,r:"En «Ajustes y cuenta» (el engranaje ⚙ arriba) puedes cambiar a otra cuenta de Google o cerrar la sesión. Si usas un teléfono prestado, cierra la sesión al terminar.",a:[["Ir a Ajustes","ir:ajustes"]]},
+ {k:["guardar","guarde","no se guarda","se borro","perdi lo que","no guardo"],w:2,r:"Toca «Guardar» abajo a la derecha cuando cambies algo. Si dice «No se pudo guardar», revisa tu internet y vuelve a tocar «Guardar»: lo que escribiste sigue aquí."},
+ {k:["no se ve","no aparece","no cambia","no se actualiza","demora","tarda"],w:2,r:"Después de «Guardar», tu página demora unos 5 minutos en actualizarse. Si sigue igual, recarga la página de tu tienda."},
+ {k:["feria","hoy","donde estoy","donde estas","ubicacion","lugar","cerrado","abierto","atendiendo"],r:"En «Inicio», en «¿Dónde estás hoy?», toca si estás en la feria, atendiendo desde casa o cerrado. Tu página lo muestra sola.",a:[["Ir a Inicio","ir:panel"]]},
+ {k:["historia","sobre mi","sobre nosotros","sobre nosotras","quienes somos","descripcion"],w:2,r:"En «Mi negocio» puedes escribir tu historia («Sobre ti») y el título de esa parte, por ejemplo «Sobre mí» o «Quiénes somos». Si lo dejas vacío dice «Nuestra historia».",a:[["Ir a Mi negocio","ir:negocio"]]},
+ {k:["negocio","nombre del negocio","logo","frase","portada"],r:"El nombre, lo que vendes, tu frase, tu WhatsApp y dónde te encuentran van en «Mi negocio».",a:[["Ir a Mi negocio","ir:negocio"]]},
+ {k:["privacidad","datos","seguro","seguridad","planilla","drive","quien ve"],w:2,r:"Tus datos quedan en una planilla en tu propio Google Drive. La página solo puede ver esa planilla y las fotos que subes aquí. Tus ventas y costos quedan solo en este teléfono.",a:[["Leer la privacidad","doc:privacidad"],["Ir a Ajustes","ir:ajustes"]]},
+ {k:["persona","humano","alguien","contacto","soporte","correo","reclamo","problema"],w:2,r:"Soy un asistente automático, no una persona. Si necesitas ayuda de alguien del proyecto, el contacto está al final de los Términos y condiciones.",a:[["Abrir Términos y contacto","doc:terminos"]]},
+ {k:["mi tienda","ver mi pagina","ver la pagina","como la ven","como lo ven"],r:"Puedes ver tu tienda tal como la ven tus clientes. En tu teléfono, arriba de tu tienda, aparece una barra con tus ventas y botones para editar.",a:[["Ver mi tienda","tienda"]]},
+ {k:["perdi","perdido","perdida","no entiendo","ayuda","no se como","como funciona","empezar","que hago","como empiezo","por donde"],r:"Tranquila/o, vamos paso a paso:\n1. «Mi negocio»: nombre y WhatsApp.\n2. «Productos»: nombre, precio y foto.\n3. «Colores y letras»: elige un estilo.\n4. «Publicar»: te damos tu link y tu QR.\nToca donde quieras ir:",a:[["Mi negocio","ir:negocio"],["Productos","ir:productos"],["Colores","ir:estilo"],["Publicar","ir:publicar"]]}
+];
+const CHIPS=["¿Cómo agrego un producto?","¿Cómo pongo fotos?","¿Cómo hago que gire?","Cambiar colores","Ver más letras","¿Cómo publico?","¿Cómo sé cuánto gano?","Me perdí"];
+const sinTilde=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,;:()"«»]/g," ").replace(/\s+/g," ").trim();
+function asisBuscar(q){const t=" "+sinTilde(q)+" ",pal=t.trim().split(" ");let mejor=null,pmax=0;
+  ASIS.forEach((e,i)=>{let p=0;const usadas=new Set();e.k.forEach(k0=>{const k=sinTilde(k0);if(k.includes(" ")){if(t.includes(" "+k))p+=2*(e.w||1);}else pal.forEach((w,j)=>{if(!usadas.has(j)&&w.startsWith(k)&&(k.length>=4||w===k)){usadas.add(j);p+=(e.w||1);}});});
+    if(p>pmax){pmax=p;mejor=e;}});return pmax?mejor:null;}
+function asisMsg(txt,quien,acc){const d=document.createElement("div");d.className="msg "+quien;d.textContent=txt;
+  if(acc&&acc.length){const a=document.createElement("div");a.className="acc";acc.forEach(([l,v])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.dataset.asis=v;a.appendChild(b);});d.appendChild(a);}
+  $("cLog").appendChild(d);$("cLog").scrollTop=$("cLog").scrollHeight;return d;}
+function asisResponder(q){asisMsg(q,"yo");const e=asisBuscar(q);const tip=document.createElement("div");tip.className="msg bot";tip.innerHTML='<span class="escribiendo" aria-label="Escribiendo"><i></i><i></i><i></i></span>';$("cLog").appendChild(tip);$("cLog").scrollTop=$("cLog").scrollHeight;
+  setTimeout(()=>{tip.remove();if(e)asisMsg(e.r,"bot",e.a);else asisMsg("No entendí bien tu pregunta. Prueba con otras palabras, o toca uno de estos temas:","bot",[["Productos y fotos","q:¿Cómo agrego un producto?"],["Colores y letras","q:Cambiar colores"],["Publicar","q:¿Cómo publico?"],["Me perdí","q:Me perdí"]]);},380);}
+function asisAccion(v){const d=$("chat"),cerrar=()=>{d.close?d.close():d.removeAttribute("open");};
+  if(v.startsWith("q:"))return asisResponder(v.slice(2));
+  if(v.startsWith("doc:")){window.open({terminos:"../terminos/",privacidad:"../privacidad/"}[v.slice(4)],"_blank","noopener");return;}
+  const enEditor=!$("vEditor").hidden&&!$("ed").hidden;
+  if(!enEditor)return asisMsg("Primero entra con tu cuenta de Google (botón «Entrar con Google» o «Seguir editando»). Después te llevo a esa parte.","bot");
+  if(v==="tienda"){if(!pubId)return asisMsg("Tu tienda aparece cuando publiques tu página. ¿Vamos a «Publicar»?","bot",[["Ir a Publicar","ir:publicar"]]);window.open(storeUrl(),"_blank","noopener");return;}
+  cerrar();
+  if(v==="nuevo"){selectTab("productos");setTimeout(()=>$("addProd").click(),40);return;}
+  if(v==="pedido"){selectTab("panel");setTimeout(()=>{const b=document.querySelector('.d-ac[data-ac="pedido"]');if(b)b.click();},80);return;}
+  if(v.startsWith("ir:")){const n=v.slice(3);selectTab(n);($("t-"+n)||$("ajT")).focus();}}
+function asisAbrir(){const d=$("chat");if(!$("cLog").children.length){asisMsg("¡Hola! Soy el asistente de tu página. Escribe tu pregunta o toca un tema de abajo.","bot");
+    $("cChips").innerHTML=CHIPS.map(c=>`<button type="button" data-asis="q:${c}">${c}</button>`).join("");}
+  d.showModal?d.showModal():d.setAttribute("open","");$("cIn").focus();}
+$("chatBtn").onclick=asisAbrir;$("cCerrar").onclick=()=>{const d=$("chat");d.close?d.close():d.removeAttribute("open");$("chatBtn").focus();};
+$("cForm").onsubmit=e=>{e.preventDefault();const q=$("cIn").value.trim();if(!q)return;$("cIn").value="";asisResponder(q);};
+$("chat").addEventListener("click",e=>{const b=e.target.closest("[data-asis]");if(b)asisAccion(b.dataset.asis);});
+/* el botón del asistente sube cuando aparece la barra de Guardar */
+new MutationObserver(()=>document.body.classList.toggle("sin-barra",$("bar").hidden)).observe($("bar"),{attributes:true,attributeFilter:["hidden"]});
+document.body.classList.toggle("sin-barra",$("bar").hidden);
 
 /* ---------- arranque ---------- */
 if(!haveId()){$("conf").hidden=false;$("login").disabled=true;$("login").style.opacity=.5;}
