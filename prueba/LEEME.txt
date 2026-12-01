@@ -1,4 +1,14 @@
-Copia de PRUEBA del editor y la tienda (guardado seguro + vista 360°).
-No es la versión publicada. Úsala solo con una cuenta Google de demostración.
-Una planilla editada aquí no debe volver a editarse con el editor publicado (/editor/),
-porque ese editor no conoce la columna I «angulos».
+Copia de PRUEBA del editor y la tienda. No es la versión publicada.
+
+Qué tiene (además de lo del editor real):
+- Guardado seguro (escribe y vuelve a leer para comprobar).
+- Ficha de producto con «vistas»: de 2 a 12 fotos del producto desde distintos lados.
+- «Sacar vistas de un video»: el video se procesa en el teléfono y NO se sube; solo se suben las fotos elegidas.
+- Menú ☰ para cambiar de sección sin salir del editor.
+
+Aislamiento (no toca tu página real):
+- Usa su propia planilla «[Prueba] Mi página web (no borrar)» y su carpeta «[Prueba] Fotos de mi página (no borrar)»
+  (marcas creatupagina='prueba' y 'fotos-prueba').
+- Un guardián revisa cada llamada a Google y bloquea cualquier operación sobre la planilla o las fotos reales.
+- Lo que guarda en el navegador lleva el prefijo «prueba:».
+Úsala igual solo con una cuenta Google de prueba.
