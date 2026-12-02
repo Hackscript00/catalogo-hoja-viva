@@ -88,7 +88,10 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 /* productos */
 .prod{display:grid;gap:12px}
 .prod .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.prod .ph b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prod .ph b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.prod>*{min-width:0}.bar .wrap:has(.st.aviso){flex-wrap:wrap}.bar .st.aviso{flex:1 1 100%}.bar .wrap:has(.st.aviso) .right{margin-left:auto}.prod .sinp{flex:none;font-size:12px;font-weight:700;color:var(--danger);border:1.5px solid currentColor;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.prod .falta{color:var(--danger);font-weight:700;font-size:13px;line-height:1.35}
+.prod input[aria-invalid="true"]{border-color:var(--danger)}
 .prod .tools{display:flex;gap:4px;flex:none}
 .ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
 .ico.del{color:var(--danger)}
@@ -4265,15 +4268,17 @@ function renderBiz(){renderBizFotos();document.querySelectorAll("[data-b]").forE
 /* ---------- productos ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isOn=v=>!/^\s*no\s*$/i.test(String(v||""));
+const sinPrecio=p=>!(Number(String(p.precio??"").replace(/[^\d]/g,""))>0);
+const FALTA_P="Falta el precio. Sin precio, este producto no aparece en tu página.";
 function renderProds(){
   const cats=[...new Set(S.prods.map(p=>p.categoria).filter(Boolean))];$("cats").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
   if(!S.prods.length){$("prods").innerHTML=`<div class="empty">Todavía no tienes productos.<br>Toca «Agregar producto».</div>`;return;}
   $("prods").innerHTML=S.prods.map((p,i)=>`<article class="card prod${isOn(p.disponible)?"":" out"}" data-i="${i}" aria-label="Producto ${i+1}">
-    <div class="ph"><b>${esc(p.nombre)||"Producto nuevo"}</b><div class="tools">
+    <div class="ph"><b>${esc(p.nombre)||"Producto nuevo"}</b><span class="sinp" ${sinPrecio(p)?"":"hidden"}>Falta el precio</span><div class="tools">
       <button class="ico" type="button" data-up="${i}" aria-label="Subir ${esc(p.nombre)||"producto"}" ${i?"":"disabled"}>↑</button>
       <button class="ico del" type="button" data-del="${i}" aria-label="Borrar ${esc(p.nombre)||"producto"}">✕</button></div></div>
     <div class="row2"><label class="f">Nombre<input type="text" data-k="nombre" value="${esc(p.nombre)}" maxlength="60"></label>
-    <label class="f">Precio <small>Solo números</small><input type="text" inputmode="numeric" data-k="precio" value="${esc(p.precio)}" placeholder="3500"></label></div>
+    <label class="f">Precio <small>Solo números</small><input type="text" inputmode="numeric" data-k="precio" value="${esc(p.precio)}" placeholder="Escribe el precio" aria-describedby="fp${i}" ${sinPrecio(p)?'aria-invalid="true"':""}><small class="falta" id="fp${i}" ${sinPrecio(p)?"":"hidden"}>${FALTA_P}</small></label></div>
     <label class="switch">Disponible<input type="checkbox" data-k="disponible" ${isOn(p.disponible)?"checked":""}></label>
     <details><summary class="small" style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--sea)">Más datos (categoría, descripción, foto)</summary><div class="stack" style="padding-top:8px">
       <label class="f">Categoría<input type="text" list="cats" data-k="categoria" value="${esc(p.categoria)}" placeholder="Ej: Dulces"></label>
@@ -4309,7 +4314,8 @@ function angHtml(p,i){
     <details class="comofoto"><summary>Cómo sacar las fotos de las vistas</summary><ol><li>Deja el producto sobre una mesa, en el mismo lugar y con la misma luz.</li><li>Pon el celular siempre a la misma altura y distancia.</li><li>Saca una foto, gira el producto un poco (como una porción de pizza) y saca otra.</li><li>Con 8 a 12 fotos das la vuelta completa. Súbelas en el mismo orden.</li><li>O graba un video corto (5 a 10 segundos) girando el producto lento, sobre un fondo liso, y toca «Sacar vistas de un video». El video no se sube: solo las fotos que elijas.</li></ol></details></div>`;}
 $("prods").addEventListener("input",e=>{const k=e.target.dataset.k,c=e.target.closest("[data-i]");if(!k||!c)return;const p=S.prods[+c.dataset.i];
   p[k]=e.target.type==="checkbox"?(e.target.checked?"Sí":"No"):e.target.value;
-  if(k==="precio")e.target.value=p.precio=e.target.value.replace(/[^\d]/g,"");
+  if(k==="precio"){e.target.value=p.precio=e.target.value.replace(/[^\d]/g,"");const f=sinPrecio(p);
+    c.querySelector(".falta").hidden=!f;c.querySelector(".sinp").hidden=!f;if(f)e.target.setAttribute("aria-invalid","true");else e.target.removeAttribute("aria-invalid");}
   if(k==="disponible")c.classList.toggle("out",!e.target.checked);
   if(k==="nombre")c.querySelector(".ph b").textContent=e.target.value||"Producto nuevo";setDirty(true);});
 $("prods").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-del]");
@@ -4586,6 +4592,7 @@ function problems(){const p=[];if(!String(S.biz.nombre||"").trim())p.push(["nego
   S.prods.forEach((x,i)=>{if(!String(x.nombre).trim())p.push(["productos",`El producto ${i+1} no tiene nombre.`]);if(!String(x.precio).trim())p.push(["productos",`«${x.nombre||"Producto "+(i+1)}» no tiene precio.`]);});
   if(!$("cwarn").hidden)p.push(["estilo","Con tus colores, las letras casi no se leen."]);return p;}
 function advice(){const a=[],b=S.biz,P=S.prods.filter(x=>String(x.nombre).trim()),t=x=>String(x||"").trim();
+  P.filter(sinPrecio).forEach(x=>a.push(["productos",`«${t(x.nombre)}» no tiene precio, por eso no aparece en tu página. Escríbelo en «Precio» y toca «Guardar».`]));
   P.filter(x=>t(x.nombre)==="Producto de ejemplo"||t(x.descripcion)==="Cámbialo por uno tuyo.").forEach(x=>a.push(["productos",t(x.nombre)==="Producto de ejemplo"?"Todavía tienes el «Producto de ejemplo»: cámbialo por uno tuyo o bórralo.":`«${t(x.nombre)}» todavía tiene la descripción de ejemplo («Cámbialo por uno tuyo»). Escribe una de verdad o déjala vacía.`]));
   const n=(k,sing,plur)=>k===1?sing:plur.replace("#",k);
   if(!t(b.titulo))a.push(["negocio","Escribe la frase grande de la portada: es lo primero que lee quien entra."]);
@@ -4617,7 +4624,10 @@ $("adv-publicar").onclick=e=>{const b=e.target.closest("[data-go]");if(b){select
 function renderCheck(){const p=problems();$("check").innerHTML=p.length?p.map(([t,m])=>`<li>${esc(m)} <button class="btn quiet sm" type="button" data-go="${t}">Ir a arreglarlo</button></li>`).join(""):`<li>Todo listo para publicar.</li>`;}
 $("check").onclick=e=>{const b=e.target.closest("[data-go]");if(b){selectTab(b.dataset.go);$("t-"+b.dataset.go).focus();}};
 async function save(){if(busy)return;busy=true;$("save").disabled=true;$("st").className="st";$("st").innerHTML='<span class="spin" aria-hidden="true"></span> Guardando…';
-  try{await writeAll();setDirty(false);$("st").className="st ok";$("st").textContent=pubId?"Guardado. Tu página se actualiza en unos minutos.":"Guardado";return true;}
+  try{await writeAll();setDirty(false);const sp=S.prods.filter(x=>String(x.nombre).trim()&&sinPrecio(x)).map(x=>"«"+String(x.nombre).trim()+"»");
+    if(sp.length){$("st").className="st dirty aviso";$("st").textContent="Guardado, pero "+(sp.length===1?sp[0]+" no aparece en tu página: le falta el precio.":sp.length+" productos no aparecen en tu página porque les falta el precio: "+sp.join(", ")+".");}
+    else{$("st").className="st ok";$("st").textContent=pubId?"Guardado. Tu página se actualiza en unos minutos.":"Guardado";}
+    return true;}
   catch(e){dirty=true;$("st").className="st dirty";$("st").textContent=/demasiad|No encontré|No pude confirmar|sesión de Google/.test(e.message||"")?e.message:"No se pudo guardar. Revisa tu internet y prueba otra vez.";return false;}
   finally{busy=false;$("save").disabled=PRUEBA.bloqueado;}}
 $("save").onclick=save;
