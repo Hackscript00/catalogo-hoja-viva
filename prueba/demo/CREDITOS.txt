@@ -1,0 +1,18 @@
+Fotos de ejemplo de la tienda de prueba (/prueba/).
+Son fotos de estudio hechas a partir de modelos 3D de licencia libre
+del repositorio Khronos glTF Sample Assets:
+https://github.com/KhronosGroup/glTF-Sample-Assets
+
+zapatilla*.jpg  – MaterialsVariantsShoe, Shopify, CC BY 4.0
+corse*.jpg      – Corset, Microsoft, CC0 1.0
+reloj*.jpg      – ChronographWatch, Eric Chadwick, CC BY 4.0
+lentes.jpg      – SunglassesKhronos, Eric Chadwick, CC BY 4.0
+botella.jpg     – WaterBottle, Microsoft, CC0 1.0
+taza.jpg        – DiffuseTransmissionTeacup, Polyhaven.com y Eric Chadwick, CC0 1.0
+florero.jpg     – GlassVaseFlowers, Eric Chadwick y Rico Cilliers, CC0 1.0
+lampara.jpg     – IridescenceLamp, Eric Chadwick, CC BY 4.0
+puf.jpg         – SpecularSilkPouf, Eric Chadwick, CC BY 4.0
+parlante.jpg    – BoomBox, Microsoft, CC0 1.0
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Las fotos fueron generadas (fondo, luz y ángulos) para esta tienda de ejemplo.
