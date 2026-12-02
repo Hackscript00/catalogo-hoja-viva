@@ -59,6 +59,7 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.06}h2{font-size:26px;line-height
 /* menú ☰: fila fija con el botón y las mismas pestañas de siempre */
 .navrow{position:sticky;top:0;z-index:6;background:var(--paper);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .navrow .tabs{position:static;flex:1;min-width:0;border-bottom:0}
+@media (min-width:600px){.navrow .tabs{flex-wrap:wrap;overflow:visible;row-gap:6px}}
 .mbtn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
 .mbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .mlist{position:absolute;top:calc(100% + 6px);left:0;width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 170px);overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.18);display:grid;gap:2px}
@@ -348,7 +349,9 @@ html.lite .dash[data-tema="vidrio"] .d-card{backdrop-filter:none;-webkit-backdro
 .d-th{position:relative;width:52px;height:52px;border-radius:16px;background:var(--d-acc-soft) center/cover no-repeat;display:grid;place-items:center}
 .d-th:not(.foto)::after{content:attr(data-l);font:600 20px/1 var(--display);color:var(--d-acc)}
 .d-pn{min-width:0;display:grid;gap:3px}
-.d-pn b{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-pn b{font-size:16px;font-weight:600;line-height:1.25;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.d-pn .d-ag{font-style:normal;font-weight:700;color:var(--d-off)}
+.d-sw span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .d-pn span{font-size:14px;color:var(--d-soft);font-variant-numeric:tabular-nums}
 .d-prods li.agotado .d-th{filter:grayscale(1);opacity:.5}
 .d-prods li.agotado .d-pn b{color:var(--d-soft);text-decoration:line-through;text-decoration-thickness:1px}
@@ -407,6 +410,7 @@ html.lite .dash[data-tema="vidrio"] .d-card{backdrop-filter:none;-webkit-backdro
 .d-mc input{min-height:44px;border-radius:12px;border:1.5px solid var(--d-line,rgba(0,0,0,.15));padding:0 10px;font:600 16px var(--body);width:100%;background:var(--d-card);color:var(--d-ink)}
 .d-mg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px}
 .d-mg b{font-size:17px;font-variant-numeric:tabular-nums}.d-mg .bien{color:#1E7B4C}.d-mg .medio{color:#9A6400}.d-mg .bajo{color:#B3261E}
+.d-mg .d-mx{flex-basis:100%;font-size:13px;line-height:1.35;color:var(--d-soft)}
 .d-mg .d-bar{flex-basis:100%;height:6px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}.d-mg .d-bar i{display:block;height:100%;border-radius:999px;background:currentColor}
 .d-mg .d-bar.bien{color:#1E7B4C}.d-mg .d-bar.medio{color:#C98A00}.d-mg .d-bar.bajo{color:#B3261E}
 .dash[data-tema="oscuro"] .d-mg .bien{color:#6FD39C}.dash[data-tema="oscuro"] .d-mg .medio{color:#F2C14E}.dash[data-tema="oscuro"] .d-mg .bajo{color:#F2877F}
@@ -3298,8 +3302,12 @@ var qrcode = function() {
     if (n >= 15) return { id: "clasico", porque: "Tienes " + n + " productos: con el Clásico tu página carga más rápido y se recorre fácil." };
     if ((info.sinFondo || 0) >= 1 && n > 0 && n <= 8) return { id: "vitrina25d", porque: "Tienes fotos sin fondo y pocos productos: la vitrina 2.5D los hace lucir como en un mostrador." };
     var id = POR_RUBRO[info.rubro] || "clasico";
+    var COMIDA = { comida: 1, pan: 1, dulces: 1, cafe: 1, bebidas: 1 };
     var por = {
-      artesanal: "Para lo que vendes, los tonos cálidos y naturales dan confianza y abren el apetito.",
+      artesanal: COMIDA[info.rubro] ? "Para lo que vendes, los tonos cálidos y naturales dan confianza y abren el apetito."
+        : info.rubro === "ropa" ? "Para ropa y accesorios, los tonos cálidos y naturales dan confianza y hacen que tus prendas se vean cercanas y de calidad."
+        : info.rubro === "plantas" ? "Para plantas, los tonos cálidos y naturales dan confianza y hacen lucir el verde de tus productos."
+        : "Para lo que vendes, los tonos cálidos y naturales dan confianza y resaltan lo hecho a mano.",
       glass: "Para cosmética y accesorios, el vidrio suave se ve moderno y deja brillar tus colores.",
       clasico: "Para un catálogo simple, lo más claro y rápido es lo que mejor vende.",
       vitrina25d: ""
@@ -3523,7 +3531,9 @@ var qrcode = function() {
     if (!pr) return '<span class="d-mut">Ponle precio</span>';
     if (!c) return '<span class="d-mut">Falta el costo</span>';
     var g = pr - c, m = Math.round(g / pr * 100), cls = m >= 40 ? "bien" : m >= 15 ? "medio" : "bajo";
-    return '<b class="' + cls + '">' + clp(g) + '</b><span class="' + cls + '">' + m + '% de margen</span><div class="d-bar ' + cls + '" aria-hidden="true"><i style="width:' + Math.max(4, Math.min(100, m)) + '%"></i></div>';
+    if (g < 0) return '<b class="bajo">Pierdes ' + clp(-g) + ' por cada uno</b><small class="d-mx">Te cuesta más de lo que cobras. Revisa el precio.</small>';
+    return '<b class="' + cls + '">Ganas ' + clp(g) + ' por cada uno</b><span class="' + cls + '">' + m + '% de margen</span><div class="d-bar ' + cls + '" aria-hidden="true"><i style="width:' + Math.max(4, Math.min(100, m)) + '%"></i></div>' +
+      '<small class="d-mx">De cada ' + clp(pr) + ', ' + clp(c) + ' son costo (' + (100 - m) + '%) y ' + clp(g) + ' te quedan a ti (' + m + '%).</small>';
   }
 
   /* ---------- estado del día ---------- */
@@ -3634,7 +3644,7 @@ var qrcode = function() {
     $("dProds").innerHTML = P.length ? P.map(function (p) {
       var i = S.prods.indexOf(p), on = api.disponible(p.disponible), f = api.foto(p);
       return '<li class="' + (on ? "" : "agotado") + '"><span class="d-th' + (f ? " foto" : "") + '" data-l="' + esc(String(p.nombre).trim().charAt(0).toUpperCase()) + '"' + (f ? ' style="background-image:url(\'' + esc(f) + '\')"' : "") + '></span>' +
-        '<span class="d-pn"><b>' + esc(p.nombre) + '</b><span>' + (precio(p) ? clp(precio(p)) : "Sin precio") + '</span></span>' +
+        '<span class="d-pn"><b>' + esc(p.nombre) + '</b><span>' + (precio(p) ? clp(precio(p)) : "Sin precio") + (on ? "" : ' · <em class="d-ag">Agotado</em>') + '</span></span>' +
         '<button type="button" class="d-sw" role="switch" aria-checked="' + on + '" data-i="' + i + '" aria-label="' + esc(p.nombre) + ' disponible"><span>' + (on ? "Disponible" : "Agotado") + '</span><i></i></button></li>';
     }).join("") : '<li style="display:block"><div class="d-vacio">Aún no tienes productos. <button type="button" class="d-go" data-go="productos">Agregar productos</button></div></li>';
   }

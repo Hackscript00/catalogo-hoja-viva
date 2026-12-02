@@ -53,8 +53,12 @@
     if (n >= 15) return { id: "clasico", porque: "Tienes " + n + " productos: con el Clásico tu página carga más rápido y se recorre fácil." };
     if ((info.sinFondo || 0) >= 1 && n > 0 && n <= 8) return { id: "vitrina25d", porque: "Tienes fotos sin fondo y pocos productos: la vitrina 2.5D los hace lucir como en un mostrador." };
     var id = POR_RUBRO[info.rubro] || "clasico";
+    var COMIDA = { comida: 1, pan: 1, dulces: 1, cafe: 1, bebidas: 1 };
     var por = {
-      artesanal: "Para lo que vendes, los tonos cálidos y naturales dan confianza y abren el apetito.",
+      artesanal: COMIDA[info.rubro] ? "Para lo que vendes, los tonos cálidos y naturales dan confianza y abren el apetito."
+        : info.rubro === "ropa" ? "Para ropa y accesorios, los tonos cálidos y naturales dan confianza y hacen que tus prendas se vean cercanas y de calidad."
+        : info.rubro === "plantas" ? "Para plantas, los tonos cálidos y naturales dan confianza y hacen lucir el verde de tus productos."
+        : "Para lo que vendes, los tonos cálidos y naturales dan confianza y resaltan lo hecho a mano.",
       glass: "Para cosmética y accesorios, el vidrio suave se ve moderno y deja brillar tus colores.",
       clasico: "Para un catálogo simple, lo más claro y rápido es lo que mejor vende.",
       vitrina25d: ""
