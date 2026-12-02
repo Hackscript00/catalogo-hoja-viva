@@ -615,6 +615,18 @@ html.lite .pl-vitrina25d .m-hint{display:none}
   });
 })();
 </script>
+<style>
+.redes{display:grid;gap:14px;border:0;padding:0;margin:0}
+.redes legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.redes legend small{display:block;font-weight:400;color:var(--soft);margin-top:4px}
+.redes .rlab{display:inline-flex;align-items:center;gap:8px}
+.redes .rlab svg{width:18px;height:18px;flex:none;color:var(--sea)}
+.redes .rst{margin:0;font-size:13px;line-height:1.4;min-height:0}
+.redes .rst:empty{display:none}
+.redes .rst.ok{color:var(--ok);font-weight:600}
+.redes .rst.mal{color:var(--danger);font-weight:700}
+.redes input[aria-invalid="true"]{border-color:var(--danger)}
+</style>
 </head>
 <body>
 <div class="pruebabar" role="note"><b>Copia de prueba.</b> Usa solo tu cuenta de prueba. Aquí se crea una planilla aparte: tu página real no cambia.</div>
@@ -710,6 +722,12 @@ html.lite .pl-vitrina25d .m-hint{display:none}
         <fieldset class="f" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">¿Se muestra tu número escrito en la página?</legend>
           <div class="seg"><label><input type="radio" name="nv" value="sí">Sí, completo</label><label><input type="radio" name="nv" value="parcial">Tapado</label><label><input type="radio" name="nv" value="no">No</label></div>
           <small class="muted">El botón de WhatsApp funciona igual en los tres casos.</small></fieldset>
+        <fieldset class="f redes" id="redesF"><legend>Tus redes sociales y correo <small>Opcional. Escribe tu usuario (ej: @dulcesdelsur) o pega el link de tu perfil: en la app, entra a tu perfil, toca «Compartir perfil» y luego «Copiar enlace». Lo que dejes vacío no sale en tu página.</small></legend>
+          <div class="f"><label class="rlab" for="red-instagram" data-ic="instagram">Instagram</label><input type="text" id="red-instagram" data-b="instagram" data-red="instagram" maxlength="200" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="@tunegocio" aria-describedby="rs-instagram"><p class="rst" id="rs-instagram" aria-live="polite"></p></div>
+          <div class="f"><label class="rlab" for="red-tiktok" data-ic="tiktok">TikTok</label><input type="text" id="red-tiktok" data-b="tiktok" data-red="tiktok" maxlength="200" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="@tunegocio" aria-describedby="rs-tiktok"><p class="rst" id="rs-tiktok" aria-live="polite"></p></div>
+          <div class="f"><label class="rlab" for="red-facebook" data-ic="facebook">Facebook</label><input type="text" id="red-facebook" data-b="facebook" data-red="facebook" maxlength="200" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Usuario o link de tu página" aria-describedby="rs-facebook"><p class="rst" id="rs-facebook" aria-live="polite"></p></div>
+          <div class="f"><label class="rlab" for="red-correo" data-ic="correo">Correo</label><input type="text" id="red-correo" data-b="correo" data-red="correo" maxlength="120" inputmode="email" autocapitalize="none" autocomplete="email" spellcheck="false" placeholder="tunegocio@gmail.com" aria-describedby="rs-correo rh-correo"><small class="muted" id="rh-correo" style="font-weight:400">Se verá en tu página. Usa un correo que no te moleste mostrar.</small><p class="rst" id="rs-correo" aria-live="polite"></p></div>
+        </fieldset>
         <label class="f">Dónde te encuentran normalmente<input type="text" data-b="lugar" maxlength="80" placeholder="Ej: Feria Angelmó, Puerto Montt"></label>
         <label class="f">Dónde estás HOY <small>Cámbialo cada día. Déjalo vacío si hoy no estás.</small><input type="text" data-b="hoy" maxlength="80" placeholder="Ej: Plaza de Armas, hasta las 18:00"></label>
         <div class="row2">
@@ -3933,7 +3951,7 @@ const $=id=>document.getElementById(id);
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const API={drive:"https://www.googleapis.com/drive/v3",sheets:"https://sheets.googleapis.com/v4/spreadsheets"};
 const KEYS=["nombre","rubro","titulo","descripcion","lugar","hoy","envio","retiro","whatsapp","numero_visible","tema","historia","logo","retrato","devoluciones","portada","plantilla","estado"];
-const OKEYS=["historia_titulo"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
+const OKEYS=["historia_titulo","instagram","tiktok","facebook","correo"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
 const EKEYS=["fondo","tarjetas","texto","destacado","acento","fuente","fuente_texto"];
 const COLS=[["fondo","Fondo de la página","paper"],["tarjetas","Fondo de las tarjetas","sheet"],["texto","Letras y botones","ink"],["destacado","Precios y detalles","accent"],["acento","Categorías e íconos","sea"]];
 const PCOLS=["rojo","coral","amarillo","verde","salvia","azul","azul oscuro","rosa"];
@@ -4267,12 +4285,52 @@ $("p-negocio").addEventListener("change",async e=>{const inp=e.target.closest("[
   try{S.biz[k]=(await subirFoto(inp.files[0],BIZFOTO[k][0])).split("#")[0];renderBizFotos();setDirty(true);st.textContent="Listo. Toca «Guardar» para que aparezca en tu página.";}
   catch(err){st.textContent=err.message;}});
 $("p-negocio").addEventListener("click",e=>{const b=e.target.closest("[data-rm-biz]");if(!b)return;S.biz[b.dataset.rmBiz]="";renderBizFotos();setDirty(true);});
-function renderBiz(){renderBizFotos();document.querySelectorAll("[data-b]").forEach(el=>el.value=S.biz[el.dataset.b]||"");
+function renderBiz(){renderBizFotos();document.querySelectorAll("[data-b]").forEach(el=>el.value=S.biz[el.dataset.b]||"");document.querySelectorAll("[data-red]").forEach(redEstado);
   const nv=(S.biz.numero_visible||"sí").toLowerCase().replace("si","sí");document.querySelectorAll('input[name=nv]').forEach(r=>r.checked=r.value===nv);}
 
 /* ---------- productos ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isOn=v=>!/^\s*no\s*$/i.test(String(v||""));
+/* ---------- redes sociales y correo (mismo código que la tienda) ---------- */
+const RED_K=["instagram","tiktok","facebook","correo"];
+const RED_NOM={instagram:"Instagram",tiktok:"TikTok",facebook:"Facebook",correo:"Correo"};
+const RED_DOM={instagram:/^(?:www\.)?instagram\.com$/,tiktok:/^(?:(?:www|m|vm|vt)\.)?tiktok\.com$/,facebook:/^(?:(?:www|m|web)\.)?(?:facebook\.com|fb\.com|fb\.me)$/};
+/* devuelve {u: link seguro o "", e: qué está mal o ""} */
+function redRevisar(k,v){v=String(v==null?"":v).trim();if(!v)return{u:"",e:""};
+  if(k==="correo"){v=v.replace(/^mailto:/i,"").trim();return /^[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[a-z]{2,}$/i.test(v)?{u:"mailto:"+v,e:""}:{u:"",e:"correo"};}
+  if(/^https?:\/\//i.test(v)||/^(?:[\w-]+\.)*(?:instagram|tiktok|facebook|fb)\.(?:com|me)(?:[\/?#]|$)/i.test(v)){
+    let x;try{x=new URL(/^https?:\/\//i.test(v)?v:"https://"+v);}catch(e){return{u:"",e:"link"};}
+    const h=x.hostname.toLowerCase();
+    if(!RED_DOM[k].test(h)){const o=RED_K.find(j=>j!=="correo"&&RED_DOM[j].test(h));return{u:"",e:o?"otra:"+o:"link"};}
+    if(x.pathname.replace(/\/+$/,"")===""&&!x.search)return{u:"",e:"perfil"};
+    return{u:"https://"+h+x.pathname+x.search+x.hash,e:""};}
+  if(/\//.test(v))return{u:"",e:"link"};
+  const n=v.replace(/^@+/,"");if(/\s/.test(n))return{u:"",e:"espacios"};
+  if(k==="instagram"&&/^[a-z0-9._]{1,30}$/i.test(n))return{u:"https://www.instagram.com/"+n+"/",e:""};
+  if(k==="tiktok"&&/^[a-z0-9._]{2,24}$/i.test(n))return{u:"https://www.tiktok.com/@"+n,e:""};
+  if(k==="facebook"&&/^[a-z0-9.\-]{3,50}$/i.test(n))return{u:"https://www.facebook.com/"+n,e:""};
+  return{u:"",e:"usuario"};}
+/* el nombre corto que se lee: @usuario, usuario o el correo ("" si el link no lo trae) */
+function redEtiqueta(k,u){if(!u)return"";if(k==="correo")return u.slice(7);
+  try{const p=new URL(u).pathname.split("/").filter(Boolean);
+    if(k==="instagram"&&p[0]&&!/^(p|reel|reels|stories|explore|tv)$/i.test(p[0]))return"@"+p[0];
+    if(k==="tiktok"&&p[0]&&p[0][0]==="@")return p[0];
+    if(k==="facebook"&&p.length===1&&!/^(profile\.php|share|groups|people|pages|watch)$/i.test(p[0]))return p[0];}catch(e){}
+  return"";}
+const RED_IC={instagram:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.4h2.5l.4-3h-2.9V8.8c0-.9.3-1.5 1.5-1.5h1.5V4.6a20 20 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.3H8.1v3h2.5V21h2.9Z"/></svg>',
+  correo:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>'};
+const RED_MAL={espacios:"Escríbelo sin espacios, tal como sale en tu perfil (ej: @dulcesdelsur), o pega el link de tu perfil.",
+  usuario:"Ese usuario tiene signos que no se usan en {R}. Revisa cómo sale en tu perfil o pega el link.",
+  link:"Ese link no es de {R}. Cópialo desde tu perfil de {R}.",perfil:"A ese link le falta tu usuario. Cópialo desde tu perfil de {R}.",
+  correo:"Revisa tu correo: debe ser como nombre@gmail.com"};
+function redMsg(k,e){if(e.startsWith("otra:"))return`Ese link es de ${RED_NOM[e.slice(5)]}, no de ${RED_NOM[k]}. Ponlo en su casilla.`;return(RED_MAL[e]||RED_MAL.usuario).replace(/\{R\}/g,RED_NOM[k]);}
+function redEstado(el){const k=el.dataset.red,r=redRevisar(k,el.value),st=document.getElementById("rs-"+k);if(!st)return;
+  el.setAttribute("aria-invalid",r.e?"true":"false");st.className="rst"+(r.e?" mal":r.u?" ok":"");
+  st.textContent=r.e?redMsg(k,r.e):r.u?(k==="correo"?"✓ Listo: tu correo saldrá en tu página.":"✓ Listo: tu botón abrirá "+r.u.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"").slice(0,48)):"";}
+document.querySelectorAll("[data-ic]").forEach(l=>l.insertAdjacentHTML("afterbegin",RED_IC[l.dataset.ic]));
+document.querySelectorAll("[data-red]").forEach(el=>el.addEventListener("input",()=>redEstado(el)));
 const sinPrecio=p=>!(Number(String(p.precio??"").replace(/[^\d]/g,""))>0);
 const FALTA_P="Falta el precio. Sin precio, este producto no aparece en tu página.";
 function renderProds(){
@@ -4600,6 +4658,7 @@ function advice(){const a=[],b=S.biz,P=S.prods.filter(x=>String(x.nombre).trim()
   P.filter(sinPrecio).forEach(x=>a.push(["productos",`«${t(x.nombre)}» no tiene precio, por eso no aparece en tu página. Escríbelo en «Precio» y toca «Guardar».`]));
   P.filter(x=>t(x.nombre)==="Producto de ejemplo"||t(x.descripcion)==="Cámbialo por uno tuyo.").forEach(x=>a.push(["productos",t(x.nombre)==="Producto de ejemplo"?"Todavía tienes el «Producto de ejemplo»: cámbialo por uno tuyo o bórralo.":`«${t(x.nombre)}» todavía tiene la descripción de ejemplo («Cámbialo por uno tuyo»). Escribe una de verdad o déjala vacía.`]));
   const n=(k,sing,plur)=>k===1?sing:plur.replace("#",k);
+  RED_K.forEach(k=>{if(redRevisar(k,b[k]).e)a.push(["negocio",`Revisa tu ${k==="correo"?"correo":RED_NOM[k]} en «Mi negocio»: así como está escrito no sale en tu página.`]);});
   if(!t(b.titulo))a.push(["negocio","Escribe la frase grande de la portada: es lo primero que lee quien entra."]);
   if(!t(b.descripcion))a.push(["negocio","Cuenta en una línea qué vendes y de dónde eres."]);
   if(!t(b.hoy))a.push(["negocio","Completa «Dónde estás hoy»: así te encuentran en la feria."]);
@@ -4698,6 +4757,7 @@ const ASIS=[
  {k:["letra","letras","fuente","tipografia","tipo de letra"],w:2,r:"En «Colores y letras» puedes elegir la letra de los títulos y la del texto. Toca «Ver todas» para verlas dibujadas, ordenadas por estilo: elegantes, modernas, divertidas, escritas a mano y retro.",a:[["Ir a Colores y letras","ir:estilo"]]},
  {k:["diseño","diseno","estilo","plantilla","como se ve","bonita","apariencia","portada"],r:"En «Colores y letras» eliges un estilo para partir y después cambias lo que quieras: colores, letras y portada.",a:[["Ir a Colores y letras","ir:estilo"]]},
  {k:["publicar","publico","link","enlace","qr","codigo qr","direccion de mi pagina"],w:2,r:"En «Publicar» toca «Publicar mi página». Te damos tu link y tu código QR. Solo se publica una vez: después basta con «Guardar».",a:[["Ir a Publicar","ir:publicar"]]},
+ {k:["redes","red social","instagram","insta","tiktok","tik tok","facebook","face","correo","email","mail","gmail","seguidores"],w:3,r:"Tus redes y tu correo van en «Mi negocio», debajo de tu WhatsApp. Escribe tu usuario (ej: @dulcesdelsur) o pega el link de tu perfil. Debajo de cada casilla te dice si quedó bien. Toca «Guardar» y en tu página salen como botones para que te sigan.",a:[["Ir a Mi negocio","ir:negocio"]]},
  {k:["compartir","comparto","redes","instagram","facebook","difundir","estado de whatsapp"],w:2,r:"Puedes compartir tu link por WhatsApp o en tus redes, e imprimir tu QR para tu puesto. Lo tienes en «Publicar» y en «Inicio» → «Compartir mi link».",a:[["Ir a Publicar","ir:publicar"],["Ver mi tienda","tienda"]]},
  {k:["numero","telefono","whatsapp","celular"],r:"Tu número de WhatsApp va en «Mi negocio». Ahí te llegan los pedidos. Tú eliges si se ve completo, tapado o que no se vea.",a:[["Ir a Mi negocio","ir:negocio"]]},
  {k:["pedido","pedidos","me pidieron","orden","comprar","compra","cliente","clientes"],r:"Tus clientes eligen productos en tu página y tocan «Enviar pedido por WhatsApp». Te llega un mensaje con los productos, el total y su nombre. Tú respondes y acuerdan el pago y la entrega.\nPara llevar la cuenta, copia ese mensaje y anótalo en «Inicio» → «Anotar un pedido».",a:[["Anotar un pedido","pedido"]]},
