@@ -410,6 +410,12 @@ html.lite .dash[data-tema="vidrio"] .d-card{backdrop-filter:none;-webkit-backdro
 .d-mc input{min-height:44px;border-radius:12px;border:1.5px solid var(--d-line,rgba(0,0,0,.15));padding:0 10px;font:600 16px var(--body);width:100%;background:var(--d-card);color:var(--d-ink)}
 .d-mg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px}
 .d-mg b{font-size:17px;font-variant-numeric:tabular-nums}.d-mg .bien{color:#1E7B4C}.d-mg .medio{color:#9A6400}.d-mg .bajo{color:#B3261E}
+.d-traer:empty{display:none}
+.d-traer{display:grid;gap:10px;margin:0 0 12px;padding:14px 16px;border-radius:18px;background:var(--d-chip);border:1.5px dashed var(--d-acc)}
+.d-traer p{margin:0;line-height:1.4}.d-traer small{font-size:13px;color:var(--d-soft);line-height:1.35}
+.d-traer .d-btn{min-height:50px;font-size:15px}
+.d-traer .d-traer-ok{color:var(--d-acc);font-weight:700}
+.d-traer:has(.d-traer-ok){border-style:solid}
 .d-mg .d-mx{flex-basis:100%;font-size:13px;line-height:1.35;color:var(--d-soft)}
 .d-mg .d-bar{flex-basis:100%;height:6px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}.d-mg .d-bar i{display:block;height:100%;border-radius:999px;background:currentColor}
 .d-mg .d-bar.bien{color:#1E7B4C}.d-mg .d-bar.medio{color:#C98A00}.d-mg .d-bar.bajo{color:#B3261E}
@@ -3518,7 +3524,50 @@ var qrcode = function() {
     var g = ventas - costo;
     return { ventas: ventas, costo: costo, ganancia: g, margen: ventas ? Math.round(g / ventas * 100) : 0, sinCosto: sin, conCosto: con };
   }
+  /* Costos que la versión de ensayo de la página guardó en este mismo teléfono.
+     Se leen con localStorage[clave] (lectura directa) porque esa versión cambia getItem. */
+  var TRAER = { pre: "prueba:hv:costos:", donde: "copia de prueba" }; /* hv-permitido */
+  function costosDePrueba() {
+    var out = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(TRAER.pre) !== 0 || k === TRAER.pre + costosId) continue;
+        var o = JSON.parse(localStorage[k] || "null");
+        if (!o || typeof o !== "object") continue;
+        Object.keys(o).forEach(function (n) { var v = parseInt(o[n], 10); if (v > 0 && !(out[n] > 0)) out[n] = v; });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function traibles() {
+    var d = costosDePrueba(), r = [];
+    api.datos().prods.forEach(function (p) {
+      var n = norm(p.nombre); if (!n || costoDe(p.nombre) || !(d[n] > 0)) return;
+      if (r.some(function (x) { return x.n === n; })) return;
+      r.push({ n: n, v: d[n] });
+    });
+    return r;
+  }
+  function pintarTraer(msg) {
+    var box = $("dTraer"); if (!box) return;
+    var t = traibles();
+    if (!t.length) { box.innerHTML = msg ? '<p class="d-traer-ok">' + msg + '</p>' : ""; return; }
+    box.innerHTML = '<p>En este teléfono tienes costos que anotaste en la <b>' + TRAER.donde + '</b> para ' +
+      (t.length === 1 ? "1 de estos productos" : t.length + " de estos productos") + '.</p>' +
+      '<button type="button" class="d-btn" id="dTraerBtn">Traer costos de la ' + TRAER.donde + '</button>' +
+      '<small>Solo se llenan los que están vacíos aquí. No cambia ningún costo que ya escribiste.</small>';
+  }
+  function traerCostos() {
+    var t = traibles(); if (!t.length) return pintarTraer();
+    t.forEach(function (x) { costos[x.n] = x.v; });
+    window.Almacen.escribir("hv:costos:" + costosId, costos);
+    pintarMargenes(); pintarVentas();
+    pintarTraer("Listo: traje " + (t.length === 1 ? "1 costo" : t.length + " costos") + ". Revisa que estén bien.");
+    var f = raiz.querySelector("[data-cost]"); if (f) f.focus({ preventScroll: true });
+  }
   function pintarMargenes() {
+    pintarTraer();
     var P = api.datos().prods.filter(function (p) { return String(p.nombre || "").trim(); });
     $("dMar").innerHTML = P.length ? P.map(function (p, k) {
       var pr = precio(p), c = costoDe(p.nombre);
@@ -3605,6 +3654,7 @@ var qrcode = function() {
       '<p class="d-mut">Las ventas se guardan solo en este teléfono. Tus clientes no las ven.</p></section>' +
       '<section class="d-card d-full" aria-labelledby="dMarT"><div class="d-row"><h3 id="dMarT">Márgenes por producto</h3><p class="d-mut">Solo tú lo ves</p></div>' +
       '<p class="d-mut">Escribe cuánto te cuesta hacer o comprar cada producto (materiales, envase, etc.). Así calculamos cuánto ganas en cada venta.</p>' +
+      '<div class="d-traer" id="dTraer" role="status" aria-live="polite"></div>' +
       '<ul class="d-mar" id="dMar"></ul></section>' +
       '</div>' + dialogo();
     eventos();
@@ -3748,6 +3798,7 @@ var qrcode = function() {
       if (t.dataset.ac) return acceso(t.dataset.ac);
       if (t.dataset.per) { periodo = t.dataset.per; window.Almacen.escribir("hv:dash:periodo", periodo); return pintarVentas(); }
       if (t.id === "dNuevo") return abrirPedido();
+      if (t.id === "dTraerBtn") return traerCostos();
       if (t.dataset.ok) { libro.marcar(t.dataset.ok, "concretada"); return pintarVentas(); }
       if (t.dataset.no) { libro.marcar(t.dataset.no, "perdida"); return pintarVentas(); }
       if (t.dataset.del) { if (confirm("¿Borrar el pedido #" + t.dataset.del + "? No se puede deshacer.")) { libro.borrar(t.dataset.del); pintarVentas(); } return; }
@@ -3762,6 +3813,7 @@ var qrcode = function() {
       if (e.target.dataset.cost != null) {
         var v = parseInt(String(e.target.value).replace(/[^\d]/g, ""), 10) || 0, n = e.target.dataset.cost;
         if (v) costos[norm(n)] = v; else delete costos[norm(n)];
+        pintarTraer();
         var P = api.datos().prods.filter(function (p) { return String(p.nombre || "").trim(); }), k = P.findIndex(function (p) { return p.nombre === n; });
         if (k >= 0) $("dMg" + k).innerHTML = margenTxt(precio(P[k]), v);
         clearTimeout(tCost); tCost = setTimeout(function () { window.Almacen.escribir("hv:costos:" + costosId, costos); pintarVentas(); }, 400);
