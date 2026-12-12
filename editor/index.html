@@ -671,6 +671,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
   <form class="card stack" id="consentForm" novalidate>
     <label class="chk"><input type="checkbox" id="cT" aria-describedby="consErr"><span>Acepto los <a href="../terminos/" target="_blank" rel="noopener">Términos y condiciones</a>.</span></label>
     <label class="chk"><input type="checkbox" id="cP" aria-describedby="consErr"><span>Acepto la <a href="../privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y que mis datos se guarden en una planilla en mi Google Drive.</span></label>
+    <p class="small muted" style="margin:0">Tu tienda cuenta visitas y pedidos (sin datos de tus clientas) para ayudar a mejorar el proyecto. Puedes apagarlo en «Ajustes». <a href="../privacidad/#estadisticas" target="_blank" rel="noopener">Qué se cuenta</a></p>
     <p class="err" id="consErr" role="alert" hidden></p>
     <button class="btn" type="submit" id="consOk">Aceptar y continuar</button>
     <button class="btn quiet" type="button" id="consNo">No acepto, salir</button>
@@ -682,6 +683,13 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <main id="vEditor" class="wrap" hidden>
   <p class="muted small" id="loading" role="status"><span class="spin" aria-hidden="true"></span> Cargando tu planilla…</p>
   <div id="ed" hidden>
+    <div class="card stack" id="avisoEst" role="status" hidden>
+      <p style="margin:0"><b>Novedad:</b> desde ahora tu tienda cuenta cuántas personas la visitan y cuántos pedidos te llegan por WhatsApp. No se guarda nada de tus clientas. Así sabemos si la página te está sirviendo. <a href="../privacidad/#estadisticas" target="_blank" rel="noopener">Qué se cuenta</a></p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" id="avisoEstOk">Entendido</button>
+        <button class="btn quiet" type="button" id="avisoEstNo">No quiero que se cuente</button>
+      </div>
+    </div>
     <h1 class="sr">Editor de tu página</h1>
     <div class="navrow">
     <button class="mbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Menú: ir a otra sección"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -839,6 +847,11 @@ html.lite .pl-vitrina25d .m-hint{display:none}
             <li><a id="ajPlanilla" target="_blank" rel="noopener">Abrir mi planilla en Google Drive ↗</a></li>
           </ul>
           <p class="small muted" id="ajNota" role="status"></p>
+        </div>
+        <div class="card stack aj">
+          <h3>Estadísticas de tu tienda</h3>
+          <p class="muted small" id="ajEstTx"></p>
+          <button class="btn sec" id="ajEstBtn" type="button"></button>
         </div>
         <div class="card stack aj">
           <h3>Datos de este teléfono</h3>
@@ -3972,7 +3985,7 @@ var qrcode = function() {
 </script>
 <script>
 const CONF={client_id:"738171083651-v0t20ojk1o33f5ptuf6oc2mqpfb1d8h9.apps.googleusercontent.com",form:null};
-const VERS={terminos:"2026-12-01",privacidad:"2026-12-01"};
+const VERS={terminos:"2026-12-01",privacidad:"2026-12-12"};
 const TEMAS={
  marino:{n:"Marino",paper:"#F5F6F2",ink:"#13313B",soft:"#4C6168",sea:"#2F6F73",accent:"#F2B33D",line:"#DDE2DC",dot:"#C9D2CC",art:"#FBFCFA",wash:"#F2F5F3",onink:"#BFD0D2",font:"Young Serif",dw:400},
  terracota:{n:"Terracota",paper:"#FAF3EC",ink:"#3A1F18",soft:"#6E5149",sea:"#B4492B",accent:"#E9A13B",line:"#E8D9CB",dot:"#DCC8B6",art:"#FFFAF4",wash:"#F6EADF",onink:"#E3CDBF",font:"DM Serif Display",dw:400},
@@ -4008,7 +4021,7 @@ const $=id=>document.getElementById(id);
 const SCOPE="https://www.googleapis.com/auth/drive.file";
 const API={drive:"https://www.googleapis.com/drive/v3",sheets:"https://sheets.googleapis.com/v4/spreadsheets"};
 const KEYS=["nombre","rubro","titulo","descripcion","lugar","hoy","envio","retiro","whatsapp","numero_visible","tema","historia","logo","retrato","devoluciones","portada","plantilla","estado"];
-const OKEYS=["historia_titulo","instagram","tiktok","facebook","correo"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
+const OKEYS=["historia_titulo","instagram","tiktok","facebook","correo","estadisticas"];   // campos nuevos: se guardan solo si tienen algo, para no cambiar planillas antiguas
 const EKEYS=["fondo","tarjetas","texto","destacado","acento","fuente","fuente_texto"];
 const COLS=[["fondo","Fondo de la página","paper"],["tarjetas","Fondo de las tarjetas","sheet"],["texto","Letras y botones","ink"],["destacado","Precios y detalles","accent"],["acento","Categorías e íconos","sea"]];
 const PCOLS=["rojo","coral","amarillo","verde","salvia","azul","azul oscuro","rosa"];
@@ -4135,7 +4148,7 @@ async function createFile(){
 const REG_HEAD=["Fecha y hora (UTC)","Zona horaria","Versión términos","Versión privacidad","Acepta términos","Acepta privacidad","Cómo aceptó","Navegador"];
 async function consentOk(){
   try{const r=await api(`${API.sheets}/${fileId}/values/${encodeURIComponent("Registro!A2:H1000")}`);
-    return (r.values||[]).some(x=>x[2]===VERS.terminos&&x[3]===VERS.privacidad&&x[4]==="Sí"&&x[5]==="Sí");}catch(e){return false;}}
+    return (r.values||[]).some(x=>x[2]===VERS.terminos&&x[4]==="Sí"&&x[5]==="Sí");}catch(e){return false;}}
 async function logConsent(){
   try{await api(`${API.sheets}/${fileId}:batchUpdate`,{method:"POST",body:JSON.stringify({requests:[{addSheet:{properties:{sheetId:2,title:"Registro",gridProperties:{frozenRowCount:1}}}}]})},true);}catch(e){/* ya existe */}
   const h=await api(`${API.sheets}/${fileId}/values/${encodeURIComponent("Registro!A1:H1")}`);
@@ -4267,7 +4280,8 @@ async function openEditor(nuevo){
     const H=new URLSearchParams(location.hash.slice(1)),ir=H.get("ir");
     if(location.hash)history.replaceState(null,"",location.pathname+location.search);
     if(ir&&!nuevo&&PANELES.includes(ir)){selectTab(ir);if(ir==="productos"&&H.get("nuevo"))setTimeout(()=>$("addProd").click(),60);}
-    else selectTab(nuevo?"negocio":(pubId&&S.prods.some(p=>String(p.nombre||"").trim())?"panel":"productos"));}
+    else selectTab(nuevo?"negocio":(pubId&&S.prods.some(p=>String(p.nombre||"").trim())?"panel":"productos"));
+    try{pintarAvisoEst()}catch(e){}}
 $("login").onclick=()=>start(false);
 function bienvenida(s){if(!s)return;
   $("iniT").textContent="Hola de nuevo"+(s.neg?", "+s.neg:"");
@@ -4316,7 +4330,17 @@ document.addEventListener("pointerdown",e=>{if(!MLISTA.hidden&&!e.target.closest
 $("ajBtn").onclick=()=>{selectTab("ajustes");$("ajT").focus();};
 function pintarAjustes(){const t=$("ajTienda"),c=$("ajCopiar");$("ajErr").hidden=true;$("ajNota").textContent="";
   if(pubId){t.href=storeUrl();t.removeAttribute("aria-disabled");c.disabled=false;}else{t.removeAttribute("href");t.setAttribute("aria-disabled","true");c.disabled=true;$("ajNota").textContent="El link de tu tienda aparece cuando publiques tu página.";}
-  $("ajPlanilla").href=fileId?"https://docs.google.com/spreadsheets/d/"+fileId+"/edit":"#";}
+  $("ajPlanilla").href=fileId?"https://docs.google.com/spreadsheets/d/"+fileId+"/edit":"#";pintarEst();}
+/* ---------- estadísticas de la tienda (se apagan con estadisticas | no en la hoja Tienda) ---------- */
+const AVISO_EST="ctp:aviso-est:2026-12-12";
+function pintarAvisoEst(){let visto=false;try{visto=!!localStorage.getItem(AVISO_EST);}catch(e){}$("avisoEst").hidden=visto||S.biz.estadisticas==="no";}
+function cerrarAvisoEst(){try{localStorage.setItem(AVISO_EST,"1");}catch(e){}$("avisoEst").hidden=true;}
+function pintarEst(){const on=S.biz.estadisticas!=="no";
+  $("ajEstTx").innerHTML=on?'Encendidas. Tu tienda cuenta visitas y pedidos, sin datos de tus clientas. <a href="../privacidad/#estadisticas" target="_blank" rel="noopener">Qué se cuenta</a>':"Apagadas. Tu tienda no envía ningún aviso.";
+  $("ajEstBtn").textContent=on?"Desactivar":"Volver a activar";}
+$("avisoEstOk").onclick=cerrarAvisoEst;
+$("avisoEstNo").onclick=async()=>{S.biz.estadisticas="no";cerrarAvisoEst();pintarEst();setDirty(true);await save();};
+$("ajEstBtn").onclick=async()=>{S.biz.estadisticas=S.biz.estadisticas==="no"?"si":"no";pintarEst();setDirty(true);await save();};
 $("ajCopiar").onclick=async()=>{try{await navigator.clipboard.writeText(storeUrl());$("ajNota").textContent="Link copiado. Pégalo en WhatsApp o en tus redes.";}catch(e){$("ajNota").textContent=storeUrl();}};
 function salirDeVerdad(aviso){dirty=false;sesBorrar();tok=null;tokExp=0;try{sessionStorage.setItem("mp:aviso",aviso)}catch(e){}location.replace(location.pathname+location.search);}
 $("ajSalir").onclick=()=>{if(dirty&&!confirm("Tienes cambios sin guardar. Si cierras la sesión ahora, se pierden. ¿Cerrar sesión igual?"))return;
