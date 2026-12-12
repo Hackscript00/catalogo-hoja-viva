@@ -688,6 +688,7 @@ html.lite .pl-vitrina25d .m-hint{display:none}
 <main id="vEditor" class="wrap" hidden>
   <p class="muted small" id="loading" role="status"><span class="spin" aria-hidden="true"></span> Cargando tu planilla…</p>
   <div id="ed" hidden>
+    <p class="card" id="adminBar" style="margin:0 0 12px;padding:10px 14px" hidden><b>Administrador:</b> <a id="adminLink" target="_blank" rel="noopener">Ver cómo les va a las emprendedoras ↗</a></p>
     <div class="card stack" id="avisoEst" role="status" hidden>
       <p style="margin:0"><b>Novedad:</b> desde ahora tu tienda cuenta cuántas personas la visitan y cuántos pedidos te llegan por WhatsApp. No se guarda nada de tus clientas. Así sabemos si la página te está sirviendo. <a href="../../privacidad/#estadisticas" target="_blank" rel="noopener">Qué se cuenta</a></p>
       <div class="row" style="gap:8px;flex-wrap:wrap">
@@ -837,6 +838,12 @@ html.lite .pl-vitrina25d .m-hint{display:none}
     <section class="panel" id="p-ajustes" aria-labelledby="ajT" hidden>
       <h2 id="ajT" tabindex="-1">Ajustes y cuenta</h2><p class="muted">Tu cuenta, tu página y los datos guardados en este teléfono.</p>
       <div class="stack">
+        <div class="card stack aj" id="ajAdmin" hidden>
+          <h3>Panel de administrador</h3>
+          <p class="muted small">Este acceso se ve solo en este teléfono o computador. Para entrar al panel igual se pide tu clave.</p>
+          <ul class="ajl"><li><a id="ajAdminLink" target="_blank" rel="noopener">Abrir el panel ↗</a></li></ul>
+          <button class="btn sec" id="ajAdminQuitar" type="button">Quitar este acceso de este equipo</button>
+        </div>
         <div class="card stack aj">
           <h3>Tu cuenta de Google</h3>
           <p class="muted small">La página recuerda tu sesión en este teléfono, así entras directo a editar. Si usas un teléfono prestado, cierra la sesión al terminar.</p>
@@ -4338,6 +4345,15 @@ function pintarAjustes(){const t=$("ajTienda"),c=$("ajCopiar");$("ajErr").hidden
   $("ajPlanilla").href=fileId?"https://docs.google.com/spreadsheets/d/"+fileId+"/edit":"#";pintarEst();}
 /* ---------- estadísticas de la tienda (se apagan con estadisticas | no en la hoja Tienda) ---------- */
 const AVISO_EST="ctp:aviso-est:2026-12-12";
+/* ---------- acceso al panel de administrador (solo en el equipo donde se activó con #admin=…) ---------- */
+const ADMIN_K="ctp:admin-panel",ADMIN_RE=/^https:\/\/contador-creatupagina\.[a-z0-9-]+\.workers\.dev\/panel$/;
+function adminUrl(){let u="";try{u=localStorage.getItem(ADMIN_K)||""}catch(e){}return ADMIN_RE.test(u)?u:""}
+function pintarAdmin(){const u=adminUrl();$("adminBar").hidden=!u;$("ajAdmin").hidden=!u;if(u){$("adminLink").href=u;$("ajAdminLink").href=u;}}
+(()=>{const m=location.hash.match(/(?:^#|&)admin=([^&]*)/);if(!m)return;let v="";try{v=decodeURIComponent(m[1])}catch(e){}
+  try{if(v==="no")localStorage.removeItem(ADMIN_K);else if(ADMIN_RE.test(v))localStorage.setItem(ADMIN_K,v);}catch(e){}
+  history.replaceState(null,"",location.pathname+location.search);})();
+$("ajAdminQuitar").onclick=()=>{try{localStorage.removeItem(ADMIN_K)}catch(e){}pintarAdmin();};
+pintarAdmin();
 function pintarAvisoEst(){let visto=false;try{visto=!!localStorage.getItem(AVISO_EST);}catch(e){}$("avisoEst").hidden=visto||S.biz.estadisticas==="no";}
 function cerrarAvisoEst(){try{localStorage.setItem(AVISO_EST,"1");}catch(e){}$("avisoEst").hidden=true;}
 function pintarEst(){const on=S.biz.estadisticas!=="no";
